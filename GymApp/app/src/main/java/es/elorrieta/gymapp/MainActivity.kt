@@ -22,27 +22,22 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
         // Base de datos ROOM (Singleton): la misma instancia para toda la App
         val db = GymDatabase(this)
 
-        // Precarga de datos de prueba (UD4.2).
-        // Corrutina en Dispatchers.IO: el acceso a ROOM NO puede hacerse en el hilo principal
+        // UNA SOLA corrutina: primero la precarga y DESPUÉS el test (en orden)
         lifecycleScope.launch(Dispatchers.IO) {
-            DatosIniciales.cargarSiVacia(db)
-        }
-        lifecycleScope.launch(Dispatchers.IO) {
+            // Precarga de datos de prueba (UD4.2)
             DatosIniciales.cargarSiVacia(db)
 
-            // TEST (borrar al terminar): listar usuarios y workouts de la BD
-
-            // Lista de usuarios
+            // ---------- TEST (BORRAR antes de entregar) ----------
             val usuarios = db.getUsuarioDao().getAll()
             Log.d("TestBD", "===== USUARIOS (${usuarios.size}) =====")
             for (u in usuarios) {
                 Log.d("TestBD", "${u.id} · ${u.login} · ${u.nombre} ${u.apellidos} · ${u.tipo} · nivel ${u.nivel}")
             }
 
-            // Lista de workouts (ya vienen ordenados por nivel)
             val workouts = db.getWorkoutDao().getAll()
             Log.d("TestBD", "===== WORKOUTS (${workouts.size}) =====")
             for (w in workouts) {
@@ -50,6 +45,7 @@ class MainActivity : AppCompatActivity() {
                 val video = if (w.video != null) "con vídeo" else "sin vídeo"
                 Log.d("TestBD", "${w.id} · ${w.nombre} · nivel ${w.nivel} · $video · $numEjercicios ejercicios")
             }
+            // ---------- FIN TEST ----------
         }
     }
 }
