@@ -5,16 +5,16 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 
-class WorkoutAdapter: RecyclerView.Adapter<WorkoutAdapter.WorkoutViewHolder>(){
+class WorkoutAdapter : RecyclerView.Adapter<WorkoutAdapter.WorkoutHolder>(){
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
-    ): WorkoutViewHolder {
+    ): WorkoutHolder {
         TODO("Not yet implemented")
     }
 
     override fun onBindViewHolder(
-        holder: WorkoutViewHolder,
+        holder: WorkoutHolder,
         position: Int
     ) {
         TODO("Not yet implemented")
@@ -24,10 +24,9 @@ class WorkoutAdapter: RecyclerView.Adapter<WorkoutAdapter.WorkoutViewHolder>(){
         TODO("Not yet implemented")
     }
 
-    class WorkoutViewHolder(view: View): ViewHolder(view){
+    class WorkoutHolder(view: View): ViewHolder(view){
 
     }
-
 
 }
 
