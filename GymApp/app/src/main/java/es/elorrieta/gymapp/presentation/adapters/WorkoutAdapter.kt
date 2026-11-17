@@ -1,5 +1,6 @@
 package es.elorrieta.gymapp.presentation.adapters
 
+import android.service.autofill.Dataset
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,10 +9,10 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import es.elorrieta.gymapp.R
 
-class WorkoutAdapter : RecyclerView.Adapter<WorkoutAdapter.WorkoutHolder>(){
+class WorkoutAdapter(private val dataSet: Array<String>) : RecyclerView.Adapter<WorkoutAdapter.WorkoutHolder>(){
 
     /**
-     * 
+     * proporciona una referencia al tipo de vista que esta utilizando
      */
     class WorkoutHolder(view: View): ViewHolder(view){
         val textView: TextView
@@ -22,27 +23,32 @@ class WorkoutAdapter : RecyclerView.Adapter<WorkoutAdapter.WorkoutHolder>(){
         }
     }
 
-    // returns a new view holder
-    override fun onCreateViewHolder(
-        parent: ViewGroup,
-        viewType: Int
-    ): WorkoutHolder {
+    /**
+     * Crear nueva vista
+     * (invocado por el layout manager)
+     */
+    override fun onCreateViewHolder( viewGroup: ViewGroup, viewType: Int): WorkoutHolder {
+        // crea una nueva vista, que define el UI del item de la lista
+        val view = LayoutInflater.from(viewGroup.context)
+            .inflate(R.layout.workout_item, viewGroup, false)
 
-        val view = LayoutInflater.from(parent.context).inflate(
-           R.layout.workout_item, parent, false
-        )
-        return TODO("Provide the return value")
+        return WorkoutHolder(view)
     }
 
-    override fun onBindViewHolder(
-        holder: WorkoutHolder,
-        position: Int
-    ) {
-        TODO("Not yet implemented")
+    /**
+     * reemplaza el contenido de una vista
+     * (invocado por el layout manager)
+     */
+    override fun onBindViewHolder( holder: WorkoutHolder, position: Int ) {
+        // obtiene el elemento de tus datos en esta posicion
+        // y reemplaza el contenido de la vista con este elemento
+        holder.textView.text = dataSet[position]
     }
 
+    // retorna la cantidad de tu conjunto de datos
+    //(invocado por el layout manager)
     override fun getItemCount(): Int {
-        TODO("Not yet implemented")
+        return dataSet.size
     }
 }
 
