@@ -22,6 +22,7 @@ class WorkoutAdapter : RecyclerView.Adapter<WorkoutAdapter.WorkoutHolder>(){
         val view = LayoutInflater.from(parent.context).inflate(
            R.layout.workout_item, parent, false
         )
+        return TODO("Provide the return value")
     }
 
     override fun onBindViewHolder(
@@ -34,7 +35,5 @@ class WorkoutAdapter : RecyclerView.Adapter<WorkoutAdapter.WorkoutHolder>(){
     override fun getItemCount(): Int {
         TODO("Not yet implemented")
     }
-
-
 }
 
