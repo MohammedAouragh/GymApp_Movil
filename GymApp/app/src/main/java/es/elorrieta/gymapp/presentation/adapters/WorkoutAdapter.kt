@@ -7,10 +7,11 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import es.elorrieta.gymapp.R
+import es.elorrieta.gymapp.bd.entidades.Workout
 
 
 // fuente: https://developer.android.com/develop/ui/views/layout/recyclerview
-class WorkoutAdapter(private val dataSet: Array<String>) : RecyclerView.Adapter<WorkoutAdapter.WorkoutHolder>(){
+class WorkoutAdapter(private val workouts: List<Workout>) : RecyclerView.Adapter<WorkoutAdapter.WorkoutHolder>(){
 
     /**
      * proporciona una referencia al tipo de vista que esta utilizando
@@ -43,12 +44,12 @@ class WorkoutAdapter(private val dataSet: Array<String>) : RecyclerView.Adapter<
     override fun onBindViewHolder( holder: WorkoutHolder, position: Int ) {
         // obtiene el elemento de tus datos en esta posicion
         // y reemplaza el contenido de la vista con este elemento
-        holder.textView.text = dataSet[position]
+        holder.textView.text = workouts.get(position).nombre
     }
 
     // retorna la cantidad de tu conjunto de datos
     //(invocado por el layout manager)
     override fun getItemCount(): Int {
-        return dataSet.size
+        return workouts.size
     }
 }

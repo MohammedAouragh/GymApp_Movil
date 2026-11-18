@@ -5,10 +5,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import es.elorrieta.gymapp.R
+import es.elorrieta.gymapp.bd.GymDatabase
 import es.elorrieta.gymapp.presentation.adapters.WorkoutAdapter
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class WorkoutsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -21,11 +25,15 @@ class WorkoutsActivity : AppCompatActivity() {
             insets
         }
 
-        val dataSet = arrayOf("enero", "febreri", "marci")
-        val workoutAdpt = WorkoutAdapter(dataSet)
+        val db = GymDatabase(this)
 
-        val reciclado: RecyclerView = findViewById(R.id.miReciclado)
-        reciclado.layoutManager = LinearLayoutManager(this)
-        reciclado.adapter = workoutAdpt
+        lifecycleScope.launch(Dispatchers.IO) {
+            val listaWorkouts = db.getWorkoutDao().getAll()
+            val workoutAdpt = WorkoutAdapter(listaWorkouts)
+
+            val reciclado: RecyclerView = findViewById(R.id.miReciclado)
+            reciclado.layoutManager = LinearLayoutManager(this@WorkoutsActivity)
+            reciclado.adapter = workoutAdpt
+        }
     }
 }
