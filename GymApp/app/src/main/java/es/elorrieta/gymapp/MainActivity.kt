@@ -7,8 +7,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import es.elorrieta.gymapp.bd.DatosIniciales
 import es.elorrieta.gymapp.bd.GymDatabase
+import es.elorrieta.gymapp.presentation.adapters.WorkoutAdapter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -47,5 +50,13 @@ class MainActivity : AppCompatActivity() {
             }
             // ---------- FIN TEST ----------
         }
+
+        val dataSet = arrayOf("enero", "febreri", "marci")
+        val workoutAdpt = WorkoutAdapter(dataSet)
+
+        val reciclado: RecyclerView = findViewById(R.id.my_recycler_view)
+        reciclado.layoutManager = LinearLayoutManager(this)
+        reciclado.adapter = workoutAdpt
     }
+
 }
