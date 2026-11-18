@@ -1,6 +1,5 @@
 package es.elorrieta.gymapp.presentation.adapters
 
-import android.service.autofill.Dataset
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,6 +8,8 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import es.elorrieta.gymapp.R
 
+
+// fuente: https://developer.android.com/develop/ui/views/layout/recyclerview
 class WorkoutAdapter(private val dataSet: Array<String>) : RecyclerView.Adapter<WorkoutAdapter.WorkoutHolder>(){
 
     /**
@@ -51,4 +52,3 @@ class WorkoutAdapter(private val dataSet: Array<String>) : RecyclerView.Adapter<
         return dataSet.size
     }
 }
-
