@@ -1,7 +1,9 @@
 package es.elorrieta.gymapp
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import android.widget.Button
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -11,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import es.elorrieta.gymapp.bd.DatosIniciales
 import es.elorrieta.gymapp.bd.GymDatabase
+import es.elorrieta.gymapp.presentation.activities.WorkoutsActivity
 import es.elorrieta.gymapp.presentation.adapters.WorkoutAdapter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -51,12 +54,10 @@ class MainActivity : AppCompatActivity() {
             // ---------- FIN TEST ----------
         }
 
-        val dataSet = arrayOf("enero", "febreri", "marci")
-        val workoutAdpt = WorkoutAdapter(dataSet)
-
-        val reciclado: RecyclerView = findViewById(R.id.my_recycler_view)
-        reciclado.layoutManager = LinearLayoutManager(this)
-        reciclado.adapter = workoutAdpt
+        findViewById<Button>(R.id.btnCallWorkouts).setOnClickListener {
+            startActivity(Intent(this, WorkoutsActivity::class.java))
+            finish()
+        }
     }
 
 }
