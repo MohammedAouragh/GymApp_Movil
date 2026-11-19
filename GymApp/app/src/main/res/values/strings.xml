@@ -1,6 +1,25 @@
 <resources>
     <string name="app_name">GymApp</string>
-    <string name="logo_gymapp">Logo GymApp</string>
+    <string name="logo_gymapp">Logo GymApp</string> 
     <string name="gymapp">GymApp</string>
     <string name="tu_mejor_versi_n_empieza_hoy">TU MEJOR VERSIÓN EMPIEZA HOY</string>
+
+
+        <!-- ============================ COMUNES ================================ -->
+        <string name="desc_logo">Logo del gimnasio</string>
+        <string name="tipo_cliente">Cliente</string>
+        <string name="tipo_entrenador">Entrenador</string>
+
+        <!-- ============================== LOGIN ================================= -->
+        <string name="login_subtitulo">Inicia sesión</string>
+        <string name="login_hint_login">Login</string>
+        <string name="login_hint_pass">Contraseña</string>
+        <string name="login_tipo">Tipo de usuario</string>
+        <string name="login_recordar">Recordarme</string>
+        <string name="login_entrar">Iniciar sesión</string>
+        <string name="login_ir_registro">¿No tienes cuenta? Regístrate</string>
+        <string name="login_error_vacio">Rellena el login y la contraseña</string>
+        <string name="login_error_credenciales">Login, contraseña o tipo de usuario incorrectos</string>
+
+
 </resources>
