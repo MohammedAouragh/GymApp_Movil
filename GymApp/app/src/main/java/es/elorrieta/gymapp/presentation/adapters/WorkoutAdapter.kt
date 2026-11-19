@@ -17,11 +17,13 @@ class WorkoutAdapter(private val workouts: List<Workout>) : RecyclerView.Adapter
      * proporciona una referencia al tipo de vista que esta utilizando
      */
     class WorkoutHolder(view: View): ViewHolder(view){
-        val textView: TextView
+        val nombreWorkout: TextView
+        val nivelWorkout: TextView
 
         init {
             // definir click listener aqui
-            textView = view.findViewById(R.id.txt_workout)
+            nombreWorkout = view.findViewById(R.id.nombreWorkout)
+            nivelWorkout = view.findViewById(R.id.nivelWorkout)
         }
     }
 
@@ -44,7 +46,8 @@ class WorkoutAdapter(private val workouts: List<Workout>) : RecyclerView.Adapter
     override fun onBindViewHolder( holder: WorkoutHolder, position: Int ) {
         // obtiene el elemento de tus datos en esta posicion
         // y reemplaza el contenido de la vista con este elemento
-        holder.textView.text = workouts.get(position).nombre
+        holder.nombreWorkout.text = workouts.get(position).nombre
+        holder.nivelWorkout.text = "nivel " + workouts.get(position).nivel.toString()
     }
 
     // retorna la cantidad de tu conjunto de datos
