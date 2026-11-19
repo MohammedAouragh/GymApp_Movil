@@ -48,6 +48,8 @@ class MainActivity : AppCompatActivity() {
             }
             // ---------- FIN TEST ----------
         }
+        val intent = Intent(this, PerfilActivity::class.java)
+        startActivity(intent)
             startActivity(Intent(this, LogoActivity::class.java))
             finish()
 
