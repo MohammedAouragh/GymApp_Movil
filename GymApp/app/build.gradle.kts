@@ -40,7 +40,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 }
+android {
 
+    buildFeatures {
+        viewBinding = true
+    }
+}
 dependencies {
     // Librerías básicas que ya traía la plantilla
     implementation(libs.androidx.activity.ktx)
