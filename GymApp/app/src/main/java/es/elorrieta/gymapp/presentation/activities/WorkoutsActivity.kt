@@ -31,9 +31,9 @@ class WorkoutsActivity : AppCompatActivity() {
             val listaWorkouts = db.getWorkoutDao().getAll()
             val workoutAdpt = WorkoutAdapter(listaWorkouts)
 
-            val reciclado: RecyclerView = findViewById(R.id.miReciclado)
-            reciclado.layoutManager = LinearLayoutManager(this@WorkoutsActivity)
-            reciclado.adapter = workoutAdpt
+            val basurero: RecyclerView = findViewById(R.id.miReciclado)
+            basurero.layoutManager = LinearLayoutManager(this@WorkoutsActivity)
+            basurero.adapter = workoutAdpt
         }
     }
 }
