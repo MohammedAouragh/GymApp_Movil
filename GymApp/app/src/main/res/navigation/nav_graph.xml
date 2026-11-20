@@ -4,7 +4,22 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/loginFragment">
+    app:startDestination="@id/logoFragment">
+
+    <!-- Pantalla Logo: es la PRIMERA que se ve (startDestination) -->
+    <fragment
+        android:id="@+id/logoFragment"
+        android:name="es.elorrieta.gymapp.fragments.LogoFragment"
+        android:label="LogoFragment"
+        tools:layout="@layout/fragment_logo">
+
+        <!-- Del Logo al Login -->
+        <action
+            android:id="@+id/action_logoFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/logoFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
     <!-- Pantalla Login (de momento es la primera; luego lo sera el Logo) -->
     <fragment
