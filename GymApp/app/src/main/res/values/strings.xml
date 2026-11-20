@@ -22,5 +22,8 @@
     <string name="login_error_credenciales">Login, contraseña o tipo de usuario incorrectos</string>
     <string name="login_error_bd">Error al acceder a la base de datos</string>
 
+    <!-- TEMPORAL: borrar cuando las pantallas esten hechas -->
+    <string name="temp_workouts">Pantalla Workouts (en construcción)</string>
+    <string name="temp_registro">Pantalla Registro (en construcción)</string>
 
 </resources>
