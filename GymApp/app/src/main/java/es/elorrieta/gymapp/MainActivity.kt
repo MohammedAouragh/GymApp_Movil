@@ -1,6 +1,5 @@
 package es.elorrieta.gymapp
 
-import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.enableEdgeToEdge
@@ -50,10 +49,6 @@ class MainActivity : AppCompatActivity() {
         }
 
 
-        val intent = Intent(this, PerfilActivity::class.java)
-        startActivity(intent)
-            startActivity(Intent(this, LogoActivity::class.java))
-            finish()
 
     }
 }
