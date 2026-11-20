@@ -30,9 +30,6 @@
         <activity
             android:name=".PerfilActivity"
             android:exported="false" />
-        <activity
-            android:name=".LogoActivity"
-            android:exported="false" />
 
     </application>
 
