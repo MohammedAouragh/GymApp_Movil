@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mapa de navegación (UD2.7): qué pantallas hay y cómo se va de una a otra -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- Pantalla 2: Login (de momento es la primera; luego lo será el Logo) -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="es.elorrieta.gymapp.fragments.LoginFragment"
+        android:label="LoginFragment"
+        tools:layout="@layout/fragment_login">
+
+        <!-- Login correcto: ir a Workouts -->
+        <action
+            android:id="@+id/action_loginFragment_to_workoutsFragment"
+            app:destination="@id/workoutsFragment" />
+
+        <!-- Botón "Regístrate": ir a Registro -->
+        <action
+            android:id="@+id/action_loginFragment_to_registroFragment"
+            app:destination="@id/registroFragment" />
+    </fragment>
+
+    <!-- Pantalla 4: Workouts (TEMPORAL: la hace un compañero) -->
+    <fragment
+        android:id="@+id/workoutsFragment"
+        android:name="es.elorrieta.gymapp.fragments.WorkoutsFragment"
+        android:label="WorkoutsFragment"
+        tools:layout="@layout/fragment_workouts" />
+
+    <!-- Pantalla 3: Registro (TEMPORAL: la hace un compañero) -->
+    <fragment
+        android:id="@+id/registroFragment"
+        android:name="es.elorrieta.gymapp.fragments.RegistroFragment"
+        android:label="RegistroFragment"
+        tools:layout="@layout/fragment_registro" />
+
+</navigation>
