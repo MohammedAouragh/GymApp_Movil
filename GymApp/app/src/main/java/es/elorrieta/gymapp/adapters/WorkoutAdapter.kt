@@ -1,4 +1,4 @@
-package es.elorrieta.gymapp.presentation.adapters
+package es.elorrieta.gymapp.adapters
 
 import android.view.LayoutInflater
 import android.view.View
@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import es.elorrieta.gymapp.R
 import es.elorrieta.gymapp.bd.entidades.Workout
-import org.w3c.dom.Text
 
 
 // fuente: https://developer.android.com/develop/ui/views/layout/recyclerview

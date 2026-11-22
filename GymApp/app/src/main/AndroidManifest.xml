@@ -27,10 +27,6 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".PerfilActivity"
-            android:exported="false" />
-
     </application>
 
 </manifest>
