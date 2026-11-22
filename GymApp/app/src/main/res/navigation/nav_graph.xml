@@ -21,7 +21,7 @@
             app:popUpToInclusive="true" />
     </fragment>
 
-    <!-- Pantalla Login (de momento es la primera; luego lo sera el Logo) -->
+    <!-- Pantalla Login  -->
     <fragment
         android:id="@+id/loginFragment"
         android:name="es.elorrieta.gymapp.fragments.LoginFragment"
