@@ -52,8 +52,6 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
-
-
     <!-- Perfil -->
     <string name="perfil_foto">Foto de perfil</string>
     <string name="perfil_titulo">Mi perfil</string>
@@ -65,5 +63,5 @@
     <string name="perfil_confirmar_password">Confirmar contraseña</string>
     <string name="perfil_guardar">Guardar cambios</string>
     <string name="perfil_volver">Volver</string>
-
+    <string name="ir_perfil">Mi perfil</string>
 </resources>
