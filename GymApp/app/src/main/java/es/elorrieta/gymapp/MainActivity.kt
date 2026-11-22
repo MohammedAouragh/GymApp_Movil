@@ -11,7 +11,6 @@ import es.elorrieta.gymapp.bd.DatosIniciales
 import es.elorrieta.gymapp.bd.GymDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import es.elorrieta.gymapp.presentation.fragments.WorkoutsFragment
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,13 +47,5 @@ class MainActivity : AppCompatActivity() {
             }
             // ---------- FIN TEST ----------
         }
-
-        // llamamos al fragment de workouts...
-        if(savedInstanceState == null){
-            supportFragmentManager.beginTransaction()
-                .replace(R.id.main, WorkoutsFragment())
-                .commit()
-        }
     }
-
 }
