@@ -119,7 +119,8 @@ class LoginFragment : Fragment() {
 
                                 // Navegamos a Workouts
                                 findNavController().navigate(
-                                    R.id.perfilFragment
+                                    LoginFragmentDirections.actionLoginFragmentToWorkoutsFragment()
+
                                 )
                             }
                         }
