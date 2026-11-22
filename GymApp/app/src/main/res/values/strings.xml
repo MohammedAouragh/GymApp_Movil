@@ -1,23 +1,16 @@
-
 <resources>
-
-    <!-- ================= LOGO ================= -->
-
     <string name="app_name">GymApp</string>
     <string name="logo_gymapp">Logo GymApp</string>
     <string name="gymapp">GymApp</string>
     <string name="tu_mejor_versi_n_empieza_hoy">TU MEJOR VERSIÓN EMPIEZA HOY</string>
 
-    <!-- ================= COMUNES ================= -->
 
+    <!-- ============================ COMUNES ================================ -->
     <string name="desc_logo">Logo del gimnasio</string>
     <string name="tipo_cliente">Cliente</string>
     <string name="tipo_entrenador">Entrenador</string>
-    <string name="volver">Volver</string>
-    <string name="guardar_cambios">Guardar cambios</string>
 
-    <!-- ================= LOGIN ================= -->
-
+    <!-- ============================== LOGIN ================================= -->
     <string name="login_subtitulo">Inicia sesión</string>
     <string name="login_hint_login">Login</string>
     <string name="login_hint_pass">Contraseña</string>
@@ -29,69 +22,48 @@
     <string name="login_error_credenciales">Login, contraseña o tipo de usuario incorrectos</string>
     <string name="login_error_bd">Error al acceder a la base de datos</string>
 
-    <!-- ================= TEMPORALES ================= -->
 
+    <!-- TEMPORAL: borrar cuando las pantallas esten hechas -->
     <string name="temp_workouts">Pantalla Workouts (en construcción)</string>
     <string name="temp_registro">Pantalla Registro (en construcción)</string>
+    <!-- ============================ REGISTRO ================================ -->
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_hint_login">Nombre de usuario</string>
+    <string name="registro_hint_password">Contraseña</string>
+    <string name="registro_hint_nombre">Nombre</string>
+    <string name="registro_hint_apellidos">Apellidos</string>
+    <string name="registro_hint_email">Correo electrónico</string>
+    <string name="registro_boton_registrar">Registrarse</string>
+
+    <string name="registro_hint_fecha">Fecha de nacimiento</string>
+    <string name="registro_desc_foto">Foto de perfil del usuario</string>
+    <string name="registro_tomar_foto">Tomar foto (opcional)</string>
+
+
+    <!-- Mensajes de validación -->
+    <string name="registro_error_campos">Rellena todos los campos obligatorios</string>
+    <string name="registro_error_email">Introduce un correo electrónico válido</string>
+    <string name="registro_error_password">La contraseña no es válida</string>
+    <string name="registro_error_usuario_existe">El nombre de usuario ya existe</string>
+    <string name="registro_error_bd">Error al guardar el usuario</string>
+    <string name="registro_exito">Usuario registrado correctamente</string>
+    <string name="confirmar_contraseña">Confirmar contraseña</string>
+    <string name="volver_al_login">Volver al Login</string>
+    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
-    <!-- ================= PERFIL ================= -->
 
-    <string name="mi_perfil">Mi perfil</string>
-    <string name="foto_de_perfil">Foto de perfil</string>
-    <string name="nivel_usuario">Nivel %1$d</string>
 
-    <!-- ================= FOTO ================= -->
-
-    <string name="hacer_cambiar_foto">Hacer / cambiar foto</string>
-    <string name="borrar_foto">Borrar foto</string>
-
-    <!-- ================= DATOS DEL USUARIO ================= -->
-
-    <string name="login_no_editable">Login (no editable)</string>
-    <string name="nivel_no_editable">Nivel (no editable)</string>
-    <string name="login">Login</string>
-    <string name="nivel">Nivel</string>
-    <string name="nombre">Nombre</string>
-    <string name="apellidos">Apellidos</string>
-    <string name="email">Email</string>
-    <string name="fecha_de_nacimiento">Fecha de nacimiento</string>
-    <string name="fecha_de_nacimiento_dd_mm_yyyy">Fecha de nacimiento (dd/MM/yyyy)</string>
-
-    <!-- ================= CONTRASEÑA ================= -->
-
-    <string name="nueva_contrase_a">Nueva contraseña</string>
-    <string name="confirmar_contrase_a">Confirmar contraseña</string>
-    <string name="repetir_contrasena">Repetir contraseña</string>
-
-    <!-- ================= TEMA ================= -->
-
-    <string name="tema">Tema</string>
-    <string name="claro">Claro</string>
-    <string name="oscuro">Oscuro</string>
-
-    <!-- ================= IDIOMA ================= -->
-
-    <string name="idioma">Idioma</string>
-    <string name="castellano">Castellano</string>
-    <string name="english">English</string>
-    <string name="arabe">العربية</string>
-    <!-- ================= MENSAJES PERFIL ================= -->
-
-    <string name="completa_campos">Completa los campos obligatorios</string>
-    <string name="email_incorrecto">Email incorrecto</string>
-    <string name="contrasenas_no_coinciden">Las contraseñas no coinciden</string>
-    <string name="cambios_guardados">Cambios guardados correctamente</string>
-    <string name="usuario_ya_existe">El usuario ya existe</string>
-    <string name="error_guardar">Error al guardar los cambios</string>
-    <string name="no_hay_usuarios">No se ha encontrado el usuario</string>
-
-    <!-- ================= MENSAJES CÁMARA ================= -->
-
-    <string name="foto_guardada">Foto guardada correctamente</string>
-    <string name="foto_borrada">Foto eliminada correctamente</string>
-    <string name="permiso_denegado">Permiso de cámara denegado</string>
-    <string name="error_camara">No se pudo abrir la cámara</string>
-    <string name="error_foto">Error al guardar la foto</string>
+    <!-- Perfil -->
+    <string name="perfil_foto">Foto de perfil</string>
+    <string name="perfil_titulo">Mi perfil</string>
+    <string name="perfil_nombre">Nombre</string>
+    <string name="perfil_apellidos">Apellidos</string>
+    <string name="perfil_email">Email</string>
+    <string name="perfil_fecha">Fecha de nacimiento (dd/MM/yyyy)</string>
+    <string name="perfil_password">Nueva contraseña</string>
+    <string name="perfil_confirmar_password">Confirmar contraseña</string>
+    <string name="perfil_guardar">Guardar cambios</string>
+    <string name="perfil_volver">Volver</string>
 
 </resources>

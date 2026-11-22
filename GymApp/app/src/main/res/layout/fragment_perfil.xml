@@ -1,346 +1,131 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
-    android:fillViewport="true"
-    tools:context=".fragments.PerfilFragment">
+    android:background="#101114"
+    android:fillViewport="true">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
-        <!-- CABECERA -->
-        <LinearLayout
-            android:layout_width="match_parent"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingBottom="16dp">
-            <ImageButton
-                android:id="@+id/btnVolver"
-                android:layout_width="40dp"
-                android:layout_height="48dp"
-                android:backgroundTint="?android:attr/colorBackground"
-                android:contentDescription="@string/volver"
-                android:src="@android:drawable/ic_media_previous"
-                tools:ignore="TouchTargetSizeCheck" />
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginStart="8dp"
-                android:src="@drawable/logo_gym"
-                android:contentDescription="@string/gymapp" />
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:orientation="vertical">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/mi_perfil"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
-                <TextView
-                    android:id="@+id/tvNivelCabecera"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/nivel"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="12sp" />
-            </LinearLayout>
-        </LinearLayout>
-        <!-- FOTO -->
-        <LinearLayout
-            android:layout_width="match_parent"
+            android:text="@string/app_name"
+            android:textColor="#B6FF00"
+            android:textSize="26sp"
+            android:textStyle="bold"/>
+
+        <ImageView
+            android:id="@+id/imgPerfil"
+            android:layout_width="110dp"
+            android:layout_height="110dp"
+            android:layout_marginTop="30dp"
+            android:src="@android:drawable/ic_menu_myplaces"
+            android:background="@drawable/bg_foto_circular"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/perfil_foto"/>
+
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:layout_marginBottom="20dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-            <ImageView
-                android:id="@+id/imgPerfil"
-                android:layout_width="90dp"
-                android:layout_height="90dp"
-                android:background="?attr/colorSurfaceVariant"
-                android:src="@android:drawable/ic_menu_myplaces"
-                android:scaleType="centerCrop"
-                android:contentDescription="@string/foto_de_perfil" />
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="15dp"
-                android:orientation="vertical">
-                <Button
-                    android:id="@+id/btnFoto"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="@string/hacer_cambiar_foto"
-                    android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
-                    android:backgroundTint="#0F7975" />
-                <Button
-                    android:id="@+id/btnBorrarFoto"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="6dp"
-                    android:text="@string/borrar_foto"
-                    android:textAllCaps="false"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:backgroundTint="?attr/colorSurfaceVariant" />
-            </LinearLayout>
-        </LinearLayout>
-        <!-- LOGIN Y NIVEL -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="5dp"
-                android:orientation="vertical">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/login_no_editable"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="12sp" />
-                <EditText
-                    android:id="@+id/txtLogin"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:enabled="false"
-                    android:inputType="text"
-                    android:hint="@string/login"
-                    android:textSize="14sp" />
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="5dp"
-                android:orientation="vertical">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/nivel_no_editable"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="12sp" />
-                <EditText
-                    android:id="@+id/txtNivel"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:enabled="false"
-                    android:inputType="number"
-                    android:hint="@string/nivel"
-                    android:textSize="14sp" />
-            </LinearLayout>
-        </LinearLayout>
-        <!-- NOMBRE Y APELLIDOS -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="15dp"
-            android:orientation="horizontal">
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="5dp"
-                android:orientation="vertical">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/nombre"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="12sp" />
-                <EditText
-                    android:id="@+id/txtNombre"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:hint="@string/nombre"
-                    android:inputType="textPersonName"
-                    android:textSize="14sp" />
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="5dp"
-                android:orientation="vertical">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/apellidos"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="12sp" />
-                <EditText
-                    android:id="@+id/txtApellidos"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:hint="@string/apellidos"
-                    android:inputType="textPersonName"
-                    android:textSize="14sp" />
-            </LinearLayout>
-        </LinearLayout>
-        <!-- EMAIL -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="15dp"
-            android:text="@string/email"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textSize="12sp" />
+            android:text="@string/perfil_titulo"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold"/>
+
         <EditText
-            android:id="@+id/txtEmail"
+            android:id="@+id/txtNombre"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:hint="@string/email"
-            android:inputType="textEmailAddress"
-            android:textSize="14sp" />
-        <!-- FECHA -->
-        <TextView
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="15dp"
-            android:text="@string/fecha_de_nacimiento"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textSize="12sp" />
+            android:layout_marginTop="32dp"
+            android:hint="@string/perfil_nombre"
+            android:importantForAutofill="no"
+            android:inputType="textPersonName"
+            android:minHeight="48dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#AAAAAA"
+            android:textSize="18sp" />
+
         <EditText
-            android:id="@+id/txtFecha"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:hint="@string/fecha_de_nacimiento_dd_mm_yyyy"
-            android:inputType="date"
-            android:textSize="14sp" />
-        <!-- CONTRASEÑAS -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="15dp"
-            android:orientation="horizontal">
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="5dp"
-                android:orientation="vertical">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/nueva_contrase_a"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="12sp" />
-                <EditText
-                    android:id="@+id/txtPassword"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:hint="@string/nueva_contrase_a"
-                    android:inputType="textPassword"
-                    android:textSize="14sp" />
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="5dp"
-                android:orientation="vertical">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/repetir_contrasena"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="12sp" />
-                <EditText
-                    android:id="@+id/txtConfirmarPassword"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:hint="@string/confirmar_contrase_a"
-                    android:inputType="textPassword"
-                    android:textSize="14sp" />
-            </LinearLayout>
-        </LinearLayout>
-        <!-- TEMA -->
-        <RadioGroup
-            android:id="@+id/rgTema"
+            android:id="@+id/txtApellidos"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-            <TextView
-                android:layout_width="75dp"
-                android:layout_height="wrap_content"
-                android:text="@string/tema"
-                android:textColor="?android:attr/textColorPrimary"
-                android:textSize="14sp" />
-            <RadioButton
-                android:id="@+id/rbClaro"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/claro"
-                android:checked="true"
-                android:buttonTint="#0F7975" />
-            <RadioButton
-                android:id="@+id/rbOscuro"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/oscuro"
-                android:buttonTint="#0F7975" />
-        </RadioGroup>
-        <!-- IDIOMA -->
-        <RadioGroup
-            android:id="@+id/rgIdioma"
+            android:hint="@string/perfil_apellidos"
+            android:importantForAutofill="no" android:inputType="textPersonName"
+            android:minHeight="48dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#AAAAAA"
+            android:textSize="18sp" />
+
+        <EditText
+            android:id="@+id/txtEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="15dp"
-            android:orientation="vertical"
-            android:gravity="center_vertical">
-            <TextView
-                android:layout_width="75dp"
-                android:layout_height="wrap_content"
-                android:text="@string/idioma"
-                android:textColor="?android:attr/textColorPrimary"
-                android:textSize="14sp" />
-            <RadioButton
-                android:id="@+id/rbCastellano"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/castellano"
-                android:checked="true"
-                android:buttonTint="#0F7975" />
-            <RadioButton
-                android:id="@+id/rbEnglish"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/english"
-                android:buttonTint="#0F7975" />
-            <RadioButton
-                android:id="@+id/rbArabe"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/arabe"
-                android:buttonTint="#0F7975" />
-        </RadioGroup>
-        <!-- GUARDAR CAMBIOS -->
+            android:layout_marginTop="20dp"
+            android:hint="@string/perfil_email"
+            android:importantForAutofill="no" android:inputType="textEmailAddress"
+            android:minHeight="48dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#AAAAAA"
+            android:textSize="18sp" />
+
+        <EditText
+            android:id="@+id/txtFecha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:hint="@string/perfil_fecha"
+            android:importantForAutofill="no" android:inputType="date"
+            android:minHeight="48dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#AAAAAA"
+            android:textSize="18sp" />
+
+        <EditText
+            android:id="@+id/txtPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:hint="@string/perfil_password"
+            android:importantForAutofill="no" android:inputType="textPassword"
+            android:minHeight="48dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#AAAAAA"
+            android:textSize="18sp" />
+
+        <EditText
+            android:id="@+id/txtConfirmarPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:hint="@string/perfil_confirmar_password"
+            android:importantForAutofill="no" android:inputType="textPassword"
+            android:minHeight="48dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#AAAAAA"
+            android:textSize="18sp" />
+
         <Button
             android:id="@+id/btnGuardar"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginTop="30dp"
-            android:layout_marginBottom="20dp"
-            android:text="@string/guardar_cambios"
-            android:textAllCaps="false"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#0F7975" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="@string/perfil_guardar"/>
+
+        <Button
+            android:id="@+id/btnVolver"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="@string/perfil_volver"/>
+
     </LinearLayout>
 </ScrollView>

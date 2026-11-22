@@ -57,7 +57,7 @@
             android:id="@+id/etLogin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:autofillHints="username"
+            android:autofillHints="username o correo electrónico"
             android:hint="@string/login_hint_login"
             android:inputType="text"
             android:minHeight="48dp" />
@@ -129,7 +129,7 @@
         <!-- Boton secundario (sin fondo): ir a Registro -->
         <Button
             android:id="@+id/btnIrRegistro"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="?android:attr/borderlessButtonStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
