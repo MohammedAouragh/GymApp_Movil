@@ -1,22 +1,17 @@
 package es.elorrieta.gymapp
 
-import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import android.widget.Button
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import es.elorrieta.gymapp.bd.DatosIniciales
 import es.elorrieta.gymapp.bd.GymDatabase
-import es.elorrieta.gymapp.presentation.activities.WorkoutsActivity
-import es.elorrieta.gymapp.presentation.adapters.WorkoutAdapter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import es.elorrieta.gymapp.presentation.fragments.WorkoutsFragment
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -54,9 +49,11 @@ class MainActivity : AppCompatActivity() {
             // ---------- FIN TEST ----------
         }
 
-        findViewById<Button>(R.id.btnCallWorkouts).setOnClickListener {
-            startActivity(Intent(this, WorkoutsActivity::class.java))
-            finish()
+        // llamamos al fragment de workouts...
+        if(savedInstanceState == null){
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.main, WorkoutsFragment())
+                .commit()
         }
     }
 
