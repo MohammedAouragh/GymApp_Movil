@@ -1,5 +1,9 @@
 <resources>
     <string name="app_name">GymApp</string>
-    <string name="txt_workouts">WORKOUTS</string>
-    <string name="msg_nivel">Nivel 1</string>
+    <!-- WORKOUTS STRINGS  -->
+    <string name="msg_workouts_nivel_usuario">Nivel %d</string>
+    <string name="msg_xml_workouts_nivel">Nivel</string>
+    <string name="xml_titulo_workouts"><b>Workouts</b></string>
+    <string name="msg_workouts_ejercicios_completados">%d%% de ejercicios completados</string>
+    <string name="msg_workouts_nivel_workout">Nivel %d</string>
 </resources>

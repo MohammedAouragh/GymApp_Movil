@@ -44,9 +44,18 @@
                 android:layout_height="wrap_content"
                 android:textSize="11sp"
                 android:layout_margin="5dp"
-                android:text="nivel 1"
+                android:text="@string/msg_workouts_nivel_workout"
                 >
             </TextView>
+
+            <TextView
+                android:id="@+id/txtEjerciciosCompletados"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="11sp"
+                android:layout_margin="3dp"
+                android:text="@string/msg_workouts_ejercicios_completados"
+                ></TextView>
 
         </LinearLayout>
 
