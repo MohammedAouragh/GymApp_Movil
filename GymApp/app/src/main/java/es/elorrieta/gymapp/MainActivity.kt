@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
@@ -14,6 +16,26 @@ import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+
+        // Recuperar el tema guardado
+        val prefs = getSharedPreferences("gymapp_prefs", MODE_PRIVATE)
+        val oscuro = prefs.getBoolean("temaOscuro", false)
+
+        if (oscuro) {
+            AppCompatDelegate.setDefaultNightMode(
+                AppCompatDelegate.MODE_NIGHT_YES
+            )
+        } else {
+            AppCompatDelegate.setDefaultNightMode(
+                AppCompatDelegate.MODE_NIGHT_NO
+            )
+        }
+        // Recuperar el idioma guardado
+        val idioma = prefs.getString("idioma", "es")
+
+        AppCompatDelegate.setApplicationLocales(
+            LocaleListCompat.forLanguageTags(idioma)
+        )
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
@@ -47,5 +69,8 @@ class MainActivity : AppCompatActivity() {
             }
             // ---------- FIN TEST ----------
         }
+
+
+
     }
 }
