@@ -53,4 +53,11 @@
         android:label="RegistroFragment"
         tools:layout="@layout/fragment_registro" />
 
+    <!-- Pantalla Perfil -->
+    <fragment
+        android:id="@+id/perfilFragment"
+        android:name="es.elorrieta.gymapp.fragments.PerfilFragment"
+        android:label="PerfilFragment"
+        tools:layout="@layout/fragment_perfil" />
+
 </navigation>
