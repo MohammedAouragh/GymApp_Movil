@@ -90,7 +90,9 @@ class WorkoutsFragment : Fragment() , AdapterView.OnItemSelectedListener {
             // REGRESAR
             val btnRegresar = view.findViewById<ImageButton>(R.id.btnRegresar)
             btnRegresar.setOnClickListener {
+                if (savedInstanceState != null) {
 
+                }
             }
 
             // PERFIL
