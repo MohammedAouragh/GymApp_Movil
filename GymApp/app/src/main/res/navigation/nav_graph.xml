@@ -21,7 +21,7 @@
             app:popUpToInclusive="true" />
     </fragment>
 
-    <!-- Pantalla Login  -->
+    <!-- Pantalla Login (de momento es la primera; luego lo sera el Logo) -->
     <fragment
         android:id="@+id/loginFragment"
         android:name="es.elorrieta.gymapp.fragments.LoginFragment"
@@ -40,24 +40,31 @@
     </fragment>
 
     <!-- Pantalla  Workouts (TEMPORAL: la hace RODNY) -->
+    <!-- Pantalla Workouts -->
     <fragment
         android:id="@+id/workoutsFragment"
         android:name="es.elorrieta.gymapp.fragments.WorkoutsFragment"
         android:label="WorkoutsFragment"
-        tools:layout="@layout/fragment_workouts" />
+        tools:layout="@layout/fragment_workouts">
 
-    <!-- Pantalla  Registro (TEMPORAL: la hace HANAE) -->
+        <!-- Ir de Workouts a Perfil -->
+        <action
+            android:id="@+id/action_workoutsFragment_to_perfilFragment"
+            app:destination="@id/PerfilFragment" />
+
+    </fragment>
+
     <fragment
         android:id="@+id/registroFragment"
         android:name="es.elorrieta.gymapp.fragments.RegistroFragment"
         android:label="RegistroFragment"
         tools:layout="@layout/fragment_registro" />
 
-    <!-- Pantalla Perfil -->
+
     <fragment
-        android:id="@+id/perfilFragment"
+        android:id="@+id/PerfilFragment"
         android:name="es.elorrieta.gymapp.fragments.PerfilFragment"
-        android:label="PerfilFragment"
+        android:label="Mi perfil"
         tools:layout="@layout/fragment_perfil" />
 
 </navigation>

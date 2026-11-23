@@ -33,6 +33,30 @@
 
     <string name="temp_workouts">Pantalla Workouts (en construcción)</string>
     <string name="temp_registro">Pantalla Registro (en construcción)</string>
+    <!-- ============================ REGISTRO ================================ -->
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_hint_login">Nombre de usuario</string>
+    <string name="registro_hint_password">Contraseña</string>
+    <string name="registro_hint_nombre">Nombre</string>
+    <string name="registro_hint_apellidos">Apellidos</string>
+    <string name="registro_hint_email">Correo electrónico</string>
+    <string name="registro_boton_registrar">Registrarse</string>
+
+    <string name="registro_hint_fecha">Fecha de nacimiento</string>
+    <string name="registro_desc_foto">Foto de perfil del usuario</string>
+    <string name="registro_tomar_foto">Tomar foto (opcional)</string>
+
+
+    <!-- Mensajes de validación -->
+    <string name="registro_error_campos">Rellena todos los campos obligatorios</string>
+    <string name="registro_error_email">Introduce un correo electrónico válido</string>
+    <string name="registro_error_password">La contraseña no es válida</string>
+    <string name="registro_error_usuario_existe">El nombre de usuario ya existe</string>
+    <string name="registro_error_bd">Error al guardar el usuario</string>
+    <string name="registro_exito">Usuario registrado correctamente</string>
+    <string name="confirmar_contraseña">Confirmar contraseña</string>
+    <string name="volver_al_login">Volver al Login</string>
+    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <!-- ================= PERFIL ================= -->
@@ -40,6 +64,18 @@
     <string name="mi_perfil">Mi perfil</string>
     <string name="foto_de_perfil">Foto de perfil</string>
     <string name="nivel_usuario">Nivel %1$d</string>
+    <!-- ================= PERFIL (RAMA REGISTRO) ================= -->
+    <string name="perfil_foto">Foto de perfil</string>
+    <string name="perfil_titulo">Mi perfil</string>
+    <string name="perfil_nombre">Nombre</string>
+    <string name="perfil_apellidos">Apellidos</string>
+    <string name="perfil_email">Email</string>
+    <string name="perfil_fecha">Fecha de nacimiento (dd/MM/yyyy)</string>
+    <string name="perfil_password">Nueva contraseña</string>
+    <string name="perfil_confirmar_password">Confirmar contraseña</string>
+    <string name="perfil_guardar">Guardar cambios</string>
+    <string name="perfil_volver">Volver</string>
+    <string name="ir_perfil">Mi perfil</string>
 
     <!-- ================= FOTO ================= -->
 

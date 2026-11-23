@@ -28,6 +28,21 @@ interface UsuarioDao {
     @Query("SELECT * FROM t_usuarios ORDER BY id")
     fun getAll(): List<Usuario>
 
+    @Query("SELECT * FROM t_usuarios WHERE email = :email LIMIT 1")
+    fun getByEmail(email: String): Usuario?
+
+    @Query("""
+    SELECT * FROM t_usuarios
+    WHERE (login = :identificador OR email = :identificador)
+    AND pass = :pass AND tipo = :tipo
+    LIMIT 1
+""")
+    fun loginConEmail(
+        identificador: String,
+        pass: String,
+        tipo: String
+    ): Usuario?
+
     // Registro: inserta un usuario y devuelve su id
     @Insert
     fun insert(usuario: Usuario): Long

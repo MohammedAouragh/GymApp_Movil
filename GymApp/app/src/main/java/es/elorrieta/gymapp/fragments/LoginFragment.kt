@@ -88,8 +88,8 @@ class LoginFragment : Fragment() {
                 lifecycleScope.launch(Dispatchers.IO) {
                     try {
                         // SELECT * FROM t_usuarios WHERE login = ? AND pass = ? AND tipo = ?
-                        val usuario = db.getUsuarioDao().login(login, pass, tipo)
-
+                        //val usuario = db.getUsuarioDao().login(login, pass, tipo)
+                        val usuario = db.getUsuarioDao().loginConEmail(login, pass, tipo)
                         //Para tocar la pantalla (Toast, botones) volvemos al hilo principal
                         launch(Dispatchers.Main) {
                             if (usuario == null) {
@@ -120,7 +120,6 @@ class LoginFragment : Fragment() {
                                 // Navegamos a Workouts
                                 findNavController().navigate(
                                     LoginFragmentDirections.actionLoginFragmentToWorkoutsFragment()
-
                                 )
                             }
                         }

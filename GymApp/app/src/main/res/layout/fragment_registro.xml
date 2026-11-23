@@ -1,16 +1,190 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- TEMPORAL: pantalla vacía para poder probar la navegación del Login -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fillViewport="true"
     tools:context=".fragments.RegistroFragment">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/temp_registro"
-        android:textSize="20sp" />
+        android:orientation="vertical"
+        android:padding="24dp">
 
-</FrameLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/registro_titulo"
+            android:textColor="#051F36"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="24dp" />
+
+        <ImageView
+            android:id="@+id/imgPerfil"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_foto_circular"
+            android:clickable="true"
+            android:contentDescription="@string/registro_desc_foto"
+            android:focusable="true"
+            android:scaleType="centerCrop"
+            android:src="@android:drawable/ic_menu_myplaces"
+            tools:ignore="ImageContrastCheck" />
+        <EditText
+            android:id="@+id/etLogin"
+            android:layout_width="350dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:autofillHints="username"
+            android:hint="@string/registro_hint_login"
+            android:inputType="text"
+            android:minHeight="48dp"
+            android:textColor="#051F36"
+            android:textColorHint="#595959" />
+
+        <EditText
+            android:id="@+id/etNombre"
+            android:layout_width="350dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:autofillHints="givenName"
+            android:hint="@string/registro_hint_nombre"
+            android:inputType="textPersonName"
+            android:minHeight="48dp"
+            android:textColor="#051F36"
+            android:textColorHint="#595959" />
+
+        <EditText
+            android:id="@+id/etApellidos"
+            android:layout_width="350dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:autofillHints="familyName"
+            android:hint="@string/registro_hint_apellidos"
+            android:inputType="textPersonName"
+            android:minHeight="48dp"
+            android:textColor="#051F36"
+            android:textColorHint="#595959" />
+
+        <EditText
+            android:id="@+id/etEmail"
+            android:layout_width="350dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:autofillHints="emailAddress"
+            android:hint="@string/registro_hint_email"
+            android:inputType="textEmailAddress"
+            android:minHeight="48dp"
+            android:textColor="#051F36"
+            android:textColorHint="#595959" />
+
+        <EditText
+            android:id="@+id/etPassword"
+            android:layout_width="350dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:autofillHints="newPassword"
+            android:hint="@string/registro_hint_password"
+            android:inputType="textPassword"
+            android:minHeight="48dp"
+            android:textColor="#051F36"
+            android:textColorHint="#595959" />
+        <EditText
+            android:id="@+id/etConfirmarPassword"
+            android:layout_width="350dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="12dp"
+            android:hint="@string/confirmar_contraseña"
+            android:inputType="textPassword"
+            android:autofillHints="newPassword"
+            android:minHeight="48dp"
+            android:textColor="#051F36"
+            android:textColorHint="#595959" />
+
+        <EditText
+            android:id="@+id/etFechaNacimiento"
+            android:layout_width="350dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:autofillHints="birthDateFull"
+            android:hint="@string/registro_hint_fecha"
+            android:inputType="date"
+            android:focusable="true"
+            android:clickable="true"
+            android:minHeight="48dp"
+            android:textColor="#051F36"
+            android:textColorHint="#595959" />
+
+        <TextView
+            android:layout_width="350dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/login_tipo"
+            android:textColor="#051F36"
+            android:textSize="16sp" />
+
+        <RadioGroup
+            android:id="@+id/rgTipo"
+            android:layout_width="350dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbCliente"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:minHeight="48dp"
+                android:text="@string/tipo_cliente"
+                android:textColor="#051F36" />
+
+            <RadioButton
+                android:id="@+id/rbEntrenador"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:minHeight="48dp"
+                android:text="@string/tipo_entrenador"
+                android:textColor="#051F36" />
+
+        </RadioGroup>
+
+
+
+        <Button
+            android:id="@+id/btnRegistrar"
+            android:layout_width="241dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:maxWidth="320dp"
+            android:minHeight="48dp"
+            android:text="@string/registro_boton_registrar" />
+
+        <Button
+            android:id="@+id/btnVolverLogin"
+            android:layout_width="241dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:text="@string/volver_al_login" />
+
+
+    </LinearLayout>
+</ScrollView>
