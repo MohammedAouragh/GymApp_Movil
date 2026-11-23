@@ -1,27 +1,35 @@
-<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">GymApp</string>
-    <string name="logo_gymapp">GymApp logo</string>
+    <string name="logo_gymapp">GymApp Logo</string>
     <string name="gymapp">GymApp</string>
     <string name="tu_mejor_versi_n_empieza_hoy">YOUR BEST VERSION STARTS TODAY</string>
+
+
+    <!-- ============================ COMMON ================================ -->
     <string name="desc_logo">Gym logo</string>
     <string name="tipo_cliente">Client</string>
     <string name="tipo_entrenador">Trainer</string>
-    <string name="login_subtitulo">Sign in</string>
-    <string name="login_hint_login">Login</string>
+    <string name="volver">Back</string>
+    <string name="guardar_cambios">Save changes</string>
+
+
+    <!-- ============================== LOGIN ================================= -->
+    <string name="login_subtitulo">Log in</string>
+    <string name="login_hint_login">Username</string>
     <string name="login_hint_pass">Password</string>
     <string name="login_tipo">User type</string>
     <string name="login_recordar">Remember me</string>
-    <string name="login_entrar">Sign in</string>
-    <string name="login_ir_registro">Don’t have an account? Sign up</string>
-    <string name="login_error_vacio">Enter your login and password</string>
-    <string name="login_error_credenciales">Incorrect login, password or user type</string>
+    <string name="login_entrar">Log in</string>
+    <string name="login_ir_registro">Don\'t have an account? Sign up</string>
+    <string name="login_error_vacio">Please enter username and password</string>
+    <string name="login_error_credenciales">Incorrect username, password, or user type</string>
     <string name="login_error_bd">Error accessing the database</string>
-    <string name="temp_workouts">Workouts screen (under construction)</string>
-    <string name="temp_registro">Registration screen (under construction)</string>
-    <string name="hello_blank_fragment">Hello blank fragment</string>
 
-    <!-- ============================ REGISTRATION ================================ -->
+
+    <!-- TEMPORARY: delete when screens are done -->
+    <string name="temp_workouts">Workouts Screen (under construction)</string>
+    <string name="temp_registro">Register Screen (under construction)</string>
+    <!-- ============================ REGISTER ================================ -->
     <string name="registro_titulo">Create account</string>
     <string name="registro_hint_login">Username</string>
     <string name="registro_hint_password">Password</string>
@@ -31,21 +39,91 @@
     <string name="registro_boton_registrar">Sign up</string>
 
     <string name="registro_hint_fecha">Date of birth</string>
-    <string name="registro_desc_foto">User profile photo</string>
+    <string name="registro_desc_foto">User profile picture</string>
     <string name="registro_tomar_foto">Take photo (optional)</string>
 
+
     <!-- Validation messages -->
-    <string name="registro_error_campos">Fill in all required fields</string>
-    <string name="registro_error_email">Enter a valid email address</string>
-    <string name="registro_error_password">Invalid password</string>
+    <string name="registro_error_campos">Please fill in all required fields</string>
+    <string name="registro_error_email">Please enter a valid email address</string>
+    <string name="registro_error_password">Password is not valid</string>
     <string name="registro_error_usuario_existe">Username already exists</string>
     <string name="registro_error_bd">Error saving user</string>
     <string name="registro_exito">User registered successfully</string>
     <string name="confirmar_contraseña">Confirm password</string>
-    <string name="volver_al_login">Back to login</string>
+    <string name="volver_al_login">Back to Login</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
-    <!-- ============================ PROFILE ================================ -->
-    <string name="perfil_foto">Profile photo</string>
+    <!-- ================= PROFILE ================= -->
+
+    <string name="mi_perfil">My profile</string>
+    <string name="foto_de_perfil">Profile picture</string>
+    <string name="nivel_usuario">Level %1$d</string>
+
+    <!-- ================= PHOTO ================= -->
+
+    <string name="hacer_cambiar_foto">Take / change photo</string>
+    <string name="borrar_foto">Delete photo</string>
+
+    <!-- ================= USER DATA ================= -->
+
+    <string name="login_no_editable">Username (not editable)</string>
+    <string name="nivel_no_editable">Level (not editable)</string>
+    <string name="login">Username</string>
+    <string name="nivel">Level</string>
+    <string name="nombre">First name</string>
+    <string name="apellidos">Last name</string>
+    <string name="email">Email</string>
+    <string name="fecha_de_nacimiento">Date of birth</string>
+    <string name="fecha_de_nacimiento_dd_mm_yyyy">Date of birth (dd/MM/yyyy)</string>
+
+    <!-- ================= PASSWORD ================= -->
+
+    <string name="nueva_contrase_a">New password</string>
+    <string name="confirmar_contrase_a">Confirm password</string>
+    <string name="repetir_contrasena">Repeat password</string>
+
+    <!-- ================= THEME ================= -->
+
+    <string name="tema">Theme</string>
+    <string name="claro">Light</string>
+    <string name="oscuro">Dark</string>
+
+    <!-- ================= LANGUAGE ================= -->
+
+    <string name="idioma">Language</string>
+    <string name="castellano">Castellano</string>
+    <string name="english">English</string>
+    <string name="arabe">العربية</string>
+    <!-- ================= PROFILE MESSAGES ================= -->
+
+    <string name="completa_campos">Please fill in the required fields</string>
+    <string name="email_incorrecto">Invalid email</string>
+    <string name="contrasenas_no_coinciden">Passwords do not match</string>
+    <string name="cambios_guardados">Changes saved successfully</string>
+    <string name="usuario_ya_existe">User already exists</string>
+    <string name="error_guardar">Error saving changes</string>
+    <string name="no_hay_usuarios">User not found</string>
+
+    <!-- ================= CAMERA MESSAGES ================= -->
+
+    <string name="foto_guardada">Photo saved successfully</string>
+    <string name="foto_borrada">Photo deleted successfully</string>
+    <string name="permiso_denegado">Camera permission denied</string>
+    <string name="error_camara">Could not open camera</string>
+    <string name="error_foto">Error saving photo</string>
+
+
+    <!-- WORKOUTS STRINGS  -->
+    <string name="msg_workouts_nivel_usuario">Level %d</string>
+    <string name="msg_xml_workouts_nivel">Level</string>
+    <string name="xml_titulo_workouts"><b>Workouts</b></string>
+    <string name="msg_workouts_ejercicios_completados">%d%% of exercises completed</string>
+    <string name="msg_workouts_nivel_workout">Level %d</string>
+
+
+    <string name="perfil_foto">Profile picture</string>
     <string name="perfil_titulo">My profile</string>
     <string name="perfil_nombre">First name</string>
     <string name="perfil_apellidos">Last name</string>

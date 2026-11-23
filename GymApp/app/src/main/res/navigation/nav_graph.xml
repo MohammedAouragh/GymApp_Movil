@@ -50,7 +50,7 @@
         <!-- Ir de Workouts a Perfil -->
         <action
             android:id="@+id/action_workoutsFragment_to_perfilFragment"
-            app:destination="@id/perfilFragment" />
+            app:destination="@id/PerfilFragment" />
 
     </fragment>
 
@@ -63,7 +63,7 @@
 
 
     <fragment
-        android:id="@+id/perfilFragment"
+        android:id="@+id/PerfilFragment"
         android:name="es.elorrieta.gymapp.fragments.PerfilFragment"
         android:label="Mi perfil"
         tools:layout="@layout/fragment_perfil" />

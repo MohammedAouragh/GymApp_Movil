@@ -11,6 +11,7 @@ import android.widget.ImageButton
 import android.widget.Spinner
 import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import es.elorrieta.gymapp.R
@@ -90,13 +91,13 @@ class WorkoutsFragment : Fragment() , AdapterView.OnItemSelectedListener {
             // REGRESAR
             val btnRegresar = view.findViewById<ImageButton>(R.id.btnRegresar)
             btnRegresar.setOnClickListener {
-
+                findNavController().navigateUp()
             }
 
             // PERFIL
             val btnPerfil = view.findViewById<ImageButton>(R.id.btnPerfil)
             btnPerfil.setOnClickListener {
-
+                R.id.PerfilFragment
             }
 
             // NIVEL USUARIO

@@ -64,6 +64,18 @@
     <string name="mi_perfil">Mi perfil</string>
     <string name="foto_de_perfil">Foto de perfil</string>
     <string name="nivel_usuario">Nivel %1$d</string>
+    <!-- ================= PERFIL (RAMA REGISTRO) ================= -->
+    <string name="perfil_foto">Foto de perfil</string>
+    <string name="perfil_titulo">Mi perfil</string>
+    <string name="perfil_nombre">Nombre</string>
+    <string name="perfil_apellidos">Apellidos</string>
+    <string name="perfil_email">Email</string>
+    <string name="perfil_fecha">Fecha de nacimiento (dd/MM/yyyy)</string>
+    <string name="perfil_password">Nueva contraseña</string>
+    <string name="perfil_confirmar_password">Confirmar contraseña</string>
+    <string name="perfil_guardar">Guardar cambios</string>
+    <string name="perfil_volver">Volver</string>
+    <string name="ir_perfil">Mi perfil</string>
 
     <!-- ================= FOTO ================= -->
 
