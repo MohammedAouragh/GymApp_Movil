@@ -82,6 +82,7 @@
             android:layout_height="wrap_content"
             android:enabled="false"
             android:hint="@string/login"
+            android:importantForAutofill="no"
             android:inputType="text" />
 
         <TextView
@@ -96,7 +97,7 @@
             android:layout_height="wrap_content"
             android:enabled="false"
             android:hint="@string/nivel"
-            android:inputType="number" />
+            android:importantForAutofill="no" android:inputType="number" />
 
         <TextView
             android:layout_width="match_parent"
@@ -109,7 +110,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/nombre"
-            android:inputType="textPersonName" />
+            android:importantForAutofill="no" android:inputType="textPersonName" />
 
         <TextView
             android:layout_width="match_parent"
@@ -122,7 +123,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/apellidos"
-            android:inputType="textPersonName" />
+            android:importantForAutofill="no" android:inputType="textPersonName" />
 
         <TextView
             android:layout_width="match_parent"
@@ -135,7 +136,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/email"
-            android:inputType="textEmailAddress" />
+            android:importantForAutofill="no" android:inputType="textEmailAddress" />
 
         <TextView
             android:layout_width="match_parent"
@@ -148,7 +149,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/fecha_de_nacimiento_dd_mm_yyyy"
-            android:inputType="date" />
+            android:importantForAutofill="no" android:inputType="date" />
 
         <TextView
             android:layout_width="match_parent"
@@ -161,7 +162,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/nueva_contrase_a"
-            android:inputType="textPassword" />
+            android:importantForAutofill="no" android:inputType="textPassword" />
 
         <TextView
             android:layout_width="match_parent"
@@ -174,7 +175,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/confirmar_contrase_a"
-            android:inputType="textPassword" />
+            android:importantForAutofill="no" android:inputType="textPassword" />
 
         <TextView
             android:layout_width="match_parent"
