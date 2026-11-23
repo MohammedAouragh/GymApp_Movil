@@ -31,7 +31,7 @@ import androidx.core.graphics.scale
 class PerfilFragment : Fragment() {
 
     private var _binding: FragmentPerfilBinding? = null
-    private val binding get() = _binding!!
+    private val binding get() = binding
 
     private lateinit var db: GymDatabase
     private var usuarioActual: Usuario? = null
