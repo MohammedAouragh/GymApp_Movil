@@ -1,13 +1,17 @@
 package es.elorrieta.gymapp.adapters
 
+import android.content.Intent
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageButton
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import es.elorrieta.gymapp.R
 import es.elorrieta.gymapp.bd.entidades.Workout
+import java.net.URI
 
 
 // fuente: https://developer.android.com/develop/ui/views/layout/recyclerview
@@ -20,12 +24,14 @@ class WorkoutAdapter(private var workouts: List<Workout>) : RecyclerView.Adapter
         val nombreWorkout: TextView
         val nivelWorkout: TextView
         val porcentajeEjercicios: TextView
+       val btnVideo: ImageButton
 
         init {
             // definir click listener aqui
             nombreWorkout = view.findViewById(R.id.nombreWorkout)
             nivelWorkout = view.findViewById(R.id.nivelWorkout)
             porcentajeEjercicios = view.findViewById(R.id.txtEjerciciosCompletados)
+            btnVideo = view.findViewById<ImageButton>(R.id.btnVideo)
         }
     }
 
@@ -53,6 +59,18 @@ class WorkoutAdapter(private var workouts: List<Workout>) : RecyclerView.Adapter
             .getString(R.string.msg_workouts_nivel_workout, workouts.get(position).nivel)
         holder.porcentajeEjercicios.text = holder.itemView.context
             .getString(R.string.msg_workouts_ejercicios_completados, 55)
+
+        val urlVideo: String? = workouts.get(position).video
+
+        holder.btnVideo.visibility = if (urlVideo.isNullOrEmpty()) View.INVISIBLE else View.VISIBLE
+
+        if (!urlVideo.isNullOrEmpty()){
+            holder.btnVideo.setOnClickListener {
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(urlVideo))
+                val chooser = Intent.createChooser(intent, "open with.,,,")
+                holder.itemView.context.startActivity(chooser)
+            }
+        }
     }
 
     // retorna la cantidad de tu conjunto de datos
