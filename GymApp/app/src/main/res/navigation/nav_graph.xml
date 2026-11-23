@@ -54,7 +54,6 @@
 
     </fragment>
 
-    <!-- Pantalla  Registro (TEMPORAL: la hace HANAE) -->
     <fragment
         android:id="@+id/registroFragment"
         android:name="es.elorrieta.gymapp.fragments.RegistroFragment"

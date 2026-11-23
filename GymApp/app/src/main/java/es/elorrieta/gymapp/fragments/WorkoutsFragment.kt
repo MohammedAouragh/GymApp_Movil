@@ -97,7 +97,7 @@ class WorkoutsFragment : Fragment() , AdapterView.OnItemSelectedListener {
             // PERFIL
             val btnPerfil = view.findViewById<ImageButton>(R.id.btnPerfil)
             btnPerfil.setOnClickListener {
-                R.id.PerfilFragment
+                findNavController().navigate(R.id.action_workoutsFragment_to_perfilFragment)
             }
 
             // NIVEL USUARIO
