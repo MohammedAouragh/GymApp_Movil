@@ -2,26 +2,23 @@
 package es.elorrieta.gymapp.fragments
 
 import android.Manifest
-import android.app.Activity
+import android.app.AlertDialog
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Bundle
-import android.provider.MediaStore
+import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
-import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import es.elorrieta.gymapp.R
 import es.elorrieta.gymapp.bd.GymDatabase
 import es.elorrieta.gymapp.bd.entidades.Usuario
 import es.elorrieta.gymapp.databinding.FragmentPerfilBinding
@@ -29,69 +26,52 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
+import androidx.core.graphics.scale
 
 class PerfilFragment : Fragment() {
 
-    private lateinit var binding: FragmentPerfilBinding
+    private var _binding: FragmentPerfilBinding? = null
+    private val binding get() = _binding!!
+
     private lateinit var db: GymDatabase
-    private lateinit var usuarioActual: Usuario
+    private var usuarioActual: Usuario? = null
 
-    private var usuarioCargado = false
+    // Abrir galería
+    private val galeria =
+        registerForActivityResult(
+            ActivityResultContracts.GetContent()
+        ) { uri ->
+            if (uri != null) cargarFoto(uri)
+        }
 
-    // Recibir la foto de la cámara
-    private val camara = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { resultado ->
+    // Abrir cámara
+    private val camara =
+        registerForActivityResult(
+            ActivityResultContracts.TakePicturePreview()
+        ) { bitmap ->
+            if (bitmap != null) guardarFoto(bitmap)
+        }
 
-        if (resultado.resultCode == Activity.RESULT_OK) {
-
-            val datos = resultado.data
-
-            if (datos != null) {
-
-                val extras = datos.extras
-
-                if (extras != null) {
-
-                    val imagen = extras.get("data")
-
-                    if (imagen is Bitmap) {
-                        binding.imgPerfil.setImageBitmap(imagen)
-                        guardarFoto(imagen)
-                    }
-                }
+    // Permiso de cámara
+    private val permisoCamara =
+        registerForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        ) { permitido ->
+            if (permitido) {
+                camara.launch(null)
+            } else {
+                mensaje("Permiso denegado")
             }
         }
-    }
-
-    // Solicitar permiso de cámara
-    private val permisoCamara = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { permitido ->
-
-        if (permitido) {
-            abrirCamara()
-        } else {
-            Toast.makeText(
-                requireContext(),
-                getString(R.string.permiso_denegado),
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-
-        binding = FragmentPerfilBinding.inflate(
-            inflater,
-            container,
-            false
+        _binding = FragmentPerfilBinding.inflate(
+            inflater, container, false
         )
-
         return binding.root
     }
 
@@ -103,13 +83,14 @@ class PerfilFragment : Fragment() {
 
         db = GymDatabase(requireContext())
 
+        // Mostrar foto circular
+        binding.imgPerfil.clipToOutline = true
+
         cargarUsuario()
         gestionarBotones()
-        gestionarTema()
-        gestionarIdioma()
     }
 
-    // Cargar el usuario que inició sesión
+    // Cargar usuario que ha iniciado sesión
     private fun cargarUsuario() {
 
         val prefs = requireContext().getSharedPreferences(
@@ -120,7 +101,7 @@ class PerfilFragment : Fragment() {
         val usuarioId = prefs.getLong("usuarioId", -1L)
 
         if (usuarioId == -1L) {
-            mostrarMensaje(R.string.no_hay_usuarios)
+            mensaje("No hay sesión iniciada")
             return
         }
 
@@ -131,63 +112,164 @@ class PerfilFragment : Fragment() {
             }
 
             if (usuario != null) {
-
                 usuarioActual = usuario
-                usuarioCargado = true
 
-                binding.txtLogin.setText(usuario.login)
-                binding.txtNivel.setText(usuario.nivel.toString())
-                binding.txtNombre.setText(usuario.nombre)
-                binding.txtApellidos.setText(usuario.apellidos)
-                binding.txtEmail.setText(usuario.email)
-                binding.txtFecha.setText(usuario.fechaNacimiento)
-
-                binding.tvNivelCabecera.text = getString(
-                    R.string.nivel_usuario,
-                    usuario.nivel
+                mostrarUsuario(
+                    usuario.nombre,
+                    usuario.apellidos,
+                    usuario.email,
+                    usuario.fechaNacimiento
                 )
 
-                // Mostrar foto o silueta
-                if (usuario.foto != null) {
+                val foto = usuario.foto
 
-                    val foto = usuario.foto
-
-                    if (foto != null) {
-
-                        val imagen = BitmapFactory.decodeByteArray(
-                            foto,
-                            0,
-                            foto.size
-                        )
-
-                        binding.imgPerfil.setImageBitmap(imagen)
-                    }
-
-                } else {
-                    mostrarSilueta()
+                if (foto != null) {
+                    val bitmap = BitmapFactory.decodeByteArray(
+                        foto, 0, foto.size
+                    )
+                    binding.imgPerfil.setImageBitmap(bitmap)
                 }
 
             } else {
-                mostrarMensaje(R.string.no_hay_usuarios)
+                mensaje("Usuario no encontrado")
             }
         }
     }
 
-    // Mostrar silueta cuando no hay foto
-    private fun mostrarSilueta() {
-
-        binding.imgPerfil.setImageResource(
-            android.R.drawable.ic_menu_myplaces
-        )
+    // Mostrar datos
+    private fun mostrarUsuario(
+        nombre: String,
+        apellidos: String,
+        email: String,
+        fecha: String
+    ) {
+        binding.txtNombre.setText(nombre)
+        binding.txtApellidos.setText(apellidos)
+        binding.txtEmail.setText(email)
+        binding.txtFecha.setText(fecha)
     }
 
-    // Guardar cambios del perfil
+    // Seleccionar cámara o galería
+    private fun elegirFoto() {
+
+        val opciones = arrayOf("Cámara", "Galería")
+
+        AlertDialog.Builder(requireContext())
+            .setTitle("Seleccionar foto")
+            .setItems(opciones) { _, opcion ->
+                if (opcion == 0) {
+                    abrirCamara()
+                } else {
+                    galeria.launch("image/*")
+                }
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
+
+    // Comprobar permiso
+    private fun abrirCamara() {
+
+        if (ContextCompat.checkSelfPermission(
+                requireContext(),
+                Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
+            camara.launch(null)
+        } else {
+            permisoCamara.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    // Leer foto de galería
+    private fun cargarFoto(uri: Uri) {
+
+        viewLifecycleOwner.lifecycleScope.launch {
+
+            val bitmap = withContext(Dispatchers.IO) {
+                try {
+                    requireContext().contentResolver
+                        .openInputStream(uri)?.use {
+                            BitmapFactory.decodeStream(it)
+                        }
+                } catch (_: Exception) {
+                    null
+                }
+            }
+
+            if (bitmap != null) {
+                guardarFoto(bitmap)
+            } else {
+                mensaje("Error al cargar foto")
+            }
+        }
+    }
+
+    // Guardar foto en Room
+    private fun guardarFoto(foto: Bitmap) {
+
+        val usuario = usuarioActual ?: return
+
+        binding.btnGuardar.isEnabled = false
+
+        viewLifecycleOwner.lifecycleScope.launch {
+
+            val guardada = withContext(Dispatchers.IO) {
+                try {
+                    val stream = ByteArrayOutputStream()
+
+                    // Reducir tamaño de imagen
+                    val ancho = foto.width
+                    val alto = foto.height
+                    val escala = minOf(
+                        1f,
+                        512f / maxOf(ancho, alto)
+                    )
+
+                    val reducida = foto.scale(
+                        (ancho * escala).toInt().coerceAtLeast(1),
+                        (alto * escala).toInt().coerceAtLeast(1)
+                    )
+
+                    reducida.compress(
+                        Bitmap.CompressFormat.JPEG,
+                        80,
+                        stream
+                    )
+
+                    val nuevaFoto = stream.toByteArray()
+
+                    // Actualizar foto en la base de datos
+                    val usuarioActualizado = usuario.copy(
+                        foto = nuevaFoto
+                    )
+
+                    db.getUsuarioDao().update(usuarioActualizado)
+
+                    usuarioActual = usuarioActualizado
+
+                    true
+
+                } catch (_: Exception) {
+                    false
+                }
+            }
+
+            if (guardada) {
+                binding.imgPerfil.setImageBitmap(foto)
+                mensaje("Foto guardada")
+            } else {
+                mensaje("Error al guardar foto")
+            }
+
+            binding.btnGuardar.isEnabled = true
+        }
+    }
+
+    // Guardar cambios
     private fun guardarCambios() {
 
-        if (!usuarioCargado) {
-            mostrarMensaje(R.string.no_hay_usuarios)
-            return
-        }
+        val usuario = usuarioActual ?: return
 
         val nombre = binding.txtNombre.text.toString().trim()
         val apellidos = binding.txtApellidos.text.toString().trim()
@@ -196,165 +278,86 @@ class PerfilFragment : Fragment() {
         val pass = binding.txtPassword.text.toString()
         val confirmar = binding.txtConfirmarPassword.text.toString()
 
-        if (nombre.isEmpty() || apellidos.isEmpty() ||
-            email.isEmpty() || fecha.isEmpty()) {
-
-            mostrarMensaje(R.string.completa_campos)
+        if (nombre.isEmpty() ||
+            apellidos.isEmpty() ||
+            email.isEmpty() ||
+            fecha.isEmpty()
+        ) {
+            mensaje("Completa los campos")
             return
         }
 
-        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-
-            mostrarMensaje(R.string.email_incorrecto)
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            binding.txtEmail.error = "Email incorrecto"
             return
         }
 
         if (pass != confirmar) {
-
-            mostrarMensaje(R.string.contrasenas_no_coinciden)
+            binding.txtConfirmarPassword.error =
+                "Las contraseñas no coinciden"
             return
         }
 
-        val usuarioEditado = usuarioActual.copy()
-
-        usuarioEditado.nombre = nombre
-        usuarioEditado.apellidos = apellidos
-        usuarioEditado.email = email
-        usuarioEditado.fechaNacimiento = fecha
-
-        if (pass.isNotEmpty()) {
-            usuarioEditado.pass = pass
-        }
-
-        viewLifecycleOwner.lifecycleScope.launch {
-
-            try {
-
-                withContext(Dispatchers.IO) {
-                    db.getUsuarioDao().update(usuarioEditado)
-                }
-
-                usuarioActual = usuarioEditado
-
-                binding.txtPassword.setText("")
-                binding.txtConfirmarPassword.setText("")
-
-                mostrarMensaje(R.string.cambios_guardados)
-
-            } catch (e: Exception) {
-
-                mostrarMensaje(R.string.error_guardar)
-            }
-        }
-    }
-
-    // Guardar foto en Room
-    private fun guardarFoto(foto: Bitmap) {
-
-        if (!usuarioCargado) {
+        if (pass.isNotEmpty() && pass.length < 8) {
+            binding.txtPassword.error = "Mínimo 8 caracteres"
             return
         }
 
-        viewLifecycleOwner.lifecycleScope.launch {
-
-            try {
-
-                val bytes = withContext(Dispatchers.IO) {
-
-                    val stream = ByteArrayOutputStream()
-
-                    foto.compress(
-                        Bitmap.CompressFormat.JPEG,
-                        80,
-                        stream
-                    )
-
-                    stream.toByteArray()
-                }
-
-                val usuarioEditado = usuarioActual.copy()
-                usuarioEditado.foto = bytes
-
-                withContext(Dispatchers.IO) {
-                    db.getUsuarioDao().update(usuarioEditado)
-                }
-
-                usuarioActual = usuarioEditado
-
-                mostrarMensaje(R.string.foto_guardada)
-
-            } catch (e: Exception) {
-
-                mostrarMensaje(R.string.error_foto)
-            }
-        }
-    }
-
-    // Borrar foto del perfil
-    private fun borrarFoto() {
-
-        if (!usuarioCargado) {
-            return
-        }
+        binding.btnGuardar.isEnabled = false
 
         viewLifecycleOwner.lifecycleScope.launch {
 
-            try {
+            val resultado = withContext(Dispatchers.IO) {
+                try {
+                    val existente =
+                        db.getUsuarioDao().getByEmail(email)
 
-                val usuarioEditado = usuarioActual.copy()
-                usuarioEditado.foto = null
+                    if (existente != null &&
+                        existente.id != usuario.id
+                    ) {
+                        "email"
+                    } else {
 
-                withContext(Dispatchers.IO) {
-                    db.getUsuarioDao().update(usuarioEditado)
+                        val actualizado = usuario.copy(
+                            nombre = nombre,
+                            apellidos = apellidos,
+                            email = email,
+                            fechaNacimiento = fecha,
+                            pass = pass.ifEmpty {
+                                usuario.pass
+                            }
+                        )
+
+                        db.getUsuarioDao().update(actualizado)
+                        usuarioActual = actualizado
+
+                        "ok"
+                    }
+
+                } catch (_: Exception) {
+                    "error"
+                }
+            }
+
+            when (resultado) {
+                "ok" -> {
+                    mensaje("Cambios guardados")
+                    binding.txtPassword.text.clear()
+                    binding.txtConfirmarPassword.text.clear()
                 }
 
-                usuarioActual = usuarioEditado
+                "email" -> {
+                    binding.txtEmail.error =
+                        "Este email ya está registrado"
+                }
 
-                mostrarSilueta()
-                mostrarMensaje(R.string.foto_borrada)
-
-            } catch (e: Exception) {
-
-                mostrarMensaje(R.string.error_foto)
+                else -> {
+                    mensaje("Error al guardar cambios")
+                }
             }
+
+            binding.btnGuardar.isEnabled = true
         }
-    }
-
-    // Abrir cámara con Intent
-    private fun abrirCamara() {
-
-        val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-
-        try {
-            camara.launch(intent)
-        } catch (e: Exception) {
-            mostrarMensaje(R.string.error_camara)
-        }
-    }
-
-    // Comprobar permiso de cámara
-    private fun pedirPermisoCamara() {
-
-        val permiso = ContextCompat.checkSelfPermission(
-            requireContext(),
-            Manifest.permission.CAMERA
-        )
-
-        if (permiso == PackageManager.PERMISSION_GRANTED) {
-            abrirCamara()
-        } else {
-            permisoCamara.launch(Manifest.permission.CAMERA)
-        }
-    }
-
-    // Mostrar mensajes
-    private fun mostrarMensaje(mensaje: Int) {
-
-        Toast.makeText(
-            requireContext(),
-            getString(mensaje),
-            Toast.LENGTH_SHORT
-        ).show()
     }
 
     // Botones
@@ -364,12 +367,8 @@ class PerfilFragment : Fragment() {
             guardarCambios()
         }
 
-        binding.btnFoto.setOnClickListener {
-            pedirPermisoCamara()
-        }
-
-        binding.btnBorrarFoto.setOnClickListener {
-            borrarFoto()
+        binding.imgPerfil.setOnClickListener {
+            elegirFoto()
         }
 
         binding.btnVolver.setOnClickListener {
@@ -377,81 +376,16 @@ class PerfilFragment : Fragment() {
         }
     }
 
-//tema
-    private fun gestionarTema() {
-
-        val prefs = requireContext().getSharedPreferences(
-            "gymapp_prefs",
-            Context.MODE_PRIVATE
-        )
-
-        // Recuperar el tema
-        val oscuro = prefs.getBoolean("temaOscuro", false)
-
-        if (oscuro) {
-            binding.rbOscuro.isChecked = true
-        } else {
-            binding.rbClaro.isChecked = true
-        }
-
-        // Cambiar y guardar el tema
-        binding.rgTema.setOnCheckedChangeListener { grupo, id ->
-
-            if (id == R.id.rbOscuro) {
-
-                prefs.edit().putBoolean("temaOscuro", true).apply()
-
-                AppCompatDelegate.setDefaultNightMode(
-                    AppCompatDelegate.MODE_NIGHT_YES
-                )
-
-            } else if (id == R.id.rbClaro) {
-
-                prefs.edit().putBoolean("temaOscuro", false).apply()
-
-                AppCompatDelegate.setDefaultNightMode(
-                    AppCompatDelegate.MODE_NIGHT_NO
-                )
-            }
-        }
+    private fun mensaje(texto: String) {
+        Toast.makeText(
+            requireContext(),
+            texto,
+            Toast.LENGTH_SHORT
+        ).show()
     }
-//idioma
-    private fun gestionarIdioma() {
 
-        val prefs = requireContext().getSharedPreferences(
-            "gymapp_prefs",
-            Context.MODE_PRIVATE
-        )
-
-        // Recuperar el idioma guardado
-        val idioma = prefs.getString("idioma", "es")
-
-        if (idioma == "en") {
-            binding.rbEnglish.isChecked = true
-        } else if (idioma == "ar") {
-            binding.rbArabe.isChecked = true
-        } else {
-            binding.rbCastellano.isChecked = true
-        }
-
-        // Cambiar y guardar el idioma
-        binding.rgIdioma.setOnCheckedChangeListener { grupo, id ->
-
-            var nuevoIdioma = "es"
-
-            if (id == R.id.rbEnglish) {
-                nuevoIdioma = "en"
-            } else if (id == R.id.rbArabe) {
-                nuevoIdioma = "ar"
-            }
-
-            if (idioma != nuevoIdioma) {
-                prefs.edit().putString("idioma", nuevoIdioma).apply()
-
-                AppCompatDelegate.setApplicationLocales(
-                    LocaleListCompat.forLanguageTags(nuevoIdioma)
-                )
-            }
-        }
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

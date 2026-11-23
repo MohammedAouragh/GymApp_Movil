@@ -33,7 +33,7 @@ abstract class GymDatabase : RoomDatabase() {
     // Patrón Singleton (UD4.2): solo existe UNA instancia de la base de datos en toda la App
     companion object {
         @Volatile
-        private var instance: GymDatabase? = null //guarda la única instancia. Al principio vale null
+        private var instance: GymDatabase? = null //Guarda la única instancia. Al principio vale null
         private val LOCK = Any()
 
         // Se usa así desde cualquier pantalla: val db = GymDatabase(requireContext())
