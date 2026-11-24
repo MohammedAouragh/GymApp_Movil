@@ -15,7 +15,8 @@ import java.net.URI
 
 
 // fuente: https://developer.android.com/develop/ui/views/layout/recyclerview
-class WorkoutAdapter(private var workouts: List<Workout>) : RecyclerView.Adapter<WorkoutAdapter.WorkoutHolder>(){
+class WorkoutAdapter(private var workouts: List<Workout> ,
+                     private val onWorkoutClick: (Workout) -> Unit) : RecyclerView.Adapter<WorkoutAdapter.WorkoutHolder>(){
 
     /**
      * proporciona una referencia al tipo de vista que esta utilizando
@@ -52,6 +53,7 @@ class WorkoutAdapter(private var workouts: List<Workout>) : RecyclerView.Adapter
      * (invocado por el layout manager)
      */
     override fun onBindViewHolder( holder: WorkoutHolder, position: Int ) {
+
         // obtiene el elemento de tus datos en esta posicion
         // y reemplaza el contenido de la vista con este elemento
         holder.nombreWorkout.text = workouts.get(position).nombre
@@ -59,6 +61,15 @@ class WorkoutAdapter(private var workouts: List<Workout>) : RecyclerView.Adapter
             .getString(R.string.msg_workouts_nivel_workout, workouts.get(position).nivel)
         holder.porcentajeEjercicios.text = holder.itemView.context
             .getString(R.string.msg_workouts_ejercicios_completados, 55)
+
+        holder.itemView.setOnClickListener {
+
+            val pos = holder.bindingAdapterPosition
+
+            if (pos != RecyclerView.NO_POSITION) {
+                onWorkoutClick(workouts[pos])
+            }
+        }
 
         val urlVideo: String? = workouts.get(position).video
 

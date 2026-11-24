@@ -55,6 +55,10 @@
             android:id="@+id/action_workoutsFragment_to_entrenadorFragment"
             app:destination="@id/entrenadorFragment" />
 
+        <action
+            android:id="@+id/action_workoutsFragment_to_ejerciciosFragment"
+            app:destination="@id/ejerciciosFragment" />
+
     </fragment>
 
     <!-- Pantalla Entrenador -->
@@ -95,4 +99,34 @@
         android:label="Mi perfil"
         tools:layout="@layout/fragment_perfil" />
 
+
+    <fragment
+        android:id="@+id/ejerciciosFragment"
+        android:name="es.elorrieta.gymapp.fragments.EjerciciosFragment"
+        android:label="EjerciciosFragment"
+        tools:layout="@layout/fragment_ejercicios">
+
+        <argument
+            android:name="workoutId"
+            app:argType="long" />
+
+        <action
+            android:id="@+id/action_ejerciciosFragment_to_perfilFragment"
+            app:destination="@id/PerfilFragment" />
+        <action
+            android:id="@+id/action_ejerciciosFragment_to_detalleEjercicioFragment"
+            app:destination="@id/detalleEjercicioFragment"/>
+
+    </fragment>
+    <fragment
+        android:id="@+id/detalleEjercicioFragment"
+        android:name="es.elorrieta.gymapp.fragments.DetalleEjercicioFragment"
+        android:label="DetalleEjercicioFragment"
+        tools:layout="@layout/fragment_detalle_ejercicio">
+
+        <argument
+            android:name="ejercicioId"
+            app:argType="long" />
+
+    </fragment>
 </navigation>

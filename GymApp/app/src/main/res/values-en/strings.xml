@@ -135,4 +135,36 @@
     <string name="perfil_volver">Back</string>
     <string name="ir_perfil">My profile</string>
 
+    <!-- EXERCISES SCREEN -->
+
+    <string name="ejercicios_titulo">Exercises</string>
+
+    <string name="ejercicios_filtrar">Filter by type</string>
+
+    <string name="ejercicios_todos">All types</string>
+
+    <string name="ejercicios_completar_workout">Complete Workout</string>
+
+    <string name="ejercicios_desmarcar_workout">Unmark Workout</string>
+
+    <string name="ejercicios_volver">Back</string>
+
+    <string name="ejercicios_sin_resultados">No exercises available</string>
+
+    <string name="ejercicios_completado">✓ Completed</string>
+
+    <string name="ejercicios_pendiente">Pending</string>
+
+    <string name="ejercicios_tiempo">Estimated time: %1$d min</string>
+
+    <string name="ejercicios_nombre_orden">%1$d. %2$s</string>
+
+    <string name="ejercicios_workout_completado">Workout completed successfully</string>
+
+    <string name="ejercicios_workout_desmarcado">Workout unmarked successfully</string>
+
+    <string name="ejercicios_error">Error performing the operation</string>
+
+    <string name="ejercicios_error_datos">User or workout not found</string>
+
 </resources>

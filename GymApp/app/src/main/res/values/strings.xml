@@ -137,4 +137,36 @@
     <string name="msg_workouts_ejercicios_completados">%d%% de ejercicios completados</string>
     <string name="msg_workouts_nivel_workout">Nivel %d</string>
 
+    <!-- PANTALLA EJERCICIOS -->
+
+    <string name="ejercicios_titulo">Ejercicios</string>
+
+    <string name="ejercicios_filtrar">Filtrar por tipo</string>
+
+    <string name="ejercicios_todos">Todos los tipos</string>
+
+    <string name="ejercicios_completar_workout">Completar Workout</string>
+
+    <string name="ejercicios_desmarcar_workout">Desmarcar Workout</string>
+
+    <string name="ejercicios_volver">Volver</string>
+
+    <string name="ejercicios_sin_resultados">No hay ejercicios disponibles</string>
+
+    <string name="ejercicios_completado">✓ Completado</string>
+
+    <string name="ejercicios_pendiente">Pendiente</string>
+
+    <string name="ejercicios_tiempo">Tiempo estimado: %1$d min</string>
+
+    <string name="ejercicios_nombre_orden">%1$d. %2$s</string>
+
+    <string name="ejercicios_workout_completado">Workout completado correctamente</string>
+
+    <string name="ejercicios_workout_desmarcado">Workout desmarcado correctamente</string>
+
+    <string name="ejercicios_error">Error al realizar la operación</string>
+
+    <string name="ejercicios_error_datos">No se ha encontrado el usuario o el workout</string>
+
 </resources>

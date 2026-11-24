@@ -106,7 +106,16 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
                 db.getWorkoutDao().getAll()
             }
 
-            wAdapter = WorkoutAdapter(listaWorkouts)
+            wAdapter = WorkoutAdapter(listaWorkouts) { workout ->
+
+                val bundle = Bundle()
+                bundle.putLong("workoutId", workout.id)
+
+                findNavController().navigate(
+                    R.id.action_workoutsFragment_to_ejerciciosFragment,
+                    bundle
+                )
+            }
 
             recyclerWorkouts = view.findViewById(R.id.listaDeReciclamiento)
             recyclerWorkouts.layoutManager = LinearLayoutManager(requireContext())

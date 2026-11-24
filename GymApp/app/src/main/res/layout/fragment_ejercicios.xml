@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".fragments.EjerciciosFragment">
+
+    <include
+        android:id="@+id/cabecera"
+        layout="@layout/layout_cabecera"
+
+        />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:text="@string/ejercicios_filtrar"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp" />
+
+    <Spinner
+        android:id="@+id/spinnerTipoEjercicio"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="#B6FF00" />
+
+    <!-- MENSAJE SIN EJERCICIOS -->
+
+    <TextView
+        android:id="@+id/txtSinEjercicios"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="20dp"
+        android:text="@string/ejercicios_sin_resultados"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+    <!-- RECYCLERVIEW -->
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerEjercicios"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="15dp"
+        android:layout_weight="1" />
+
+    <!-- COMPLETAR WORKOUT -->
+
+    <Button
+        android:id="@+id/btnCompletarWorkout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#B6FF00"
+        android:text="@string/ejercicios_completar_workout"
+        android:textColor="#101114" />
+
+    <!-- DESMARCAR WORKOUT -->
+
+    <Button
+        android:id="@+id/btnDesmarcarWorkout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#35383D"
+        android:text="@string/ejercicios_desmarcar_workout"
+        android:textColor="#FFFFFF" />
+
+    <!-- VOLVER -->
+
+    <Button
+        android:id="@+id/btnVolverEjercicios"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#35383D"
+        android:text="@string/ejercicios_volver"
+        android:textColor="#FFFFFF" />
+
+</LinearLayout>
