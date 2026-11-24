@@ -1,5 +1,4 @@
 package es.elorrieta.gymapp.fragments
-
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -13,6 +12,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import android.widget.ImageButton
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
@@ -21,6 +21,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import es.elorrieta.gymapp.R
+import es.elorrieta.gymapp.utils.CabeceraHelper
 import es.elorrieta.gymapp.bd.GymDatabase
 import es.elorrieta.gymapp.bd.entidades.Usuario
 import es.elorrieta.gymapp.databinding.FragmentPerfilBinding
@@ -36,7 +37,6 @@ class PerfilFragment : Fragment() {
     private lateinit var usuarioActual: Usuario
     private var usuarioCargado = false
 
-    // Recibir la foto de la cámara
     private val camara = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { resultado ->
@@ -55,7 +55,6 @@ class PerfilFragment : Fragment() {
         }
     }
 
-    // Pedir permiso de cámara
     private val permisoCamara = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { permitido ->
@@ -76,6 +75,7 @@ class PerfilFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         db = GymDatabase(requireContext())
+        CabeceraHelper.configurar(this, view, getString(R.string.mi_perfil))
         cargarUsuario()
         gestionarBotones()
         gestionarTema()
@@ -110,7 +110,6 @@ class PerfilFragment : Fragment() {
             binding.txtApellidos.setText(usuario.apellidos)
             binding.txtEmail.setText(usuario.email)
             binding.txtFecha.setText(usuario.fechaNacimiento)
-            binding.tvNivelCabecera.text = getString(R.string.nivel_usuario, usuario.nivel)
 
             val foto = usuario.foto
             if (foto != null) {
@@ -126,7 +125,6 @@ class PerfilFragment : Fragment() {
         binding.imgPerfil.setImageResource(android.R.drawable.ic_menu_myplaces)
     }
 
-    // Validar y guardar los datos
     private fun guardarCambios() {
         if (!usuarioCargado) {
             mostrarMensaje(R.string.no_hay_usuarios)
@@ -177,7 +175,6 @@ class PerfilFragment : Fragment() {
         }
     }
 
-    // Guardar foto en Room
     private fun guardarFoto(foto: Bitmap) {
         if (!usuarioCargado) return
 
@@ -201,7 +198,6 @@ class PerfilFragment : Fragment() {
         }
     }
 
-    // Borrar foto de Room
     private fun borrarFoto() {
         if (!usuarioCargado) return
 
@@ -221,7 +217,6 @@ class PerfilFragment : Fragment() {
         }
     }
 
-    // Abrir cámara con Intent
     private fun abrirCamara() {
         val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
         try {
@@ -231,7 +226,6 @@ class PerfilFragment : Fragment() {
         }
     }
 
-    // Comprobar permiso antes de abrir cámara
     private fun pedirPermisoCamara() {
         val permiso = ContextCompat.checkSelfPermission(
             requireContext(), Manifest.permission.CAMERA
@@ -247,15 +241,16 @@ class PerfilFragment : Fragment() {
         Toast.makeText(requireContext(), getString(mensaje), Toast.LENGTH_SHORT).show()
     }
 
-    // Botones del perfil
     private fun gestionarBotones() {
         binding.btnGuardar.setOnClickListener { guardarCambios() }
         binding.btnFoto.setOnClickListener { pedirPermisoCamara() }
         binding.btnBorrarFoto.setOnClickListener { borrarFoto() }
-        binding.btnVolver.setOnClickListener { findNavController().navigateUp() }
+        val btnVolver = binding.root.findViewById<ImageButton>(R.id.btnPerfil)
+        btnVolver.setImageResource(R.drawable.back)
+        btnVolver.contentDescription = getString(R.string.volver)
+        btnVolver.setOnClickListener { findNavController().navigateUp() }
     }
 
-    // Cambiar y guardar tema
     private fun gestionarTema() {
         val prefs = requireContext().getSharedPreferences("gymapp_prefs", Context.MODE_PRIVATE)
         val oscuro = prefs.getBoolean("temaOscuro", false)
@@ -277,7 +272,6 @@ class PerfilFragment : Fragment() {
         }
     }
 
-    // Cambiar y guardar idioma
     private fun gestionarIdioma() {
         val prefs = requireContext().getSharedPreferences("gymapp_prefs", Context.MODE_PRIVATE)
         val idioma = prefs.getString("idioma", "es")
