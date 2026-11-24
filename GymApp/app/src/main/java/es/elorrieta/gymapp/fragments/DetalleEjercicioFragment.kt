@@ -17,6 +17,7 @@ import es.elorrieta.gymapp.bd.GymDatabase
 import es.elorrieta.gymapp.bd.entidades.Ejercicio
 import es.elorrieta.gymapp.bd.entidades.EjercicioCompletado
 import es.elorrieta.gymapp.bd.entidades.Usuario
+import es.elorrieta.gymapp.bd.entidades.WorkoutCompletado
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -99,7 +100,7 @@ class DetalleEjercicioFragment : Fragment() {
 
                     view.findViewById<CheckBox>(R.id.cbxCompletado).setOnCheckedChangeListener { _, isChecked ->
                         if(isChecked){
-                            db.getEjercicioCompletadoDao().insert(EjercicioCompletado(0, usuario.id, ejercicio.id))
+                            marcarCompletado(ejercicio, usuario)
                         } else{
 
                         }
@@ -123,21 +124,20 @@ class DetalleEjercicioFragment : Fragment() {
     }
 
 
-    private fun marcarCompletado(ejercicio: Ejercicio){
-        val idEjerSel = ejercicio.id
+    private fun marcarCompletado(ejercicio: Ejercicio, usuario: Usuario){
         val ordenEjerSel = ejercicio.orden
         val workoutId = ejercicio.workoutId
 
-        val listaEjercicios: List<Ejercicio> = db.getEjercicioDao().getByWorkout(workoutId)
-        
-        if (listaEjercicios.isNotEmpty()){
-            val ultimo: Ejercicio = listaEjercicios.get(listaEjercicios.size - 1)
+        viewLifecycleOwner.lifecycleScope.launch (Dispatchers.IO){
+            val listaEjercicios: List<Ejercicio> = db.getEjercicioDao().getByWorkout(workoutId)
 
-            // si es el ultimo de la serie
-            if(ultimo.orden == ordenEjerSel){
-
-            } else{
-
+            if (listaEjercicios.isNotEmpty()){
+                for (h in listaEjercicios){
+                    if(h.orden <= ordenEjerSel){
+                        val ejerComp = EjercicioCompletado(usuarioId = usuario.id, ejercicioId = h.id)
+                        db.getEjercicioCompletadoDao().insert(ejerComp)
+                    }
+                }
             }
         }
     }
