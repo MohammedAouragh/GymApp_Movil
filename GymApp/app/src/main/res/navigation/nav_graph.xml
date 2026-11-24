@@ -124,6 +124,11 @@
         android:label="DetalleEjercicioFragment"
         tools:layout="@layout/fragment_detalle_ejercicio">
 
+
+        <action
+            android:id="@+id/action_ejercicio_detalle_fragment_to_perfil_fragment"
+            app:destination="@id/PerfilFragment" />
+
         <argument
             android:name="ejercicioId"
             app:argType="long" />

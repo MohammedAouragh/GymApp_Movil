@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFF00"
-    tools:context=".fragments.EjercicioFragment">
+    tools:context=".fragments.DetalleEjercicioFragment">
 
     <TextView
         android:id="@+id/txt_descripcion_ejercicio"

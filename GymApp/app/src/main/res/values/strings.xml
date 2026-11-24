@@ -185,5 +185,6 @@
     <string name="val_frg_ejercicio_descripcion">descripcion del ejer</string>
     <string name="val_frg_ejercicio_nombre_ejercicio">el nombre del ejer</string>
     <string name="label_frg_ejer_checkbox_completado">COMPLETADO?</string>
+    <string name="ejercicio_detalles_error">Error: usuario no encontrado</string>
 
 </resources>
