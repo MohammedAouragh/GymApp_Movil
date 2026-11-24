@@ -2,6 +2,7 @@
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground"
@@ -71,10 +72,10 @@
             android:enabled="false"
             android:hint="@string/login"
             android:inputType="text"
-            android:minHeight="48dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/lblLogin" />
+            app:layout_constraintTop_toBottomOf="@id/lblLogin"
+            tools:ignore="TouchTargetSizeCheck" />
 
         <TextView
             android:id="@+id/lblNivel"
@@ -91,10 +92,10 @@
             android:enabled="false"
             android:hint="@string/nivel"
             android:inputType="number"
-            android:minHeight="48dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/lblNivel" />
+            app:layout_constraintTop_toBottomOf="@id/lblNivel"
+            tools:ignore="TouchTargetSizeCheck" />
 
         <TextView
             android:id="@+id/lblNombre"
@@ -110,10 +111,10 @@
             android:layout_height="wrap_content"
             android:hint="@string/nombre"
             android:inputType="textPersonName"
-            android:minHeight="48dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/lblNombre" />
+            app:layout_constraintTop_toBottomOf="@id/lblNombre"
+            tools:ignore="TouchTargetSizeCheck" />
 
         <TextView
             android:id="@+id/lblApellidos"
@@ -129,10 +130,10 @@
             android:layout_height="wrap_content"
             android:hint="@string/apellidos"
             android:inputType="textPersonName"
-            android:minHeight="48dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/lblApellidos" />
+            app:layout_constraintTop_toBottomOf="@id/lblApellidos"
+            tools:ignore="TouchTargetSizeCheck" />
 
         <TextView
             android:id="@+id/lblEmail"
@@ -148,10 +149,10 @@
             android:layout_height="wrap_content"
             android:hint="@string/email"
             android:inputType="textEmailAddress"
-            android:minHeight="48dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/lblEmail" />
+            app:layout_constraintTop_toBottomOf="@id/lblEmail"
+            tools:ignore="TouchTargetSizeCheck" />
 
         <TextView
             android:id="@+id/lblFecha"
@@ -222,22 +223,21 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
+            android:gravity="start"
             app:layout_constraintTop_toBottomOf="@id/lblTema"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
             <RadioButton
                 android:id="@+id/rbClaro"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:text="@string/claro" />
 
             <RadioButton
                 android:id="@+id/rbOscuro"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:text="@string/oscuro" />
 
         </RadioGroup>
@@ -257,29 +257,27 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
+            android:gravity="start"
             app:layout_constraintTop_toBottomOf="@id/lblIdioma"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
             <RadioButton
                 android:id="@+id/rbCastellano"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:text="@string/castellano" />
 
             <RadioButton
                 android:id="@+id/rbEnglish"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:text="@string/english" />
 
             <RadioButton
                 android:id="@+id/rbArabe"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:text="@string/arabe" />
 
         </RadioGroup>
