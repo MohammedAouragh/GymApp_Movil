@@ -82,10 +82,16 @@ class DetalleEjercicioFragment : Fragment() {
 
 
                 if (ejercicio != null && usuario != null) {
+                   // nivel user
+                    view.findViewById<TextView>(R.id.txt_nivel_usuario).text = getString(R.string.msg_frg_ejercicio_nivel_usuario,
+                        usuario.nivel)
+
+                    // datos ejercicio
                     view.findViewById<TextView>(R.id.txt_nombre_ejercicio).text = ejercicio.nombre
                     view.findViewById<TextView>(R.id.txt_descripcion_ejercicio).text = ejercicio.descripcion
                     view.findViewById<TextView>(R.id.txt_tipo_ejercicio).text = ejercicio.tipo
-                    view.findViewById<TextView>(R.id.txt_tiempo_estimado_ejercicio).text = getString(R.string.val_frg_ejercicio_tiempo_estimado, ejercicio.tiempoEstimado)
+                    view.findViewById<TextView>(R.id.txt_tiempo_estimado_ejercicio).text = getString(R.string.val_frg_ejercicio_tiempo_estimado,
+                        ejercicio.tiempoEstimado)
 
                     val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id, ejercicio.id) == 1
                     view.findViewById<TextView>(R.id.txtEstadoEjercicio).text = completado.toString()
@@ -106,7 +112,7 @@ class DetalleEjercicioFragment : Fragment() {
                    }
 
                    view.findViewById<Button>(R.id.btnVolver).setOnClickListener {
-
+                        findNavController().navigateUp()
                    }
                 }
             }
