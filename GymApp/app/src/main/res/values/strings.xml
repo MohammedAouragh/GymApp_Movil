@@ -168,5 +168,9 @@
     <string name="ejercicios_error">Error al realizar la operación</string>
 
     <string name="ejercicios_error_datos">No se ha encontrado el usuario o el workout</string>
-
+    <!-- Detalle del ejercicio -->
+    <string name="detalle_titulo">Detalle del Ejercicio</string>
+    <string name="detalle_completar">Completar Ejercicio</string>
+    <string name="detalle_desmarcar">Desmarcar Ejercicio</string>
+    <string name="detalle_error">No se ha encontrado el ejercicio</string>
 </resources>

@@ -166,5 +166,10 @@
     <string name="ejercicios_error">Error performing the operation</string>
 
     <string name="ejercicios_error_datos">User or workout not found</string>
-
+    <!-- Exercise Details -->
+    <string name="detalle_titulo">Exercise Details</string>
+    <string name="detalle_completar">Complete Exercise</string>
+    <string name="detalle_desmarcar">Mark Exercise as Incomplete</string>
+    <string name="detalle_error">Exercise not found</string>
 </resources>
+

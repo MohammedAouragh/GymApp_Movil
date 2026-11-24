@@ -501,12 +501,7 @@ class EjerciciosFragment : Fragment(),
             // Actualizar RecyclerView sin perder el filtro
             aplicarFiltro()
             actualizarNivelCabecera()
-            // Actualizar el nivel de la cabecera
-            CabeceraHelper.configurar(
-                this@EjerciciosFragment,
-                requireView(),
-                "Ejercicios"
-            )
+
             Toast.makeText(
                 requireContext(),
                 R.string.ejercicios_workout_desmarcado,
