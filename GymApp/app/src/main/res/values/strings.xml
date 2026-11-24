@@ -168,9 +168,22 @@
     <string name="ejercicios_error">Error al realizar la operación</string>
 
     <string name="ejercicios_error_datos">No se ha encontrado el usuario o el workout</string>
-    <!-- Detalle del ejercicio -->
-    <string name="detalle_titulo">Detalle del Ejercicio</string>
-    <string name="detalle_completar">Completar Ejercicio</string>
-    <string name="detalle_desmarcar">Desmarcar Ejercicio</string>
-    <string name="detalle_error">No se ha encontrado el ejercicio</string>
+
+   <!-- EJERCICIO DETALLE STRINGS -->
+    <string name="frg_ejercicio_titulo">¡¡¡DETALE EJERCICIO!!</string>
+    <string name="label_frg_ejer_nombre_ejercicio">Nombre ejercicio:</string>
+    <string name="msg_frg_ejercicio_nivel_usuario">Nivel %d</string>
+    <string name="label_frg_ejer_descripcion">Descripcion ejercicio:</string>
+    <string name="label_frg_ejer_tipo">Tipo ejercicio:</string>
+    <string name="label_frg_ejer_tiempo_esti">Tiempo estimado:</string>
+    <string name="val_frg_ejercicio_btn_volver">VOLVER</string>
+    <string name="label_frg_ejer_perfil">perfil</string>
+    <string name="label_frg_ejer_estado">estado:</string>
+    <string name="val_frg_ejercicio_btn_estado">pendiente</string>
+    <string name="val_frg_ejercicio_tiempo_estimado">%d minuto(s)</string>
+    <string name="val_frg_ejercicio_tipo">tipo_ejer</string>
+    <string name="val_frg_ejercicio_descripcion">descripcion del ejer</string>
+    <string name="val_frg_ejercicio_nombre_ejercicio">el nombre del ejer</string>
+    <string name="label_frg_ejer_checkbox_completado">COMPLETADO?</string>
+
 </resources>
