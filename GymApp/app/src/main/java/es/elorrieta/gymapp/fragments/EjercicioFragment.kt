@@ -5,7 +5,12 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.CheckBox
+import android.widget.TextView
 import es.elorrieta.gymapp.R
+import es.elorrieta.gymapp.bd.GymDatabase
+import es.elorrieta.gymapp.bd.entidades.Ejercicio
+import es.elorrieta.gymapp.bd.entidades.Usuario
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -21,6 +26,7 @@ class EjercicioFragment : Fragment() {
     // TODO: Rename and change types of parameters
     private var param1: String? = null
     private var param2: String? = null
+    private lateinit var db: GymDatabase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,8 +41,40 @@ class EjercicioFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_ejercicio, container, false)
+        val  view = inflater.inflate(R.layout.fragment_ejercicio, container, false)
+
+
+        val idEjer: Number? = arguments?.getInt("idEjercicio")
+        val idUsuario: Number? = arguments?.getInt("idUsuario")
+        // debe gestionarse el error, pero eso al final
+
+        // obtener el eejer por id
+        val ejercicio: Ejercicio? = db.getEjercicioDao().getById(idEjer as Long)
+        val usuario: Usuario? = db.getUsuarioDao().getById(idUsuario as Long)
+
+        if (ejercicio != null && usuario != null) {
+            view.findViewById<TextView>(R.id.txt_nombre_ejercicio).text = ejercicio.nombre
+            view.findViewById<TextView>(R.id.txt_descripcion_ejercicio).text = ejercicio.descripcion
+            view.findViewById<TextView>(R.id.txt_tipo_ejercicio).text = ejercicio.tipo
+            view.findViewById<TextView>(R.id.txt_tiempo_estimado_ejercicio).text = getString(R.string.val_frg_ejercicio_tiempo_estimado, ejercicio.tiempoEstimado)
+
+            val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id, ejercicio.id) == 1
+            view.findViewById<TextView>(R.id.txtEstadoEjercicio).text = completado.toString()
+            view.findViewById<CheckBox>(R.id.cbxCompletado).isChecked = completado
+
+            view.findViewById<CheckBox>(R.id.cbxCompletado).setOnCheckedChangeListener { _, isChecked ->
+                if(isChecked){
+
+                } else{
+
+                }
+            }
+        }
+
+        return view
     }
+
+
 
     companion object {
         /**
