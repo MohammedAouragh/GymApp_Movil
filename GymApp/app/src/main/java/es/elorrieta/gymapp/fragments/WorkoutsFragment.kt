@@ -1,6 +1,6 @@
-
 package es.elorrieta.gymapp.fragments
 
+import android.content.Context
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.ImageButton
 import android.widget.Spinner
 import androidx.lifecycle.lifecycleScope
@@ -58,6 +59,33 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
 
         CabeceraHelper.configurar(this, view, "Workouts")
 
+        val btnEntrenador = view.findViewById<Button>(R.id.btnEntrenador)
+
+        val prefs = requireContext().getSharedPreferences(
+            "gymapp_prefs", Context.MODE_PRIVATE
+        )
+
+        val usuarioId = prefs.getLong("usuarioId", -1L)
+
+        viewLifecycleOwner.lifecycleScope.launch {
+
+            val usuario = withContext(Dispatchers.IO) {
+                db.getUsuarioDao().getById(usuarioId)
+            }
+
+            if (usuario != null && usuario.tipo == "entrenador") {
+                btnEntrenador.visibility = View.VISIBLE
+            } else {
+                btnEntrenador.visibility = View.GONE
+            }
+        }
+
+        btnEntrenador.setOnClickListener {
+            findNavController().navigate(
+                R.id.action_workoutsFragment_to_entrenadorFragment
+            )
+        }
+
         val btnRegresar = view.findViewById<ImageButton>(R.id.btnRegresar)
 
         btnRegresar.setOnClickListener {
@@ -67,7 +95,9 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
         val btnPerfil = view.findViewById<ImageButton>(R.id.btnPerfil)
 
         btnPerfil.setOnClickListener {
-            findNavController().navigate(R.id.action_workoutsFragment_to_perfilFragment)
+            findNavController().navigate(
+                R.id.action_workoutsFragment_to_perfilFragment
+            )
         }
 
         viewLifecycleOwner.lifecycleScope.launch {

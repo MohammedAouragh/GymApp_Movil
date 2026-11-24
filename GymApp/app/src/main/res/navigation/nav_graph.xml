@@ -1,58 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Mapa de navegacion : que pantallas hay y como se va de una a otra -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
     app:startDestination="@id/logoFragment">
 
-    <!-- Pantalla Logo: es la PRIMERA que se ve (startDestination) -->
+    <!-- Pantalla Logo -->
+
     <fragment
         android:id="@+id/logoFragment"
         android:name="es.elorrieta.gymapp.fragments.LogoFragment"
         android:label="LogoFragment"
         tools:layout="@layout/fragment_logo">
 
-        <!-- Del Logo al Login -->
         <action
             android:id="@+id/action_logoFragment_to_loginFragment"
             app:destination="@id/loginFragment"
             app:popUpTo="@id/logoFragment"
             app:popUpToInclusive="true" />
+
     </fragment>
 
-    <!-- Pantalla Login (de momento es la primera; luego lo sera el Logo) -->
+    <!-- Pantalla Login -->
+
     <fragment
         android:id="@+id/loginFragment"
         android:name="es.elorrieta.gymapp.fragments.LoginFragment"
         android:label="LoginFragment"
         tools:layout="@layout/fragment_login">
 
-        <!-- Login correcto: ir a Workouts -->
         <action
             android:id="@+id/action_loginFragment_to_workoutsFragment"
             app:destination="@id/workoutsFragment" />
 
-        <!-- Boton "Registrate": ir a Registro -->
         <action
             android:id="@+id/action_loginFragment_to_registroFragment"
             app:destination="@id/registroFragment" />
+
     </fragment>
 
-    <!-- Pantalla  Workouts (TEMPORAL: la hace RODNY) -->
     <!-- Pantalla Workouts -->
+
     <fragment
         android:id="@+id/workoutsFragment"
         android:name="es.elorrieta.gymapp.fragments.WorkoutsFragment"
         android:label="WorkoutsFragment"
         tools:layout="@layout/fragment_workouts">
 
-        <!-- Ir de Workouts a Perfil -->
         <action
             android:id="@+id/action_workoutsFragment_to_perfilFragment"
             app:destination="@id/PerfilFragment" />
 
+        <action
+            android:id="@+id/action_workoutsFragment_to_entrenadorFragment"
+            app:destination="@id/entrenadorFragment" />
+
     </fragment>
+
+    <!-- Pantalla Entrenador -->
+
+    <fragment
+        android:id="@+id/entrenadorFragment"
+        android:name="es.elorrieta.gymapp.fragments.EntrenadorFragment"
+        android:label="Entrenador"
+        tools:layout="@layout/fragment_entrenador">
+
+        <action
+            android:id="@+id/action_entrenadorFragment_to_gestionWorkoutsFragment"
+            app:destination="@id/gestionWorkoutsFragment" />
+
+    </fragment>
+
+    <!-- Pantalla Gestión Workouts -->
+
+    <fragment
+        android:id="@+id/gestionWorkoutsFragment"
+        android:name="es.elorrieta.gymapp.fragments.GestionWorkoutsFragment"
+        android:label="Gestionar Workouts"
+        tools:layout="@layout/fragment_gestion_workouts" />
+
+    <!-- Pantalla Registro -->
 
     <fragment
         android:id="@+id/registroFragment"
@@ -60,6 +87,7 @@
         android:label="RegistroFragment"
         tools:layout="@layout/fragment_registro" />
 
+    <!-- Pantalla Perfil -->
 
     <fragment
         android:id="@+id/PerfilFragment"
