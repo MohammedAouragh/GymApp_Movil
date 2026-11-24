@@ -10,6 +10,7 @@ import android.widget.TextView
 import es.elorrieta.gymapp.R
 import es.elorrieta.gymapp.bd.GymDatabase
 import es.elorrieta.gymapp.bd.entidades.Ejercicio
+import es.elorrieta.gymapp.bd.entidades.EjercicioCompletado
 import es.elorrieta.gymapp.bd.entidades.Usuario
 
 // TODO: Rename parameter arguments, choose names that match
@@ -64,7 +65,7 @@ class EjercicioFragment : Fragment() {
 
             view.findViewById<CheckBox>(R.id.cbxCompletado).setOnCheckedChangeListener { _, isChecked ->
                 if(isChecked){
-
+                    db.getEjercicioCompletadoDao().insert(EjercicioCompletado(0, usuario.id, ejercicio.id))
                 } else{
 
                 }
@@ -74,6 +75,25 @@ class EjercicioFragment : Fragment() {
         return view
     }
 
+
+    private fun marcarCompletado(ejercicio: Ejercicio){
+        val idEjerSel = ejercicio.id
+        val ordenEjerSel = ejercicio.orden
+        val workoutId = ejercicio.workoutId
+
+        val listaEjercicios: List<Ejercicio> = db.getEjercicioDao().getByWorkout(workoutId)
+        
+        if (listaEjercicios.isNotEmpty()){
+            val ultimo: Ejercicio = listaEjercicios.get(listaEjercicios.size - 1)
+
+            // si es el ultimo de la serie
+            if(ultimo.orden == ordenEjerSel){
+
+            } else{
+
+            }
+        }
+    }
 
 
     companion object {
