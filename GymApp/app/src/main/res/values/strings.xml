@@ -216,4 +216,10 @@
     <string name="gestej_si">Sí</string>
     <string name="gestej_cancelar">Cancelar</string>
     <string name="gestej_error_bd">Error al acceder a la base de datos</string>
+
+    <!-- ================= ENTRENADOR (menu) ================= -->
+    <string name="entrenador_titulo">Entrenador</string>
+    <string name="entrenador_gestionar_workouts">Gestionar Workouts</string>
+    <string name="entrenador_gestionar_ejercicios">Gestionar Ejercicios</string>
+
 </resources>
