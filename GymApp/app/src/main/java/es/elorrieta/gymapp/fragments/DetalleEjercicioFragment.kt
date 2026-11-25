@@ -106,31 +106,26 @@ class DetalleEjercicioFragment : Fragment() {
 
             findNavController().navigateUp()
         } else{
-            viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO){
-                // obtener el eejer por id
-                ejercicio = db.getEjercicioDao().getById(ejercicioId)!!
-               usuario = db.getUsuarioDao().getById(usuarioId)!!
+            viewLifecycleOwner.lifecycleScope.launch {
+                cargarDatos()
+            }
 
-                if (usuario !=null && ejercicio!=null) {
-                    cargarDatos()
-                    cbxCompletado.setOnCheckedChangeListener { _, isChecked ->
-                        if(isChecked){
-                            marcarCompletado(ejercicio, usuario)
-                        } else{
-                            desmarcarCompleto(ejercicio, usuario)
-                        }
-                    }
-
-                    btnPerfil.setOnClickListener {
-                        findNavController().navigate(
-                            R.id.action_ejercicio_detalle_fragment_to_perfil_fragment
-                        )
-                    }
-
-                    btnVolver.setOnClickListener {
-                        findNavController().navigateUp()
-                    }
+            cbxCompletado.setOnClickListener {
+                if(cbxCompletado.isChecked){
+                    marcarCompletado(ejercicio, usuario)
+                } else{
+                    desmarcarCompleto(ejercicio, usuario)
                 }
+            }
+
+            btnPerfil.setOnClickListener {
+                findNavController().navigate(
+                    R.id.action_ejercicio_detalle_fragment_to_perfil_fragment
+                )
+            }
+
+            btnVolver.setOnClickListener {
+                findNavController().navigateUp()
             }
         }
 
@@ -197,15 +192,25 @@ class DetalleEjercicioFragment : Fragment() {
                 }
 
             }
+
+            cargarDatos()
         }
 
     }
 
-    private fun cargarDatos(){
-        viewLifecycleOwner.lifecycleScope.launch {
+    private suspend fun cargarDatos(){
+            ejercicio = withContext(Dispatchers.IO){
+                db.getEjercicioDao().getById(ejercicioId)!!
+            }
+            usuario = withContext(Dispatchers.IO){
+                db.getUsuarioDao().getById(usuarioId)!!
+            }
 
-            // falta cargar los datos nuevamente
-            // nivel user
+
+            val completado: Boolean = withContext(Dispatchers.IO){
+                db.getEjercicioCompletadoDao().contar(usuario.id, ejercicio.id) == 1
+            }
+
             txtNivelUsu.text = getString(R.string.msg_frg_ejercicio_nivel_usuario,
                 usuario.nivel)
 
@@ -216,12 +221,8 @@ class DetalleEjercicioFragment : Fragment() {
             txtTiempoEjer.text = getString(R.string.val_frg_ejercicio_tiempo_estimado,
                 ejercicio.tiempoEstimado)
 
-            val completado: Boolean = withContext(Dispatchers.IO){
-                db.getEjercicioCompletadoDao().contar(usuario.id, ejercicio.id) == 1
-            }
             cbxCompletado.isChecked = completado
             txtEstadoEjer.text = if (completado) "completado" else "pendiente"
-        }
     }
 
     private fun marcarCompletado(ejercicio: Ejercicio, usuario: Usuario){
@@ -255,18 +256,11 @@ class DetalleEjercicioFragment : Fragment() {
                         }
 
                         // Actualizar el nivel del usuario
-                        val usuarioDao = db.getUsuarioDao()
-                        val usuario = usuarioDao.getById(usuarioId)
-
-                        val nivelMaximo = db.getWorkoutCompletadoDao().getNivelMaximo(usuarioId)
-
-                        if (usuario != null && nivelMaximo != null) {
-
-                            if (nivelMaximo > usuario.nivel) {
-
-                                usuario.nivel = nivelMaximo
-                                usuarioDao.update(usuario)
-                            }
+                        val usuarioActual = db.getUsuarioDao().getById(usuario.id)
+                        val nivelMaximo = db.getWorkoutCompletadoDao().getNivelMaximo(usuario.id)
+                        if (usuarioActual != null && nivelMaximo != null && nivelMaximo > usuarioActual.nivel) {
+                            usuarioActual.nivel = nivelMaximo
+                            db.getUsuarioDao().update(usuarioActual)
                         }
 
                     } else{
@@ -285,6 +279,7 @@ class DetalleEjercicioFragment : Fragment() {
 
             }
 
+            cargarDatos();
         }
 
     }
