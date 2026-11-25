@@ -117,6 +117,7 @@ class DetalleEjercicioFragment : Fragment() {
                         if(isChecked){
                             marcarCompletado(ejercicio, usuario)
                         } else{
+                            desmarcarCompleto(ejercicio, usuario)
                         }
                     }
 
@@ -131,6 +132,34 @@ class DetalleEjercicioFragment : Fragment() {
                     }
                 }
             }
+        }
+
+    }
+
+    private fun desmarcarCompleto(ejericio: Ejercicio, usuario: Usuario) {
+        val ejerSelOrden = ejercicio.orden
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            // obtener todos los ejercicios en orden de serie
+           val listaEjercicios: List<Ejercicio> = db.getEjercicioDao().getByWorkout(ejercicio.workoutId)
+
+            if (listaEjercicios.isNotEmpty()){
+                val primero = listaEjercicios.get(0)
+                if(ejerSelOrden == primero.orden){
+
+                    // marcamos los ejercicios, todos, como incompletos
+                    for(ejer in listaEjercicios){
+                        val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id, ejercicio.id) == 1
+                        if(completado){
+
+                        }
+                    }
+                } else{
+
+                }
+
+            }
+
         }
 
     }
