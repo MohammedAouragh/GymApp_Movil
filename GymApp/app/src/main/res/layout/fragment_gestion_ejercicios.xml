@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Entrenador › Gestionar Ejercicios: CRUD de la tabla t_ejercicios -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".fragments.GestionEjerciciosFragment">
+
+    <!-- Cabecera comun del grupo (logo, titulo, nivel y Perfil) -->
+    <include
+        android:id="@+id/cabecera"
+        layout="@layout/layout_cabecera"
+        android:layout_width="match_parent"
+        android:layout_height="90dp" />
+
+    <!--Elegir el WORKOUT y pulsar "Ver ejercicios" -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:labelFor="@+id/spinnerWorkouts"
+        android:text="@string/gestej_workout"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Spinner
+            android:id="@+id/spinnerWorkouts"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnVerEjercicios"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/gestej_ver_ejercicios" />
+    </LinearLayout>
+
+    <!-- Datos del ejercicio (formulario) -->
+    <EditText
+        android:id="@+id/txtNombre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/gestej_hint_nombre"
+        android:inputType="text"
+        android:minHeight="48dp" />
+
+    <EditText
+        android:id="@+id/txtTipo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/gestej_hint_tipo"
+        android:inputType="text"
+        android:minHeight="48dp" />
+
+    <EditText
+        android:id="@+id/txtDescripcion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/gestej_hint_descripcion"
+        android:inputType="text"
+        android:minHeight="48dp" />
+
+    <!-- Tiempo y orden en la misma fila (son numeros) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/txtTiempo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="@string/gestej_hint_tiempo"
+            android:inputType="number"
+            android:minHeight="48dp" />
+
+        <EditText
+            android:id="@+id/txtOrden"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:hint="@string/gestej_hint_orden"
+            android:inputType="number"
+            android:minHeight="48dp" />
+    </LinearLayout>
+
+    <!-- Botones del CRUD -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnAnadir"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:backgroundTint="#0F7975"
+            android:text="@string/gestej_anadir"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnModificar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:backgroundTint="#0F7975"
+            android:text="@string/gestej_modificar"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnEliminar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:backgroundTint="#B91C1C"
+            android:text="@string/gestej_eliminar"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnLimpiar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/gestej_limpiar" />
+    </LinearLayout>
+
+    <!-- Lista de ejercicios del workout  -->
+    <TextView
+        android:id="@+id/tvListaTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textStyle="bold"
+        tools:text="Ejercicios de «Cardio suave»" />
+
+    <ListView
+        android:id="@+id/lvEjercicios"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Volver -->
+    <ImageButton
+        android:id="@+id/btnRegresar"
+        android:layout_width="55dp"
+        android:layout_height="51dp"
+        android:layout_gravity="end"
+        android:background="@null"
+        android:contentDescription="@string/volver"
+        android:scaleType="fitCenter"
+        android:src="@drawable/back" />
+
+</LinearLayout>
