@@ -171,5 +171,35 @@
     <string name="detalle_completar">Complete Exercise</string>
     <string name="detalle_desmarcar">Mark Exercise as Incomplete</string>
     <string name="detalle_error">Exercise not found</string>
+
+    <!-- ================= GESTIONAR EJERCICIOS (Entrenador) ================= -->
+    <string name="gestej_titulo">Manage Exercises</string>
+    <string name="gestej_workout">Workout</string>
+    <string name="gestej_ver_ejercicios">Show exercises</string>
+    <string name="gestej_item_workout">Level %1$d · %2$s</string>
+    <string name="gestej_lista">Exercises of “%1$s”</string>
+    <string name="gestej_item_ejercicio">%1$d. %2$s · %3$s · %4$d min</string>
+    <string name="gestej_hint_nombre">Name</string>
+    <string name="gestej_hint_tipo">Type (Chest, Legs, Cardio…)</string>
+    <string name="gestej_hint_descripcion">Description (optional)</string>
+    <string name="gestej_hint_tiempo">Time (min)</string>
+    <string name="gestej_hint_orden">Order (1, 2, 3…)</string>
+    <string name="gestej_anadir">Add</string>
+    <string name="gestej_modificar">Update</string>
+    <string name="gestej_eliminar">Delete</string>
+    <string name="gestej_limpiar">Clear</string>
+    <string name="gestej_error_campos">Fill in name, type, time and order (numbers greater than 0)</string>
+    <string name="gestej_sin_workouts">There are no workouts. Create a workout first</string>
+    <string name="gestej_sin_ejercicios">This workout has no exercises yet</string>
+    <string name="gestej_selecciona_workout">Select a workout and press “Show exercises”</string>
+    <string name="gestej_selecciona_ejercicio">First tap an exercise in the list</string>
+    <string name="gestej_anadido">Exercise added</string>
+    <string name="gestej_modificado">Exercise updated</string>
+    <string name="gestej_eliminado">Exercise deleted</string>
+    <string name="gestej_borrar_titulo">Delete exercise</string>
+    <string name="gestej_borrar_mensaje">Are you sure you want to delete it?</string>
+    <string name="gestej_si">Yes</string>
+    <string name="gestej_cancelar">Cancel</string>
+    <string name="gestej_error_bd">Error accessing the database</string>
 </resources>
 
