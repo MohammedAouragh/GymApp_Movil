@@ -201,5 +201,11 @@
     <string name="gestej_si">Yes</string>
     <string name="gestej_cancelar">Cancel</string>
     <string name="gestej_error_bd">Error accessing the database</string>
+
+    <!-- ================= ENTRENADOR (menu) ================= -->
+    <string name="entrenador_titulo">Trainer</string>
+    <string name="entrenador_gestionar_workouts">Manage Workouts</string>
+    <string name="entrenador_gestionar_ejercicios">Manage Exercises</string>
+
 </resources>
 
