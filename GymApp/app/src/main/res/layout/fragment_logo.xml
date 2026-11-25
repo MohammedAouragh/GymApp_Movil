@@ -40,6 +40,16 @@
         android:textSize="12sp"
         android:gravity="center"
         android:layout_marginTop="12dp" />
-
+    <ProgressBar
+        android:id="@+id/progressBarLogo"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="200dp"
+        android:layout_height="8dp"
+        android:layout_marginTop="32dp"
+        android:indeterminate="false"
+        android:max="100"
+        android:progress="0"
+        android:progressTint="#B6FF00"
+        android:progressBackgroundTint="#35383D" />
 
 </LinearLayout>

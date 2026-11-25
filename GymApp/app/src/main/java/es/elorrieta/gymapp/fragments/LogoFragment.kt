@@ -9,7 +9,9 @@ import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.LinearInterpolator
 import android.widget.ImageView
+import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -28,8 +30,7 @@ class LogoFragment : Fragment() {
         val imgLogo = view.findViewById<ImageView>(R.id.imgLogo)
         val txtNombre = view.findViewById<TextView>(R.id.txtNombre)
         val txtEslogan = view.findViewById<TextView>(R.id.txtEslogan)
-
-
+        val progressBar = view.findViewById<ProgressBar>(R.id.progressBarLogo)
         imgLogo.alpha = 0f
         imgLogo.scaleX = 0.5f
         imgLogo.scaleY = 0.5f
@@ -75,14 +76,26 @@ class LogoFragment : Fragment() {
 
         animacionEslogan.duration = 800
 
-        val animacionCompleta = AnimatorSet()
+        val animacionProgreso = ObjectAnimator.ofInt(
+            progressBar, "progress", 0, 100
+        )
 
-        animacionCompleta.playSequentially(
+        animacionProgreso.duration = 5000
+        animacionProgreso.interpolator = LinearInterpolator()
+        val animacionTextos = AnimatorSet()
+
+        animacionTextos.playSequentially(
             animacionLogo,
             animacionNombre,
             animacionEslogan
         )
 
+        val animacionCompleta = AnimatorSet()
+
+        animacionCompleta.playTogether(
+            animacionTextos,
+            animacionProgreso
+        )
         animacionCompleta.addListener(object : AnimatorListenerAdapter() {
 
             override fun onAnimationEnd(animation: Animator) {

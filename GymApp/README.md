@@ -1,236 +1,130 @@
-# 🏋️ GymApp
+# GymApp Móvil
 
-**Sistema de gestión y seguimiento de entrenamientos deportivos**
+> Tu mejor versión empieza hoy.
 
-![Estado](https://img.shields.io/badge/Estado-En%20desarrollo-blue)
-![Curso](https://img.shields.io/badge/Curso-2%C2%BA%20DAM-64748b)
-![Java](https://img.shields.io/badge/Java-Desktop-orange)
-![Angular](https://img.shields.io/badge/Angular-TypeScript-red)
-![Firebase](https://img.shields.io/badge/Database-Firebase-yellow)
-![Equipo](https://img.shields.io/badge/Equipo-4%20desarrolladores-green)
+Aplicación Android para gestionar rutinas de gimnasio y registrar el progreso individual de los usuarios. Desarrollada como proyecto académico de **2.º DAM**, en el módulo de Programación Multimedia y Dispositivos Móviles (PMDM), del CIFP Elorrieta-Erreka Mari.
 
-## 📋 Descripción
+## Funcionalidades
 
-**GymApp** es un proyecto académico de desarrollo de software realizado por un equipo de cuatro estudiantes de segundo curso de Desarrollo de Aplicaciones Multiplataforma (DAM) del CIFP Elorrieta-Errekamari, durante el curso 2026–2027.
+### Cliente
 
-Su objetivo es desarrollar un sistema que permita gestionar y consultar rutinas de entrenamiento, realizar un seguimiento individualizado de los usuarios y registrar su progreso deportivo.
+- Pantalla inicial con logotipo y animaciones.
+- Inicio de sesión, registro y acceso al perfil.
+- Consulta de workouts y filtrado por nivel.
+- Acceso a vídeos de entrenamiento.
+- Listado de ejercicios ordenados, con tipo, descripción, duración estimada y estado de realización.
+- Filtrado de ejercicios por tipo.
+- Marcado y desmarcado de workouts completos.
+- Detalle de ejercicios y gestión secuencial del progreso.
+- Actualización del nivel del usuario según los workouts completados.
 
-El proyecto integra diferentes áreas del desarrollo de software: programación orientada a objetos, acceso a datos, comunicación cliente-servidor, concurrencia, desarrollo web, administración de sistemas y análisis de datos.
+### Entrenador
 
-## 🎯 Objetivos
+- Acceso a una pantalla de gestión reservada al rol de entrenador.
+- Gestión de workouts y ejercicios (alta, consulta, modificación y eliminación), prevista en el alcance del reto.
 
-- Desarrollar una aplicación de escritorio con arquitectura MVC.
-- Implementar comunicación cliente-servidor mediante sockets TCP y JSON.
-- Gestionar usuarios, workouts, ejercicios y series.
-- Registrar los entrenamientos y consultar el histórico.
-- Implementar cronómetros independientes y coordinados.
-- Gestionar copias de seguridad y determinadas operaciones sin conexión.
-- Desarrollar una aplicación web responsive para consultar rutinas.
-- Configurar un entorno de sistemas con usuarios, permisos y recursos compartidos.
-- Analizar los datos generados para obtener información útil.
+## Tecnologías
 
-## 🛠️ Tecnologías
+| Tecnología | Uso |
+| --- | --- |
+| Kotlin | Lógica de la aplicación |
+| Android Studio | Entorno de desarrollo |
+| XML | Diseño de interfaces |
+| Room | Persistencia local de datos |
+| RecyclerView y Adapter | Listados de workouts y ejercicios |
+| Fragments y Navigation Component | Navegación entre pantallas |
+| Corrutinas | Operaciones de base de datos fuera del hilo principal |
+| SharedPreferences | Datos de sesión |
+| ObjectAnimator y AnimatorSet | Animaciones de la pantalla inicial |
+| Gradle | Compilación y dependencias |
+| Git y GitHub | Control de versiones y colaboración |
+| Trello | Organización de tareas |
 
-| Área | Tecnología |
-|---|---|
-| Aplicación de escritorio | Java |
-| Arquitectura | MVC |
-| Comunicación | TCP Sockets, JSON |
-| Concurrencia | Java Threads |
-| Procesos | Java ProcessBuilder / procesos secundarios |
-| Base de datos | Firebase |
-| Acceso a datos | DAO |
-| Aplicación web | Angular, TypeScript, HTML, CSS |
-| Sistemas | Windows 10 Pro, VMware Workstation Pro |
-| Análisis de datos | Excel, Power Query, Google Sheets |
-| Control de versiones | Git y GitHub |
-
-Las versiones y bibliotecas concretas se documentarán cuando se configure el entorno de desarrollo.
-
-## 🏗️ Arquitectura
-
-La aplicación de escritorio sigue una arquitectura cliente-servidor.
-
-**Cliente Java (MVC)**
-
-Responsable de la interacción con el usuario, la presentación de información y el seguimiento de los entrenamientos.
-
-**Servidor Java (MVC + DAO)**
-
-Responsable de procesar las solicitudes del cliente y gestionar las operaciones sobre la base de datos.
-
-**Firebase**
-
-Base de datos documental utilizada para almacenar y consultar la información de la aplicación.
-
-**Comunicación**
-
-El cliente y el servidor intercambian mensajes JSON mediante sockets TCP. El servidor utiliza hilos para gestionar las comunicaciones.
-
-**Sistema de backups**
-
-Un proceso secundario genera copias de seguridad en archivos binarios `.dat` y archivos XML, permitiendo las operaciones offline especificadas en los requisitos.
-
-La aplicación Angular constituye un módulo independiente de consulta de rutinas a partir de un archivo JSON.
-
-## ✨ Funcionalidades previstas
-
-### Aplicación de escritorio
-
-- Inicio de sesión y registro de usuarios.
-- Consulta y modificación del perfil.
-- Visualización y filtrado de workouts por nivel.
-- Consulta de ejercicios y series.
-- Seguimiento de entrenamientos con cronómetros.
-- Pausa, reanudación y finalización de ejercicios.
-- Desbloqueo de nuevos niveles.
-- Consulta del histórico de entrenamientos.
-- Cálculo de tiempos y porcentajes de realización.
-- Generación de copias de seguridad.
-- Inicio de sesión offline y consulta del histórico local.
-
-### Aplicación web
-
-- Consulta de rutinas de entrenamiento.
-- Búsqueda por nombre.
-- Filtrado por nivel.
-- Visualización de ejercicios e imágenes.
-- Cálculo de la duración estimada.
-- Diseño responsive.
-- Mensajes informativos cuando no existen resultados.
-
-La aplicación web es exclusivamente de consulta.
-
-### Sistemas Informáticos
-
-- Elaboración de presupuestos y comparativas de hardware.
-- Configuración de máquinas virtuales.
-- Gestión de usuarios, grupos y permisos.
-- Configuración de recursos compartidos.
-- Aplicación de políticas de seguridad y auditoría.
-- Planificación y automatización de copias de seguridad.
-
-### Análisis de datos
-
-- Transformación de archivos XML y JSON mediante Power Query.
-- Consultas QUERY en Google Sheets.
-- Modelado de datos y tablas dinámicas en Excel.
-- Integración de los datos generados por GymApp.
-- Elaboración de informes con conclusiones y recomendaciones.
-
-## 📁 Organización del repositorio
-
-La estructura propuesta es la siguiente:
+## Estructura del proyecto
 
 ```text
-GymApp-DAM2/
-├── cliente-java/
-├── servidor-java/
-├── backup-proceso/
-├── web-angular/
-├── datos/
-├── sistemas/
-├── analisis-sge/
-├── docs/
-├── .gitignore
-└── README.md
+GymApp/
+└── app/src/main/
+    ├── java/es/elorrieta/gymapp/
+    │   ├── adapters/       # Adaptadores de RecyclerView
+    │   ├── bd/
+    │   │   ├── dao/        # Consultas y operaciones de Room
+    │   │   ├── entidades/  # Entidades de la base de datos
+    │   │   └── GymDatabase.kt
+    │   ├── fragments/      # Pantallas de la aplicación
+    │   └── utils/          # Utilidades compartidas
+    └── res/
+        ├── drawable/      # Imágenes y recursos gráficos
+        ├── layout/        # Interfaces XML
+        ├── navigation/    # Grafo de navegación
+        └── values/        # Textos, colores y estilos
 ```
 
-La estructura podrá ajustarse durante la configuración inicial, manteniendo una separación clara entre los distintos módulos.
+## Base de datos
 
-## 🚀 Instalación y ejecución
+La aplicación utiliza Room para almacenar la información localmente.
 
-**Estado: pendiente de configuración.**
+| Entidad | Descripción |
+| --- | --- |
+| Usuario | Datos del usuario, rol y nivel |
+| Workout | Rutina de entrenamiento |
+| Ejercicio | Ejercicio asociado a un workout |
+| EjercicioCompletado | Relación entre usuario y ejercicio realizado |
+| WorkoutCompletado | Relación entre usuario y workout realizado |
 
-Las instrucciones de instalación y ejecución se incorporarán cuando estén definidos y probados los proyectos Java, las dependencias, las credenciales de desarrollo y la aplicación Angular.
+Un workout puede contener varios ejercicios. El progreso se registra de forma independiente para cada usuario.
 
-No se incluirán contraseñas, claves privadas ni archivos de configuración sensibles en el repositorio.
+## Navegación
 
-## 🌿 Flujo de trabajo Git
-
-El desarrollo se organiza mediante ramas por funcionalidad.
-
-- `main`: versión estable e integrada.
-- `feature/*`: desarrollo de nuevas funcionalidades.
-- `fix/*`: corrección de errores.
-- `docs/*`: documentación.
-
-Cada tarea se desarrolla en su propia rama y se integra mediante Pull Request, después de su revisión y validación.
-
-### Convención de commits
-
-```bash
-feat: implementar consulta de workouts
-fix: corregir validacion de login
-docs: actualizar documentacion
-refactor: reorganizar clases del modelo
-test: agregar pruebas de usuario
+```mermaid
+flowchart TD
+    A[Logo] --> B[Login]
+    B --> C[Registro]
+    B --> D[Workouts]
+    D --> E[Perfil]
+    D --> F[Ejercicios]
+    F --> G[Detalle del ejercicio]
+    F --> E
+    D --> H[Entrenador]
+    H --> I[Gestión de workouts]
 ```
 
-### Criterios para integrar cambios
+## Lógica del progreso
 
-1. El código compila correctamente.
-2. La funcionalidad ha sido probada.
-3. No se incluyen credenciales ni archivos innecesarios.
-4. Se respetan los acuerdos de arquitectura.
-5. Otro integrante revisa los cambios antes de integrarlos.
+Los ejercicios se realizan siguiendo su orden dentro del workout. Al completar un ejercicio, se deben marcar también los anteriores. Al desmarcarlo, se deben desmarcar los posteriores y el workout correspondiente.
 
-## 👥 Equipo de desarrollo
+El porcentaje de progreso se calcula mediante la siguiente fórmula:
 
-Proyecto realizado de forma colaborativa por cuatro estudiantes de 2.º DAM.
+```text
+Porcentaje = (Ejercicios completados × 100) / Total de ejercicios
+```
 
-| Integrante | Responsabilidad |
-|---|---|
-| Integrante 1 | Desarrollo, pruebas y documentación |
-| Integrante 2 | Desarrollo, pruebas y documentación |
-| Integrante 3 | Desarrollo, pruebas y documentación |
-| Integrante 4 | Desarrollo, pruebas y documentación |
+Si el workout no contiene ejercicios, el porcentaje es 0 %. El nivel del usuario se revisa según los workouts completados.
 
-Las tareas se distribuyen entre todos los integrantes para fomentar el aprendizaje de las diferentes tecnologías y asignaturas.
+## Instalación y ejecución
 
-## 📅 Planificación
+1. Clonar el repositorio:
 
-**Inicio:** 14 de octubre de 2026.
+   ```bash
+   git clone https://github.com/MohammedAouragh/GymApp_Movil.git
+   ```
 
-**Duración estimada:** 3 semanas, aproximadamente 90 horas lectivas.
+2. Abrir la carpeta `GymApp` con Android Studio.
+3. Sincronizar las dependencias de Gradle.
+4. Configurar un emulador Android o conectar un dispositivo físico.
+5. Ejecutar el módulo `app` mediante **Run**.
 
-El desarrollo se organiza en las siguientes fases:
+## Estado del proyecto
 
-1. Análisis de requisitos y preparación del entorno.
-2. Implementación de la arquitectura y funcionalidades principales.
-3. Desarrollo de los módulos complementarios.
-4. Integración y pruebas.
-5. Documentación, validación y entrega.
+Proyecto académico en desarrollo. Queda pendiente verificar la integración completa de las funcionalidades, el cálculo dinámico del porcentaje de progreso y las pruebas finales de acuerdo con la rúbrica del reto.
 
-El equipo utiliza Trello como herramienta principal para la planificación, asignación y seguimiento de tareas durante el desarrollo de GymApp.
+## Equipo de desarrollo
 
-## 🧪 Calidad y pruebas
-
-Antes de considerar una funcionalidad terminada, se comprobarán:
-
-- El funcionamiento esperado.
-- El tratamiento de errores habituales.
-- La integración con los módulos relacionados.
-- La correspondencia con los requisitos de evaluación.
-- La capacidad de los integrantes para explicar su implementación.
-
-## 📊 Estado del proyecto
-
-**En desarrollo — Fase inicial de planificación y configuración.**
-
-Las funcionalidades descritas representan el alcance previsto y no implican que estén implementadas o verificadas.
-
-El progreso se actualizará conforme se completen las tareas.
-
-## 📚 Contexto académico
-
-**Centro:** CIFP Elorrieta-Errekamari  
-**Ciclo:** Desarrollo de Aplicaciones Multiplataforma  
-**Curso:** 2.º DAM — 2026/2027  
-**Proyecto:** RETO 1 — GymApp
-
-El desarrollo se basa en el enunciado y las rúbricas oficiales facilitadas por el profesorado.
+- Hanae
+- Hajar
+- Mohamed
+- Rodny
 
 ---
 
-**GymApp — Desarrollo colaborativo, aprendizaje práctico y calidad del software.**
+**GymApp Móvil — 2.º DAM | PMDM | Curso 2026–2027**
