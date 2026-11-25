@@ -79,6 +79,11 @@
             android:id="@+id/action_entrenadorFragment_to_gestionEjerciciosFragment"
             app:destination="@id/gestionEjerciciosFragment" />
 
+        <!-- Boton Perfil de la cabecera -->
+        <action
+            android:id="@+id/action_entrenadorFragment_to_perfilFragment"
+            app:destination="@id/PerfilFragment" />
+
     </fragment>
 
     <!-- Pantalla Gestión Workouts -->
