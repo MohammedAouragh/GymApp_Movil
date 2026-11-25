@@ -69,9 +69,15 @@
         android:label="Entrenador"
         tools:layout="@layout/fragment_entrenador">
 
+        <!-- Boton "Gestionar Workouts" -->
         <action
             android:id="@+id/action_entrenadorFragment_to_gestionWorkoutsFragment"
             app:destination="@id/gestionWorkoutsFragment" />
+
+        <!-- Boton "Gestionar Ejercicios" -->
+        <action
+            android:id="@+id/action_entrenadorFragment_to_gestionEjerciciosFragment"
+            app:destination="@id/gestionEjerciciosFragment" />
 
     </fragment>
 
@@ -82,6 +88,21 @@
         android:name="es.elorrieta.gymapp.fragments.GestionWorkoutsFragment"
         android:label="Gestionar Workouts"
         tools:layout="@layout/fragment_gestion_workouts" />
+
+    <!-- Pantalla Gestion Ejercicios (CRUD de ejercicios del entrenador) -->
+
+    <fragment
+        android:id="@+id/gestionEjerciciosFragment"
+        android:name="es.elorrieta.gymapp.fragments.GestionEjerciciosFragment"
+        android:label="Gestionar Ejercicios"
+        tools:layout="@layout/fragment_gestion_ejercicios">
+
+        <!-- Boton Perfil de la cabecera -->
+        <action
+            android:id="@+id/action_gestionEjerciciosFragment_to_perfilFragment"
+            app:destination="@id/PerfilFragment" />
+
+    </fragment>
 
     <!-- Pantalla Registro -->
 
