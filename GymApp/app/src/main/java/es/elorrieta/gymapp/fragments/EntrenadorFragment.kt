@@ -56,5 +56,12 @@ class EntrenadorFragment : Fragment() {
         binding.cabecera.btnPerfil.setOnClickListener {
             findNavController().navigate(R.id.PerfilFragment)
         }
+
+        // Boton "Gestionar Ejercicios"
+        binding.btnEjercicios.setOnClickListener {
+            findNavController().navigate(
+                EntrenadorFragmentDirections.actionEntrenadorFragmentToGestionEjerciciosFragment()
+            )
+        }
     }
 }
