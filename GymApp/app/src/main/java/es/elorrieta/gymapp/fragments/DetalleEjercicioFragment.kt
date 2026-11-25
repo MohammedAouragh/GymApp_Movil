@@ -149,13 +149,48 @@ class DetalleEjercicioFragment : Fragment() {
 
                     // marcamos los ejercicios, todos, como incompletos
                     for(ejer in listaEjercicios){
-                        val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id, ejercicio.id) == 1
+                        val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id, ejer.id) == 1
                         if(completado){
-
+                            db.getEjercicioCompletadoDao().borrar(usuario.id, ejer.id)
                         }
                     }
-                } else{
 
+                    // marcamos workout como incompleto
+                    val workCompleto: Boolean = db.getWorkoutCompletadoDao().contar(usuario.id, ejercicio.workoutId) == 1
+                    if(workCompleto){
+                        db.getWorkoutCompletadoDao().borrar(usuario.id, ejercicio.workoutId)
+                    }
+
+
+                    // Recalcular el nivel del usuario
+                    val nivelMaximo = db.getWorkoutCompletadoDao().getNivelMaximo(usuario.id) ?: 0
+
+                    if (usuario != null && usuario.nivel != nivelMaximo) {
+                        usuario.nivel = nivelMaximo
+                        db.getUsuarioDao().update(usuario)
+                    }
+
+                } else{
+                    for(ejer in listaEjercicios){
+                        val ejerCompleto: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id, ejer.id) == 1
+                        if(ejer.orden >= ejerSelOrden && ejerCompleto){
+                            db.getEjercicioCompletadoDao().borrar(usuario.id, ejer.id)
+                        }
+                    }
+
+                   // marcamos el workout como incompleto, si es que lo esta
+                    val workCompleto: Boolean = db.getWorkoutCompletadoDao().contar(usuario.id, ejercicio.workoutId) == 1
+                    if(workCompleto){
+                        db.getWorkoutCompletadoDao().borrar(usuario.id, ejercicio.workoutId)
+                    }
+
+                    // Recalcular el nivel del usuario
+                    val nivelMaximo = db.getWorkoutCompletadoDao().getNivelMaximo(usuario.id) ?: 0
+
+                    if (usuario != null && usuario.nivel != nivelMaximo) {
+                        usuario.nivel = nivelMaximo
+                        db.getUsuarioDao().update(usuario)
+                    }
                 }
 
             }
