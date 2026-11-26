@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="15dp"
         android:text="@string/ejercicios_filtrar"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/text_primary"
         android:textSize="16sp" />
 
     <Spinner
@@ -25,7 +25,7 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_marginTop="8dp"
-        android:backgroundTint="#B6FF00" />
+        android:backgroundTint="@color/ejercicio_tipo" />
 
     <!-- MENSAJE SIN EJERCICIOS -->
 
@@ -36,7 +36,7 @@
         android:gravity="center"
         android:padding="20dp"
         android:text="@string/ejercicios_sin_resultados"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/text_primary"
         android:textSize="16sp"
         android:visibility="gone" />
 
@@ -55,9 +55,9 @@
         android:id="@+id/btnCompletarWorkout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="#B6FF00"
+        android:backgroundTint="@color/button_background"
         android:text="@string/ejercicios_completar_workout"
-        android:textColor="#101114" />
+        android:textColor="@color/button_text" />
 
     <!-- DESMARCAR WORKOUT -->
 
@@ -65,9 +65,9 @@
         android:id="@+id/btnDesmarcarWorkout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="#35383D"
+        android:backgroundTint="@color/button_secondary_background"
         android:text="@string/ejercicios_desmarcar_workout"
-        android:textColor="#FFFFFF" />
+        android:textColor="@color/button_secondary_text" />
 
     <!-- VOLVER -->
 
@@ -75,8 +75,8 @@
         android:id="@+id/btnVolverEjercicios"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="#35383D"
+        android:backgroundTint="@color/button_secondary_background"
         android:text="@string/ejercicios_volver"
-        android:textColor="#FFFFFF" />
+        android:textColor="@color/button_secondary_text" />
 
 </LinearLayout>

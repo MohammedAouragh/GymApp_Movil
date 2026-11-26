@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
@@ -9,53 +11,51 @@
     android:clickable="true"
     android:focusable="true">
 
-    <!-- NOMBRE Y ORDEN -->
 
     <TextView
         android:id="@+id/txtNombreEjercicio"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/ejercicio_text"
         android:textSize="19sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        tools:ignore="VisualLintSystemUi" />
 
-    <!-- TIPO -->
+
 
     <TextView
         android:id="@+id/txtTipoEjercicio"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
-        android:textColor="#B6FF00"
+        android:textColor="@color/ejercicio_tipo"
         android:textSize="15sp" />
 
-    <!-- DESCRIPCION -->
 
     <TextView
         android:id="@+id/txtDescripcionEjercicio"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
-        android:textColor="#CCCCCC"
+        android:textColor="@color/ejercicio_descripcion"
         android:textSize="14sp" />
 
-    <!-- TIEMPO ESTIMADO -->
 
     <TextView
         android:id="@+id/txtTiempoEjercicio"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/ejercicio_text"
         android:textSize="14sp" />
 
-    <!-- ESTADO -->
 
     <TextView
         android:id="@+id/txtEstadoEjercicio"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        android:textColor="@color/ejercicio_text"
         android:textSize="14sp"
         android:textStyle="bold" />
 

@@ -1,36 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFF00"
+    android:background="@color/screen_background"
     tools:context=".fragments.DetalleEjercicioFragment">
-
-    <View
-        android:id="@+id/fondo_datos"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginEnd="8dp"
-        android:background="#00FFFF"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_percent="0.58"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.641" />
 
     <TextView
         android:id="@+id/txt_descripcion_ejercicio"
         android:layout_width="187dp"
         android:layout_height="122dp"
-        android:background="#FF0000"
+        android:background="@color/ejercicio_background"
         android:lines="6"
         android:text="@string/val_frg_ejercicio_descripcion"
-        android:textColor="#FFFF00"
-        android:textStyle="bold"
+        android:textColor="@color/ejercicio_text"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.848"
@@ -43,7 +28,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/label_frg_ejer_tiempo_esti"
-        android:textColor="#FF0000"
+        android:textColor="@color/text_primary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.224"
@@ -56,8 +41,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/val_frg_ejercicio_btn_estado"
-        android:textColor="#008000"
-        android:textStyle="bold"
+        android:textColor="@color/text_primary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.598"
@@ -70,8 +54,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/label_frg_ejer_estado"
-        android:textColor="#008000"
-        android:textStyle="bold"
+        android:textColor="@color/text_primary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.191"
@@ -84,7 +67,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/val_frg_ejercicio_tiempo_estimado"
-        android:textColor="#FF0000"
+        android:textColor="@color/text_primary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.601"
@@ -97,8 +80,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/label_frg_ejer_tipo"
-        android:textColor="#0000FF"
-        android:textStyle="bold"
+        android:textColor="@color/text_primary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.216"
@@ -111,8 +93,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/val_frg_ejercicio_tipo"
-        android:textColor="#0000FF"
-        android:textStyle="bold"
+        android:textColor="@color/ejercicio_tipo"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.585"
@@ -125,14 +106,14 @@
         android:layout_width="116dp"
         android:layout_height="22dp"
         android:text="@string/label_frg_ejer_nombre_ejercicio"
-        android:textColor="#FF00FF"
-        android:textStyle="bold"
+        android:textColor="@color/text_primary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.142"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.3" />
+        app:layout_constraintVertical_bias="0.3"
+        tools:ignore="TextSizeCheck" />
 
     <TextView
         android:id="@+id/txt_nombre_ejercicio"
@@ -140,54 +121,54 @@
         android:layout_height="42dp"
         android:lines="2"
         android:text="@string/val_frg_ejercicio_nombre_ejercicio"
-        android:textColor="#FF00FF"
-        android:textSize="18sp"
-        android:textStyle="bold"
+        android:textColor="@color/text_primary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.776"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.309" />
+        app:layout_constraintVertical_bias="0.309"
+        tools:ignore="TextSizeCheck" />
 
     <TextView
         android:id="@+id/ttituloooo"
         android:layout_width="291dp"
         android:layout_height="54dp"
-        android:background="#FF00FF"
+        android:background="@color/title_background"
         android:gravity="center"
         android:letterSpacing="0.2"
         android:text="@string/frg_ejercicio_titulo"
         android:textAlignment="center"
-        android:textColor="#00FF00"
+        android:textColor="@color/title_text"
         android:textSize="18sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.144" />
+        app:layout_constraintVertical_bias="0.144"
+        tools:ignore="TextSizeCheck" />
 
     <TextView
         android:id="@+id/txt_nivel_usuario"
         android:layout_width="73dp"
         android:layout_height="20dp"
         android:text="@string/msg_frg_ejercicio_nivel_usuario"
-        android:textColor="#0000FF"
-        android:textStyle="bold"
+        android:textColor="@color/text_primary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.529"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.237" />
+        app:layout_constraintVertical_bias="0.237"
+        tools:ignore="TextSizeCheck" />
 
     <TextView
         android:id="@+id/textView8"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/label_frg_ejer_descripcion"
-        android:textColor="#0000FF"
+        android:textColor="@color/text_primary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.133"
@@ -200,31 +181,32 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/boton_cuadrado"
-        android:backgroundTint="@null"
+        android:backgroundTint="@color/button_background"
         android:text="@string/val_frg_ejercicio_btn_volver"
-        android:textColor="#FF0000"
-        android:textStyle="bold"
+        android:textColor="@color/button_text"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.525"
+        app:layout_constraintHorizontal_bias="0.548"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="1.0" />
+        app:layout_constraintVertical_bias="0.991" />
 
     <Button
         android:id="@+id/btnPerfil"
         android:layout_width="104dp"
         android:layout_height="57dp"
-        android:backgroundTint="#FF00FF"
+        android:backgroundTint="@color/button_background"
+        android:contentDescription="@string/todo"
+        android:importantForAccessibility="no"
+        android:textColor="@color/button_text"
         android:text="@string/label_frg_ejer_perfil"
-        android:textColor="#00FF00"
-        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.954"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.023" />
+        app:layout_constraintVertical_bias="0.023"
+        tools:ignore="VisualLintSystemUi" />
 
     <ImageButton
         android:id="@+id/imageButton"
@@ -232,29 +214,28 @@
         android:layout_height="63dp"
         android:scaleType="centerInside"
         android:src="@drawable/gym"
+        android:contentDescription="@string/logo_gimnasio"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.439"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.023" />
+        app:layout_constraintVertical_bias="0.023"
+        tools:ignore="ContentDescription" />
 
     <CheckBox
         android:id="@+id/cbxCompletado"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/label_frg_ejer_checkbox_completado"
-        android:textColor="#FF0000"
-        android:textStyle="bold"
+        android:background="@color/checkbox_background"
+        android:textColor="@color/checkbox_text"
+        android:buttonTint="@color/checkbox_tint"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.909" />
-
-    <androidx.constraintlayout.widget.Group
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -169,7 +169,7 @@
 
     <string name="ejercicios_error_datos">No se ha encontrado el usuario o el workout</string>
 
-   <!-- EJERCICIO DETALLE STRINGS -->
+    <!-- EJERCICIO DETALLE STRINGS -->
     <string name="frg_ejercicio_titulo">¡¡¡DETALE EJERCICIO!!</string>
     <string name="label_frg_ejer_nombre_ejercicio">Nombre ejercicio:</string>
     <string name="msg_frg_ejercicio_nivel_usuario">Nivel %d</string>
@@ -221,5 +221,7 @@
     <string name="entrenador_titulo">Entrenador</string>
     <string name="entrenador_gestionar_workouts">Gestionar Workouts</string>
     <string name="entrenador_gestionar_ejercicios">Gestionar Ejercicios</string>
+    <string name="todo">TODO</string>
+    <string name="logo_gimnasio">Logo del gimnasio</string>
 
 </resources>

@@ -99,7 +99,6 @@ class LogoFragment : Fragment() {
         animacionCompleta.addListener(object : AnimatorListenerAdapter() {
 
             override fun onAnimationEnd(animation: Animator) {
-                // isAdded = el Fragment sigue en pantalla (si el usuario sale antes, no navegamos)
                 if (isAdded) {
                     findNavController().navigate(
                         LogoFragmentDirections.actionLogoFragmentToLoginFragment()

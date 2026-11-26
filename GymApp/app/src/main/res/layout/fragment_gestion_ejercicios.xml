@@ -6,9 +6,10 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    tools:context=".fragments.GestionEjerciciosFragment">
+    tools:context=".fragments.GestionEjerciciosFragment"
+    tools:ignore="VisualLintBounds">
 
-    <!-- Cabecera comun del grupo (logo, titulo, nivel y Perfil) -->
+    <!-- Cabecera comun del grupo (logo, título, nivel y Perfil) -->
     <include
         android:id="@+id/cabecera"
         layout="@layout/layout_cabecera"
@@ -22,6 +23,7 @@
         android:layout_marginTop="8dp"
         android:labelFor="@+id/spinnerWorkouts"
         android:text="@string/gestej_workout"
+        android:textColor="@color/text_primary"
         android:textStyle="bold" />
 
     <LinearLayout
@@ -34,12 +36,15 @@
             android:id="@+id/spinnerWorkouts"
             android:layout_width="0dp"
             android:layout_height="48dp"
-            android:layout_weight="1" />
+            android:layout_weight="1"
+            android:backgroundTint="@color/ejercicio_tipo" />
 
         <Button
             android:id="@+id/btnVerEjercicios"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:backgroundTint="@color/button_background"
+            android:textColor="@color/button_text"
             android:text="@string/gestej_ver_ejercicios" />
     </LinearLayout>
 
@@ -49,24 +54,35 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/gestej_hint_nombre"
+        android:importantForAutofill="no"
         android:inputType="text"
-        android:minHeight="48dp" />
+        android:minHeight="48dp"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/ejercicio_descripcion"
+        tools:ignore="VisualLintTextFieldSize" />
 
     <EditText
         android:id="@+id/txtTipo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/gestej_hint_tipo"
+        android:importantForAutofill="no"
         android:inputType="text"
-        android:minHeight="48dp" />
+        android:minHeight="48dp"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/ejercicio_descripcion"
+        tools:ignore="VisualLintTextFieldSize" />
 
     <EditText
         android:id="@+id/txtDescripcion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/gestej_hint_descripcion"
-        android:inputType="text"
-        android:minHeight="48dp" />
+        android:importantForAutofill="no" android:inputType="text"
+        android:minHeight="48dp"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/ejercicio_descripcion"
+        tools:ignore="VisualLintTextFieldSize" />
 
     <!-- Tiempo y orden en la misma fila (son numeros) -->
     <LinearLayout
@@ -80,8 +96,11 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/gestej_hint_tiempo"
-            android:inputType="number"
-            android:minHeight="48dp" />
+            android:importantForAutofill="no" android:inputType="number"
+            android:minHeight="48dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/ejercicio_descripcion"
+            tools:ignore="VisualLintTextFieldSize" />
 
         <EditText
             android:id="@+id/txtOrden"
@@ -90,8 +109,11 @@
             android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:hint="@string/gestej_hint_orden"
-            android:inputType="number"
-            android:minHeight="48dp" />
+            android:importantForAutofill="no" android:inputType="number"
+            android:minHeight="48dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/ejercicio_descripcion"
+            tools:ignore="VisualLintTextFieldSize" />
     </LinearLayout>
 
     <!-- Botones del CRUD -->
@@ -105,9 +127,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:backgroundTint="#0F7975"
+            android:backgroundTint="@color/button_background"
             android:text="@string/gestej_anadir"
-            android:textColor="#FFFFFF" />
+            android:textColor="@color/button_text"
+            tools:ignore="ButtonStyle,VisualLintButtonSize" />
 
         <Button
             android:id="@+id/btnModificar"
@@ -115,9 +138,10 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:backgroundTint="#0F7975"
+            android:backgroundTint="@color/button_background"
             android:text="@string/gestej_modificar"
-            android:textColor="#FFFFFF" />
+            android:textColor="@color/button_text"
+            tools:ignore="ButtonStyle,VisualLintButtonSize" />
     </LinearLayout>
 
     <LinearLayout
@@ -130,9 +154,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:backgroundTint="#B91C1C"
+            android:backgroundTint="@color/button_delete_background"
             android:text="@string/gestej_eliminar"
-            android:textColor="#FFFFFF" />
+            android:textColor="@color/button_delete_text"
+            tools:ignore="ButtonStyle,VisualLintButtonSize" />
 
         <Button
             android:id="@+id/btnLimpiar"
@@ -140,7 +165,10 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:text="@string/gestej_limpiar" />
+            android:backgroundTint="@color/button_secondary_background"
+            android:textColor="@color/button_secondary_text"
+            android:text="@string/gestej_limpiar"
+            tools:ignore="ButtonStyle,VisualLintButtonSize" />
     </LinearLayout>
 
     <!-- Lista de ejercicios del workout  -->
@@ -149,6 +177,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        android:textColor="@color/text_primary"
         android:textStyle="bold"
         tools:text="Ejercicios de «Cardio suave»" />
 

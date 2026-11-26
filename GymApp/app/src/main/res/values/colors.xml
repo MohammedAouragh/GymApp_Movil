@@ -2,4 +2,33 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- Fondo de pantalla -->
+    <color name="screen_background">#FFFFFF</color>
+    <!-- Texto general -->
+    <color name="text_primary">#101114</color>
+    <!-- Botones -->
+    <color name="button_background">#101114</color>
+    <color name="button_text">#FFFFFF</color>
+    <!-- Títulos -->
+    <color name="title_background">#F0F5E8</color>
+    <color name="title_text">#527A16</color>
+    <!-- Ejercicios -->
+    <color name="ejercicio_background">#F5F5F5</color>
+    <color name="ejercicio_border">#D6D8CF</color>
+    <color name="ejercicio_text">#202124</color>
+    <color name="ejercicio_tipo">#426B18</color>
+    <color name="ejercicio_descripcion">#60646C</color>
+    <!-- Checkbox -->
+    <color name="checkbox_background">#F8FAF5</color>
+    <color name="checkbox_text">#101114</color>
+    <color name="checkbox_tint">#527A16</color>
+    <color name="button_secondary_background">#E5E7EB</color>
+    <color name="button_secondary_text">#101114</color>
+    <!-- Icono de vídeo -->
+    <color name="video_background">#101114</color>
+    <color name="video_border">#101114</color>
+    <color name="video_icon">#B6FF00</color>
+    <!-- Botón eliminar -->
+    <color name="button_delete_background">#B91C1C</color>
+    <color name="button_delete_text">#FFFFFF</color>
 </resources>
