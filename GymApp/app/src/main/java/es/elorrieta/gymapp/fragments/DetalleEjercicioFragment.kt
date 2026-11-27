@@ -3,6 +3,7 @@ package es.elorrieta.gymapp.fragments
 import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.SoundEffectConstants
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -110,6 +111,7 @@ class DetalleEjercicioFragment : Fragment() {
 
             cbxCompletado.setOnClickListener {
                 if(cbxCompletado.isChecked){
+                    it.playSoundEffect(SoundEffectConstants.CLICK)
                     marcarCompletado(ejercicio, usuario)
                 } else{
                     desmarcarCompleto(ejercicio, usuario)

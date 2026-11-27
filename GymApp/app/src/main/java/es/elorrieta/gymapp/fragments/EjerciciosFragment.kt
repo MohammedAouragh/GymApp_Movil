@@ -30,7 +30,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import android.widget.ImageButton
 import es.elorrieta.gymapp.bd.entidades.WorkoutCompletado
-
+import android.view.SoundEffectConstants
 private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
 
@@ -156,6 +156,7 @@ class EjerciciosFragment : Fragment(),
 
         // Botón completar workout
         btnCompletar.setOnClickListener {
+            it.playSoundEffect(SoundEffectConstants.CLICK)
             completarWorkout()
         }
 
@@ -235,8 +236,8 @@ class EjerciciosFragment : Fragment(),
 
         val set = mutableSetOf<String>()
 
-        for (ejercicio in lista) {
-            set.add(ejercicio.tipo)
+        for ((_, _, _, tipo) in lista) {
+            set.add(tipo)
         }
 
         val tiposOrdenados = set.sorted()
@@ -371,11 +372,11 @@ class EjerciciosFragment : Fragment(),
                 val dao = db.getEjercicioCompletadoDao()
 
                 // Completar todos los ejercicios del workout
-                for (ejercicio in listaEjercicios) {
+                for ((id1) in listaEjercicios) {
 
                     val completado = dao.contar(
                         usuarioId,
-                        ejercicio.id
+                        id1
                     )
 
                     // Evitar ejercicios duplicados
@@ -384,7 +385,7 @@ class EjerciciosFragment : Fragment(),
                         val ejercicioCompletado =
                             EjercicioCompletado(
                                 usuarioId = usuarioId,
-                                ejercicioId = ejercicio.id
+                                ejercicioId = id1
                             )
 
                         dao.insert(ejercicioCompletado)
@@ -462,11 +463,11 @@ class EjerciciosFragment : Fragment(),
                 val dao = db.getEjercicioCompletadoDao()
 
                 // Desmarcar todos los ejercicios del workout
-                for (ejercicio in listaEjercicios) {
+                for ((id1) in listaEjercicios) {
 
                     dao.borrar(
                         usuarioId,
-                        ejercicio.id
+                        id1
                     )
                 }
 
