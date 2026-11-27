@@ -4,15 +4,10 @@ import es.elorrieta.gymapp.bd.entidades.Ejercicio
 import es.elorrieta.gymapp.bd.entidades.Usuario
 import es.elorrieta.gymapp.bd.entidades.Workout
 
-// Precarga de datos de prueba (UD4.2): si las tablas están vacías, se rellenan.
-// Así los 4 miembros del grupo tienen los mismos datos al ejecutar la App.
-// IMPORTANTE: llamar siempre dentro de una corrutina con Dispatchers.IO
-// Datos: 4 usuarios (2 entrenadores y 2 clientes), 9 workouts (3 por nivel) y 36 ejercicios
 object DatosIniciales {
 
     fun cargarSiVacia(db: GymDatabase) {
 
-        // ---------- USUARIOS ----------
         val usuarioDao = db.getUsuarioDao()
         if (usuarioDao.getAll().isEmpty()) {
             usuarioDao.insertAll(
@@ -43,14 +38,10 @@ object DatosIniciales {
             )
         }
 
-        // ---------- WORKOUTS Y EJERCICIOS ----------
         val workoutDao = db.getWorkoutDao()
         val ejercicioDao = db.getEjercicioDao()
         if (workoutDao.getAll().isEmpty()) {
 
-            // ===== NIVEL 1 =====
-
-            // insert() devuelve el id del workout: lo usamos para sus ejercicios
             val w1 = workoutDao.insert(
                 Workout(
                     nombre = "Iniciación cuerpo completo", nivel = 1,
@@ -66,7 +57,7 @@ object DatosIniciales {
                     descripcion = "Mantén el cuerpo recto sobre antebrazos y puntas de los pies.", tiempoEstimado = 3)
             )
 
-            // Workout SIN vídeo (el vídeo no es obligatorio)
+
             val w2 = workoutDao.insert(Workout(nombre = "Cardio suave", nivel = 1))
             ejercicioDao.insertAll(
                 Ejercicio(workoutId = w2, orden = 1, nombre = "Marcha en el sitio", tipo = "Cardio",
@@ -94,7 +85,7 @@ object DatosIniciales {
                     descripcion = "De pie, sujeta el empeine y lleva el talón hacia el glúteo.", tiempoEstimado = 3)
             )
 
-            // ===== NIVEL 2 =====
+
 
             val w4 = workoutDao.insert(
                 Workout(
@@ -113,7 +104,6 @@ object DatosIniciales {
                     descripcion = "Con las manos en un banco, baja y sube doblando los codos.", tiempoEstimado = 4)
             )
 
-            // Workout SIN vídeo
             val w5 = workoutDao.insert(Workout(nombre = "Core y abdominales", nivel = 2))
             ejercicioDao.insertAll(
                 Ejercicio(workoutId = w5, orden = 1, nombre = "Crunch", tipo = "Abdomen",
@@ -145,7 +135,6 @@ object DatosIniciales {
                     descripcion = "En plancha alta, toca el hombro contrario con cada mano sin mover la cadera.", tiempoEstimado = 4)
             )
 
-            // ===== NIVEL 3 =====
 
             val w7 = workoutDao.insert(
                 Workout(
@@ -183,7 +172,6 @@ object DatosIniciales {
                     descripcion = "Plancha sobre antebrazos con un disco sobre la espalda.", tiempoEstimado = 4)
             )
 
-            // Workout SIN vídeo
             val w9 = workoutDao.insert(Workout(nombre = "Resistencia y cardio intenso", nivel = 3))
             ejercicioDao.insertAll(
                 Ejercicio(workoutId = w9, orden = 1, nombre = "Comba", tipo = "Cardio",

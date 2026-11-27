@@ -17,8 +17,9 @@ import es.elorrieta.gymapp.R
 import es.elorrieta.gymapp.bd.GymDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import androidx.core.content.edit
 
-// Pantalla  Login
+// Pantalla Login
 class LoginFragment : Fragment() {
 
     // onCreateView: Android lo llama para crear la vista del Fragment
@@ -40,7 +41,7 @@ class LoginFragment : Fragment() {
         //SharedPreferences: fichero gymapp_prefs, privado para nuestra App
         val prefs = requireContext().getSharedPreferences("gymapp_prefs", Context.MODE_PRIVATE)
 
-        // REMEMBER ME (leer): si la ultima vez se marco "Recordarme", rellenamos los campos
+        // REMEMBER ME (leer): si la última vez se marcó "Recordarme", rellenamos los campos
         if (prefs.getBoolean("recordar", false)) {
             cbRecordar.isChecked = true
             txtLogin.setText(prefs.getString("login", ""))
@@ -57,16 +58,16 @@ class LoginFragment : Fragment() {
                 txtLogin.setText("")
                 txtPass.setText("")
                 // Borramos los datos guardados
-                val editor = prefs.edit()
-                editor.putBoolean("recordar", false)
-                editor.remove("login")
-                editor.remove("pass")
-                editor.remove("tipo")
-                editor.apply()
+                prefs.edit {
+                    putBoolean("recordar", false)
+                    remove("login")
+                    remove("pass")
+                    remove("tipo")
+                }
             }
         }
 
-        // Boton "Iniciar sesion": comprobar el usuario contra ROOM
+        // Botón "Iniciar sesión": comprobar el usuario contra ROOM
         btnLogin.setOnClickListener {
             // Leemos lo que ha escrito el usuario
             val login = txtLogin.text.toString().trim()
@@ -74,11 +75,11 @@ class LoginFragment : Fragment() {
 
             val tipo = if (rbEntrenador.isChecked) "entrenador" else "cliente"
 
-            // Validacion: los campos no pueden estar vacios
+            // Validación: los campos no pueden estar vacíos
             if (login.isEmpty() || pass.isEmpty()) {
                 Toast.makeText(requireContext(), getString(R.string.login_error_vacio), Toast.LENGTH_SHORT).show()
             } else {
-                // Desactivamos el boton para que no se pulse dos veces mientras consultamos
+                // Desactivamos el botón para que no se pulse dos veces mientras consultamos
                 btnLogin.isEnabled = false
 
                 // Base de datos (Singleton): siempre la misma instancia
@@ -93,29 +94,29 @@ class LoginFragment : Fragment() {
                         //Para tocar la pantalla (Toast, botones) volvemos al hilo principal
                         launch(Dispatchers.Main) {
                             if (usuario == null) {
-                                // No existe ningun usuario con esos datos
+                                // No existe ningún usuario con esos datos
                                 Toast.makeText(requireContext(), getString(R.string.login_error_credenciales), Toast.LENGTH_SHORT).show()
                                 btnLogin.isEnabled = true
                             } else {
                                 // LOGIN CORRECTO: guardamos en SharedPreferences
-                                val editor = prefs.edit()
+                                prefs.edit {
 
-                                // SESION: el id del usuario que ha entrado (lo usaran Workouts, Perfil...)
-                                editor.putLong("usuarioId", usuario.id)
+                                    // SESIÓN: el id del usuario que ha entrado (lo usaran Workouts, Perfil...)
+                                    putLong("usuarioId", usuario.id)
 
-                                // REMEMBER ME (guardar): solo si la casilla esta marcada
-                                if (cbRecordar.isChecked) {
-                                    editor.putBoolean("recordar", true)
-                                    editor.putString("login", login)
-                                    editor.putString("pass", pass)
-                                    editor.putString("tipo", tipo)
-                                } else {
-                                    editor.putBoolean("recordar", false)
-                                    editor.remove("login")
-                                    editor.remove("pass")
-                                    editor.remove("tipo")
-                                }
-                                editor.apply()   // apply(): guarda en segundo plano
+                                    // REMEMBER ME (guardar): solo si la casilla esta marcada
+                                    if (cbRecordar.isChecked) {
+                                        putBoolean("recordar", true)
+                                        putString("login", login)
+                                        putString("pass", pass)
+                                        putString("tipo", tipo)
+                                    } else {
+                                        putBoolean("recordar", false)
+                                        remove("login")
+                                        remove("pass")
+                                        remove("tipo")
+                                    }
+                                }   // apply(): guarda en segundo plano
 
                                 // Navegamos a Workouts
                                 findNavController().navigate(
@@ -123,7 +124,7 @@ class LoginFragment : Fragment() {
                                 )
                             }
                         }
-                    } catch (e: Exception) {
+                    } catch (_: Exception) {
                         // Si falla la base de datos, avisamos al usuario y no se cierra la app
                         launch(Dispatchers.Main) {
                             Toast.makeText(requireContext(), getString(R.string.login_error_bd), Toast.LENGTH_SHORT).show()
@@ -134,7 +135,7 @@ class LoginFragment : Fragment() {
             }
         }
 
-        // Boton " Registrate": ir a la pantalla de Registro
+        // Botón "Regístrate": ir a la pantalla de Registro
         btnIrRegistro.setOnClickListener {
             findNavController().navigate(
                 LoginFragmentDirections.actionLoginFragmentToRegistroFragment()

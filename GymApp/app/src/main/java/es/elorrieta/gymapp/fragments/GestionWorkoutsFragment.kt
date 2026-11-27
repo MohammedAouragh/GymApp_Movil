@@ -100,8 +100,8 @@ class GestionWorkoutsFragment : Fragment() {
 
             nombres.add("Seleccionar Workout")
 
-            for (workout in listaWorkouts) {
-                nombres.add(workout.nombre)
+            for ((_, nombre) in listaWorkouts) {
+                nombres.add(nombre)
             }
 
             val adapter = ArrayAdapter(

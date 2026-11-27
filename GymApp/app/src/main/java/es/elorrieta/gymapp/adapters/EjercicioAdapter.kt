@@ -1,10 +1,11 @@
 package es.elorrieta.gymapp.adapters
 
-import android.graphics.Color
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.graphics.toColorInt
 import androidx.recyclerview.widget.RecyclerView
 import es.elorrieta.gymapp.R
 import es.elorrieta.gymapp.bd.entidades.Ejercicio
@@ -16,9 +17,6 @@ class EjercicioAdapter(
 
 ) : RecyclerView.Adapter<EjercicioAdapter.EjercicioHolder>() {
 
-    // ====================================
-    // VIEWHOLDER
-    // ====================================
 
     class EjercicioHolder(view: View) :
         RecyclerView.ViewHolder(view) {
@@ -39,9 +37,7 @@ class EjercicioAdapter(
             view.findViewById(R.id.txtEstadoEjercicio)
     }
 
-    // ====================================
-    // CREAR VISTA
-    // ====================================
+
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -54,9 +50,6 @@ class EjercicioAdapter(
         return EjercicioHolder(view)
     }
 
-    // ====================================
-    // MOSTRAR DATOS
-    // ====================================
 
     override fun onBindViewHolder(
         holder: EjercicioHolder,
@@ -67,7 +60,6 @@ class EjercicioAdapter(
 
         val context = holder.itemView.context
 
-        // Nombre y orden
 
         holder.nombre.text = context.getString(
             R.string.ejercicios_nombre_orden,
@@ -75,11 +67,9 @@ class EjercicioAdapter(
             ejercicio.nombre
         )
 
-        // Tipo
 
         holder.tipo.text = ejercicio.tipo
 
-        // Descripcion opcional
 
         holder.descripcion.text = ejercicio.descripcion
 
@@ -90,14 +80,13 @@ class EjercicioAdapter(
                 View.VISIBLE
             }
 
-        // Tiempo estimado
+
 
         holder.tiempo.text = context.getString(
             R.string.ejercicios_tiempo,
             ejercicio.tiempoEstimado
         )
 
-        // Estado del ejercicio
 
         if (idsCompletados.contains(ejercicio.id)) {
 
@@ -106,7 +95,7 @@ class EjercicioAdapter(
             )
 
             holder.estado.setTextColor(
-                Color.parseColor("#B6FF00")
+                "#B6FF00".toColorInt()
             )
 
         } else {
@@ -116,11 +105,11 @@ class EjercicioAdapter(
             )
 
             holder.estado.setTextColor(
-                Color.parseColor("#AAAAAA")
+                "#AAAAAA".toColorInt()
             )
         }
 
-        // Seleccionar ejercicio
+
 
         holder.itemView.setOnClickListener {
 
@@ -133,19 +122,16 @@ class EjercicioAdapter(
         }
     }
 
-    // ====================================
-    // NUMERO DE ELEMENTOS
-    // ====================================
+
 
     override fun getItemCount(): Int {
 
         return ejercicios.size
     }
 
-    // ====================================
-    // ACTUALIZAR RECYCLERVIEW
-    // ====================================
 
+
+    @SuppressLint("NotifyDataSetChanged")
     fun actualizarLista(
         lista: List<Ejercicio>,
         completados: List<Long>

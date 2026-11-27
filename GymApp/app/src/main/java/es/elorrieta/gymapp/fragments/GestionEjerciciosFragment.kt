@@ -1,5 +1,6 @@
 package es.elorrieta.gymapp.fragments
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -27,7 +28,7 @@ class GestionEjerciciosFragment : Fragment() {
 
     private lateinit var db: GymDatabase
 
-    // Datos leidos de ROOM
+    // Datos leídos de ROOM
     private var listaWorkouts = listOf<Workout>()
     private var listaEjercicios = listOf<Ejercicio>()
     private var workoutActual: Workout? = null
@@ -43,19 +44,14 @@ class GestionEjerciciosFragment : Fragment() {
         return binding.root
     }
 
-    // ==================== INICIALIZACION ====================
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Base de datos (Singleton)
         db = GymDatabase(requireContext())
 
-        // CABECERA: nombre de la pantalla y nivel del usuario
         binding.cabecera.txtTituloCabecera.text = getString(R.string.gestej_titulo)
         cargarNivelUsuario()
 
-        // Botones
         binding.btnVerEjercicios.setOnClickListener { verEjercicios() }
         binding.btnAnadir.setOnClickListener { anadirEjercicio() }
         binding.btnModificar.setOnClickListener { modificarEjercicio() }
@@ -70,7 +66,6 @@ class GestionEjerciciosFragment : Fragment() {
             )
         }
 
-        // Pulsar un ejercicio de la lista -> sus datos pasan al formulario
         binding.lvEjercicios.setOnItemClickListener { _, _, position, _ ->
             val ejercicio = listaEjercicios[position]
             ejercicioSeleccionado = ejercicio
@@ -81,13 +76,10 @@ class GestionEjerciciosFragment : Fragment() {
             binding.txtOrden.setText(ejercicio.orden.toString())
         }
 
-        // Al entrar: cargamos los workouts en el Spinner
         cargarWorkouts()
     }
 
-    // ==================== CABECERA ====================
 
-    // Nivel del usuario de la sesion (su id lo guardo el Login en SharedPreferences)
     private fun cargarNivelUsuario() {
         val prefs = requireContext().getSharedPreferences("gymapp_prefs", Context.MODE_PRIVATE)
         val usuarioId = prefs.getLong("usuarioId", -1)
@@ -100,7 +92,7 @@ class GestionEjerciciosFragment : Fragment() {
                         binding.cabecera.txtNivelCabecera.text = getString(R.string.nivel_usuario, usuario.nivel)
                     }
                 }
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 launch(Dispatchers.Main) {
                     mostrarMensaje(getString(R.string.gestej_error_bd))
                 }
@@ -108,7 +100,6 @@ class GestionEjerciciosFragment : Fragment() {
         }
     }
 
-    // Carga TODOS los workouts en el Spinner
     private fun cargarWorkouts() {
         lifecycleScope.launch(Dispatchers.IO) {
             try {
@@ -117,10 +108,10 @@ class GestionEjerciciosFragment : Fragment() {
                 launch(Dispatchers.Main) {
                     listaWorkouts = workouts
 
-                    // Texto de cada opcion: "Nivel 1  Cardio suave"
+                    // Texto de cada opción: "Nivel 1 Cardio suave"
                     val nombres = mutableListOf<String>()
-                    for (w in workouts) {
-                        nombres.add(getString(R.string.gestej_item_workout, w.nivel, w.nombre))
+                    for ((_, nombre, nivel) in workouts) {
+                        nombres.add(getString(R.string.gestej_item_workout, nivel, nombre))
                     }
                     val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, nombres)
                     binding.spinnerWorkouts.adapter = adapter
@@ -133,7 +124,7 @@ class GestionEjerciciosFragment : Fragment() {
                         cargarEjercicios()
                     }
                 }
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 launch(Dispatchers.Main) {
                     mostrarMensaje(getString(R.string.gestej_error_bd))
                 }
@@ -141,7 +132,6 @@ class GestionEjerciciosFragment : Fragment() {
         }
     }
 
-    // Boton "Ver ejercicios": cambia al workout elegido en el Spinner
     private fun verEjercicios() {
         val posicion = binding.spinnerWorkouts.selectedItemPosition
         if (posicion < 0 || posicion >= listaWorkouts.size) {
@@ -152,7 +142,6 @@ class GestionEjerciciosFragment : Fragment() {
         }
     }
 
-    // Carga en la lista los ejercicios del workout actual
     private fun cargarEjercicios() {
         val workout = workoutActual
         if (workout != null) {
@@ -166,8 +155,13 @@ class GestionEjerciciosFragment : Fragment() {
 
                         // Texto de cada fila: "1. Flexiones · Pecho · 5 min"
                         val nombres = mutableListOf<String>()
-                        for (e in ejercicios) {
-                            nombres.add(getString(R.string.gestej_item_ejercicio, e.orden, e.nombre, e.tipo, e.tiempoEstimado))
+                        for ((_, _, nombre, tipo, _, tiempoEstimado, orden) in ejercicios) {
+                            nombres.add(getString(R.string.gestej_item_ejercicio,
+                                orden,
+                                nombre,
+                                tipo,
+                                tiempoEstimado
+                            ))
                         }
                         val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, nombres)
                         binding.lvEjercicios.adapter = adapter
@@ -177,7 +171,7 @@ class GestionEjerciciosFragment : Fragment() {
                         }
                         limpiarCampos()
                     }
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     launch(Dispatchers.Main) {
                         mostrarMensaje(getString(R.string.gestej_error_bd))
                     }
@@ -186,9 +180,7 @@ class GestionEjerciciosFragment : Fragment() {
         }
     }
 
-    // ==================== VALIDAR FORMULARIO ====================
 
-    // Lee los campos y devuelve un Ejercicio, o null si hay algun error
     private fun leerFormulario(id: Long, workoutId: Long): Ejercicio? {
         val nombre = binding.txtNombre.text.toString().trim()
         val tipo = binding.txtTipo.text.toString().trim()
@@ -196,13 +188,11 @@ class GestionEjerciciosFragment : Fragment() {
         val tiempo = binding.txtTiempo.text.toString().toIntOrNull()
         val orden = binding.txtOrden.text.toString().toIntOrNull()
 
-        // Obligatorios: nombre, tipo, tiempo y orden (numeros mayores que 0)
         if (nombre.isEmpty() || tipo.isEmpty() || tiempo == null || tiempo <= 0 || orden == null || orden <= 0) {
             mostrarMensaje(getString(R.string.gestej_error_campos))
             return null
         }
 
-        // La descripcion NO es obligatoria: si esta vacia se guarda null
         var descripcion: String? = null
         if (textoDescripcion.isNotEmpty()) {
             descripcion = textoDescripcion
@@ -219,7 +209,6 @@ class GestionEjerciciosFragment : Fragment() {
         )
     }
 
-    // ==================== ANADIR EJERCICIO ====================
 
     private fun anadirEjercicio() {
         val workout = workoutActual
@@ -236,7 +225,7 @@ class GestionEjerciciosFragment : Fragment() {
                             mostrarMensaje(getString(R.string.gestej_anadido))
                             cargarEjercicios()
                         }
-                    } catch (e: Exception) {
+                    } catch (_: Exception) {
                         launch(Dispatchers.Main) {
                             mostrarMensaje(getString(R.string.gestej_error_bd))
                         }
@@ -246,13 +235,12 @@ class GestionEjerciciosFragment : Fragment() {
         }
     }
 
-    // ==================== MODIFICAR EJERCICIO ====================
     private fun modificarEjercicio() {
         val original = ejercicioSeleccionado
         if (original == null) {
             mostrarMensaje(getString(R.string.gestej_selecciona_ejercicio))
         } else {
-            // Mismo id -> ROOM sabe que fila tiene que cambiar
+            // Mismo id -> ROOM sabe qué fila tiene que cambiar
             val ejercicio = leerFormulario(original.id, original.workoutId)
             if (ejercicio != null) {
                 lifecycleScope.launch(Dispatchers.IO) {
@@ -262,7 +250,7 @@ class GestionEjerciciosFragment : Fragment() {
                             mostrarMensaje(getString(R.string.gestej_modificado))
                             cargarEjercicios()
                         }
-                    } catch (e: Exception) {
+                    } catch (_: Exception) {
                         launch(Dispatchers.Main) {
                             mostrarMensaje(getString(R.string.gestej_error_bd))
                         }
@@ -272,7 +260,6 @@ class GestionEjerciciosFragment : Fragment() {
         }
     }
 
-    // ==================== ELIMINAR EJERCICIO ====================
     private fun eliminarEjercicio() {
         val ejercicio = ejercicioSeleccionado
         if (ejercicio == null) {
@@ -290,7 +277,7 @@ class GestionEjerciciosFragment : Fragment() {
                                 mostrarMensaje(getString(R.string.gestej_eliminado))
                                 cargarEjercicios()
                             }
-                        } catch (e: Exception) {
+                        } catch (_: Exception) {
                             launch(Dispatchers.Main) {
                                 mostrarMensaje(getString(R.string.gestej_error_bd))
                             }
@@ -302,18 +289,17 @@ class GestionEjerciciosFragment : Fragment() {
         }
     }
 
-    // ==================== LIMPIAR CAMPOS ====================
+    @SuppressLint("SetTextI18n")
     private fun limpiarCampos() {
         ejercicioSeleccionado = null
         binding.txtNombre.setText("")
         binding.txtTipo.setText("")
         binding.txtDescripcion.setText("")
         binding.txtTiempo.setText("")
-        // Proponemos el siguiente numero de la serie (si hay 4 ejercicios -> 5)
+        // Proponemos el siguiente número de la serie (si hay 4 ejercicios -> 5)
         binding.txtOrden.setText((listaEjercicios.size + 1).toString())
     }
 
-    // ==================== MENSAJES ====================
 
     private fun mostrarMensaje(mensaje: String) {
         Toast.makeText(requireContext(), mensaje, Toast.LENGTH_SHORT).show()

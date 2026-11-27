@@ -14,7 +14,6 @@ class EntrenadorFragment : Fragment() {
 
     private lateinit var binding: FragmentEntrenadorBinding
 
-    // ==================== VIEW BINDING ====================
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -29,7 +28,6 @@ class EntrenadorFragment : Fragment() {
         return binding.root
     }
 
-    // ==================== INICIALIZACIÓN ====================
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -39,7 +37,6 @@ class EntrenadorFragment : Fragment() {
         gestionarBotones()
     }
 
-    // ==================== BOTONES ====================
 
     private fun gestionarBotones() {
 

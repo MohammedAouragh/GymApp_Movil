@@ -2,8 +2,6 @@ package es.elorrieta.gymapp.fragments
 
 import android.content.Context
 import android.os.Bundle
-import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,6 +9,7 @@ import android.widget.Button
 import android.widget.CheckBox
 import android.widget.TextView
 import android.widget.Toast
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import es.elorrieta.gymapp.R
@@ -22,7 +21,6 @@ import es.elorrieta.gymapp.bd.entidades.WorkoutCompletado
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.math.log
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -75,15 +73,15 @@ class DetalleEjercicioFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         db = GymDatabase(requireContext())
 
-        txtNivelUsu = view.findViewById<TextView>(R.id.txt_nivel_usuario)
-        txtNombreEjer = view.findViewById<TextView>(R.id.txt_nombre_ejercicio)
-        txtDescripEjer = view.findViewById<TextView>(R.id.txt_descripcion_ejercicio)
-        txtTipoEjer = view.findViewById<TextView>(R.id.txt_tipo_ejercicio)
-        txtTiempoEjer = view.findViewById<TextView>(R.id.txt_tiempo_estimado_ejercicio)
-        txtEstadoEjer = view.findViewById<TextView>(R.id.txtEstadoEjercicio)
-        cbxCompletado = view.findViewById<CheckBox>(R.id.cbxCompletado)
-        btnPerfil = view.findViewById<Button>(R.id.btnPerfil)
-        btnVolver = view.findViewById<Button>(R.id.btnVolver)
+        txtNivelUsu = view.findViewById(R.id.txt_nivel_usuario)
+        txtNombreEjer = view.findViewById(R.id.txt_nombre_ejercicio)
+        txtDescripEjer = view.findViewById(R.id.txt_descripcion_ejercicio)
+        txtTipoEjer = view.findViewById(R.id.txt_tipo_ejercicio)
+        txtTiempoEjer = view.findViewById(R.id.txt_tiempo_estimado_ejercicio)
+        txtEstadoEjer = view.findViewById(R.id.txtEstadoEjercicio)
+        cbxCompletado = view.findViewById(R.id.cbxCompletado)
+        btnPerfil = view.findViewById(R.id.btnPerfil)
+        btnVolver = view.findViewById(R.id.btnVolver)
 
         ejercicioId = requireArguments().getLong("ejercicioId", -1L)
 
@@ -140,14 +138,16 @@ class DetalleEjercicioFragment : Fragment() {
                 val listaEjercicios: List<Ejercicio> = db.getEjercicioDao().getByWorkout(ejerSel.workoutId)
 
                 if (listaEjercicios.isNotEmpty()){
-                    val primero = listaEjercicios.get(0)
+                    val primero = listaEjercicios[0]
                     if(ejerSelOrden == primero.orden){
 
                         // marcamos los ejercicios, todos, como incompletos
-                        for(ejer in listaEjercicios){
-                            val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id, ejer.id) == 1
+                        for((id1) in listaEjercicios){
+                            val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id,
+                                id1
+                            ) == 1
                             if(completado){
-                                db.getEjercicioCompletadoDao().borrar(usuario.id, ejer.id)
+                                db.getEjercicioCompletadoDao().borrar(usuario.id, id1)
                             }
                         }
 
@@ -161,20 +161,22 @@ class DetalleEjercicioFragment : Fragment() {
                         // Recalcular el nivel del usuario
                         val nivelMaximo = db.getWorkoutCompletadoDao().getNivelMaximo(usuario.id) ?: 0
 
-                        if (usuario != null && usuario.nivel != nivelMaximo) {
+                        if (usuario.nivel != nivelMaximo) {
                             usuario.nivel = nivelMaximo
                             db.getUsuarioDao().update(usuario)
                         }
 
                     } else{
-                        for(ejer in listaEjercicios){
-                            val ejerCompleto: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id, ejer.id) == 1
-                            if(ejer.orden >= ejerSelOrden && ejerCompleto){
-                                db.getEjercicioCompletadoDao().borrar(usuario.id, ejer.id)
+                        for((id1, _, _, _, _, _, orden) in listaEjercicios){
+                            val ejerCompleto: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id,
+                                id1
+                            ) == 1
+                            if(orden >= ejerSelOrden && ejerCompleto){
+                                db.getEjercicioCompletadoDao().borrar(usuario.id, id1)
                             }
                         }
 
-                        // marcamos el workout como incompleto, si es que lo esta
+                        // marcamos el workout como incompleto, si es que lo está
                         val workCompleto: Boolean = db.getWorkoutCompletadoDao().contar(usuario.id, ejerSel.workoutId) == 1
                         if(workCompleto){
                             db.getWorkoutCompletadoDao().borrar(usuario.id, ejerSel.workoutId)
@@ -183,7 +185,7 @@ class DetalleEjercicioFragment : Fragment() {
                         // Recalcular el nivel del usuario
                         val nivelMaximo = db.getWorkoutCompletadoDao().getNivelMaximo(usuario.id) ?: 0
 
-                        if (usuario != null && usuario.nivel != nivelMaximo) {
+                        if (usuario.nivel != nivelMaximo) {
                             usuario.nivel = nivelMaximo
                             db.getUsuarioDao().update(usuario)
                         }
@@ -234,16 +236,18 @@ class DetalleEjercicioFragment : Fragment() {
                 val listaEjercicios: List<Ejercicio> =  db.getEjercicioDao().getByWorkout(ejercicio.workoutId)
 
                 if (listaEjercicios.isNotEmpty()){
-                    val ultimo = listaEjercicios.get(listaEjercicios.size - 1)
+                    val ultimo = listaEjercicios[listaEjercicios.size - 1]
                     // si el ejercicio es el ultimo...
                     if (ordenEjerSel == ultimo.orden){
                         // marcar todos los ejercicios como completados
-                        for (ejer in listaEjercicios){
-                            // primero comprobar si ya esta completado
-                            val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id, ejer.id) == 1
+                        for ((id1) in listaEjercicios){
+                            // primero comprobar si ya está completado
+                            val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id,
+                                id1
+                            ) == 1
 
                             if(!completado){
-                                val ejerComp = EjercicioCompletado(usuarioId = usuario.id, ejercicioId = ejer.id)
+                                val ejerComp = EjercicioCompletado(usuarioId = usuario.id, ejercicioId = id1)
                                 db.getEjercicioCompletadoDao().insert(ejerComp)
                             }
                         }
@@ -264,12 +268,14 @@ class DetalleEjercicioFragment : Fragment() {
                         }
 
                     } else{
-                        for (ejer in listaEjercicios){
-                            // primero comprobar si ya esta completado
-                            val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id, ejer.id) == 1
+                        for ((id1, _, _, _, _, _, orden) in listaEjercicios){
+                            // primero comprobar si ya está completado
+                            val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id,
+                                id1
+                            ) == 1
 
-                            if(ejer.orden <= ordenEjerSel && !completado){
-                                val ejerComp = EjercicioCompletado(usuarioId = usuario.id, ejercicioId = ejer.id)
+                            if(orden <= ordenEjerSel && !completado){
+                                val ejerComp = EjercicioCompletado(usuarioId = usuario.id, ejercicioId = id1)
                                 db.getEjercicioCompletadoDao().insert(ejerComp)
                             }
                         }
@@ -279,7 +285,7 @@ class DetalleEjercicioFragment : Fragment() {
 
             }
 
-            cargarDatos();
+            cargarDatos()
         }
 
     }

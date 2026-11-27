@@ -29,6 +29,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
+import androidx.core.content.edit
 
 class PerfilFragment : Fragment() {
 
@@ -169,7 +170,7 @@ class PerfilFragment : Fragment() {
                 binding.txtPassword.setText("")
                 binding.txtConfirmarPassword.setText("")
                 mostrarMensaje(R.string.cambios_guardados)
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 mostrarMensaje(R.string.error_guardar)
             }
         }
@@ -192,7 +193,7 @@ class PerfilFragment : Fragment() {
                 }
                 usuarioActual = usuarioEditado
                 mostrarMensaje(R.string.foto_guardada)
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 mostrarMensaje(R.string.error_foto)
             }
         }
@@ -211,7 +212,7 @@ class PerfilFragment : Fragment() {
                 usuarioActual = usuarioEditado
                 mostrarSilueta()
                 mostrarMensaje(R.string.foto_borrada)
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 mostrarMensaje(R.string.error_foto)
             }
         }
@@ -221,7 +222,7 @@ class PerfilFragment : Fragment() {
         val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
         try {
             camara.launch(intent)
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             mostrarMensaje(R.string.error_camara)
         }
     }
@@ -263,10 +264,14 @@ class PerfilFragment : Fragment() {
 
         binding.rgTema.setOnCheckedChangeListener { _, id ->
             if (id == R.id.rbOscuro) {
-                prefs.edit().putBoolean("temaOscuro", true).apply()
+                prefs.edit {
+                    putBoolean("temaOscuro", true)
+                }
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
             } else if (id == R.id.rbClaro) {
-                prefs.edit().putBoolean("temaOscuro", false).apply()
+                prefs.edit {
+                    putBoolean("temaOscuro", false)
+                }
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
             }
         }
@@ -276,12 +281,16 @@ class PerfilFragment : Fragment() {
         val prefs = requireContext().getSharedPreferences("gymapp_prefs", Context.MODE_PRIVATE)
         val idioma = prefs.getString("idioma", "es")
 
-        if (idioma == "en") {
-            binding.rbEnglish.isChecked = true
-        } else if (idioma == "ar") {
-            binding.rbArabe.isChecked = true
-        } else {
-            binding.rbCastellano.isChecked = true
+        when (idioma) {
+            "en" -> {
+                binding.rbEnglish.isChecked = true
+            }
+            "ar" -> {
+                binding.rbArabe.isChecked = true
+            }
+            else -> {
+                binding.rbCastellano.isChecked = true
+            }
         }
 
         binding.rgIdioma.setOnCheckedChangeListener { _, id ->
@@ -293,7 +302,9 @@ class PerfilFragment : Fragment() {
             }
 
             if (idioma != nuevoIdioma) {
-                prefs.edit().putString("idioma", nuevoIdioma).apply()
+                prefs.edit {
+                    putString("idioma", nuevoIdioma)
+                }
                 AppCompatDelegate.setApplicationLocales(
                     LocaleListCompat.forLanguageTags(nuevoIdioma)
                 )
