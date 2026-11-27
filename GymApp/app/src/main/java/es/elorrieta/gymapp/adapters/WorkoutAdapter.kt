@@ -12,35 +12,65 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import es.elorrieta.gymapp.R
 import es.elorrieta.gymapp.bd.entidades.Workout
-
+import es.elorrieta.gymapp.utils.TraductorEjercicios
 
 // fuente: https://developer.android.com/develop/ui/views/layout/recyclerview
-class WorkoutAdapter(private var workouts: List<Workout> ,
-                     private val onWorkoutClick: (Workout) -> Unit) : RecyclerView.Adapter<WorkoutAdapter.WorkoutHolder>(){
 
-    class WorkoutHolder(view: View): ViewHolder(view){
-        val nombreWorkout: TextView = view.findViewById(R.id.nombreWorkout)
-        val nivelWorkout: TextView = view.findViewById(R.id.nivelWorkout)
-        val porcentajeEjercicios: TextView = view.findViewById(R.id.txtEjerciciosCompletados)
-        val btnVideo: ImageButton = view.findViewById<ImageButton>(R.id.btnVideo)
+class WorkoutAdapter(
+    private var workouts: List<Workout>,
+    private var porcentajes: Map<Long, Int>,
+    private val onWorkoutClick: (Workout) -> Unit
+) : RecyclerView.Adapter<WorkoutAdapter.WorkoutHolder>() {
+
+    class WorkoutHolder(view: View) : ViewHolder(view) {
+
+        val nombreWorkout: TextView =
+            view.findViewById(R.id.nombreWorkout)
+
+        val nivelWorkout: TextView =
+            view.findViewById(R.id.nivelWorkout)
+
+        val porcentajeEjercicios: TextView =
+            view.findViewById(R.id.txtEjerciciosCompletados)
+
+        val btnVideo: ImageButton =
+            view.findViewById(R.id.btnVideo)
     }
 
+    override fun onCreateViewHolder(
+        viewGroup: ViewGroup,
+        viewType: Int
+    ): WorkoutHolder {
 
-    override fun onCreateViewHolder( viewGroup: ViewGroup, viewType: Int): WorkoutHolder {
         val view = LayoutInflater.from(viewGroup.context)
             .inflate(R.layout.workout_item, viewGroup, false)
 
         return WorkoutHolder(view)
     }
 
+    override fun onBindViewHolder(
+        holder: WorkoutHolder,
+        position: Int
+    ) {
 
-    override fun onBindViewHolder( holder: WorkoutHolder, position: Int ) {
+        val workout = workouts[position]
+        val context = holder.itemView.context
 
-        holder.nombreWorkout.text = workouts[position].nombre
-        holder.nivelWorkout.text = holder.itemView.context
-            .getString(R.string.msg_workouts_nivel_workout, workouts[position].nivel)
-        holder.porcentajeEjercicios.text = holder.itemView.context
-            .getString(R.string.msg_workouts_ejercicios_completados, 55)
+        holder.nombreWorkout.text =
+            TraductorEjercicios.traducirWorkout(
+                context, workout.nombre
+            )
+
+        holder.nivelWorkout.text = context.getString(
+            R.string.msg_workouts_nivel_workout,
+            workout.nivel
+        )
+
+        // Mostrar el porcentaje real de ejercicios completados
+        holder.porcentajeEjercicios.text = context.getString(
+            R.string.msg_workouts_ejercicios_completados,
+            porcentajes[workout.id] ?: 0
+        )
 
         holder.itemView.setOnClickListener {
 
@@ -51,15 +81,27 @@ class WorkoutAdapter(private var workouts: List<Workout> ,
             }
         }
 
-        val urlVideo: String? = workouts[position].video
+        val urlVideo: String? = workout.video
 
-        holder.btnVideo.visibility = if (urlVideo.isNullOrEmpty()) View.INVISIBLE else View.VISIBLE
+        holder.btnVideo.visibility =
+            if (urlVideo.isNullOrEmpty()) View.INVISIBLE
+            else View.VISIBLE
 
-        if (!urlVideo.isNullOrEmpty()){
+        if (!urlVideo.isNullOrEmpty()) {
+
             holder.btnVideo.setOnClickListener {
-                val intent = Intent(Intent.ACTION_VIEW, urlVideo.toUri())
-                val chooser = Intent.createChooser(intent, "open with.,,,")
-                holder.itemView.context.startActivity(chooser)
+
+                val intent = Intent(
+                    Intent.ACTION_VIEW,
+                    urlVideo.toUri()
+                )
+
+                val chooser = Intent.createChooser(
+                    intent,
+                    context.getString(R.string.abrir_con)
+                )
+
+                context.startActivity(chooser)
             }
         }
     }
@@ -69,8 +111,8 @@ class WorkoutAdapter(private var workouts: List<Workout> ,
     }
 
     @SuppressLint("NotifyDataSetChanged")
-    fun actualizarLista(lista: List<Workout>){
-        workouts =  lista
+    fun actualizarLista(lista: List<Workout>) {
+        workouts = lista
         notifyDataSetChanged()
     }
 }

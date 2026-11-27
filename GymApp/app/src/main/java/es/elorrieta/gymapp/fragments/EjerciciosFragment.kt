@@ -1,6 +1,7 @@
 package es.elorrieta.gymapp.fragments
 
 import android.content.Context
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -8,29 +9,27 @@ import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
-
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-
 import es.elorrieta.gymapp.R
 import es.elorrieta.gymapp.adapters.EjercicioAdapter
 import es.elorrieta.gymapp.bd.GymDatabase
 import es.elorrieta.gymapp.bd.entidades.Ejercicio
 import es.elorrieta.gymapp.bd.entidades.EjercicioCompletado
+import es.elorrieta.gymapp.bd.entidades.WorkoutCompletado
 import es.elorrieta.gymapp.utils.CabeceraHelper
-
+import es.elorrieta.gymapp.utils.TraductorEjercicios
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import android.widget.ImageButton
-import es.elorrieta.gymapp.bd.entidades.WorkoutCompletado
-import android.view.SoundEffectConstants
+
 private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
 
@@ -94,7 +93,9 @@ class EjerciciosFragment : Fragment(),
         db = GymDatabase(requireContext())
 
         // Cabecera de la pantalla
-        CabeceraHelper.configurar(this, view, "Ejercicios")
+        CabeceraHelper.configurar(
+            this, view, getString(R.string.ejercicios_titulo)
+        )
         // Botón perfil
         val btnPerfil = view.findViewById<ImageButton>(R.id.btnPerfil)
 
@@ -156,7 +157,14 @@ class EjerciciosFragment : Fragment(),
 
         // Botón completar workout
         btnCompletar.setOnClickListener {
-            it.playSoundEffect(SoundEffectConstants.CLICK)
+            val sonido = MediaPlayer.create(requireContext(), R.raw.missionsuccess)
+
+            sonido.setOnCompletionListener {
+                it.release()
+            }
+
+            sonido.start()
+
             completarWorkout()
         }
 
@@ -175,9 +183,7 @@ class EjerciciosFragment : Fragment(),
     }
 
 
-    // ==========================================
-    // CARGAR EJERCICIOS DE ROOM
-    // ==========================================
+
 
     private fun cargarEjercicios() {
 
@@ -226,9 +232,6 @@ class EjerciciosFragment : Fragment(),
     }
 
 
-    // ==========================================
-    // OBTENER LOS TIPOS DE EJERCICIOS
-    // ==========================================
 
     private fun transformarTipos(
         lista: List<Ejercicio>
@@ -249,16 +252,16 @@ class EjerciciosFragment : Fragment(),
         )
 
         for (tipo in tiposOrdenados) {
-            tipos.add(tipo)
+            tipos.add(
+                TraductorEjercicios.traducirTipo(
+                    requireContext(), tipo
+                )
+            )
         }
 
         return tipos
     }
 
-
-    // ==========================================
-    // CONFIGURAR SPINNER
-    // ==========================================
 
     private fun configurarFiltro() {
 
@@ -283,10 +286,6 @@ class EjerciciosFragment : Fragment(),
     }
 
 
-    // ==========================================
-    // FILTRAR EJERCICIOS POR TIPO
-    // ==========================================
-
     private fun aplicarFiltro() {
 
         val listaFiltrada = mutableListOf<Ejercicio>()
@@ -305,7 +304,11 @@ class EjerciciosFragment : Fragment(),
             // Mostrar los ejercicios del tipo seleccionado
             for (ejercicio in listaEjercicios) {
 
-                if (ejercicio.tipo == tipoSeleccionado) {
+                val tipoTraducido = TraductorEjercicios.traducirTipo(
+                    requireContext(), ejercicio.tipo
+                )
+
+                if (tipoTraducido == tipoSeleccionado) {
                     listaFiltrada.add(ejercicio)
                 }
             }
@@ -331,10 +334,6 @@ class EjerciciosFragment : Fragment(),
     }
 
 
-    // ==========================================
-    // EVENTOS DEL SPINNER
-    // ==========================================
-
     override fun onItemSelected(
         parent: AdapterView<*>?,
         view: View?,
@@ -352,9 +351,7 @@ class EjerciciosFragment : Fragment(),
     }
 
 
-    // ==========================================
-    // COMPLETAR WORKOUT
-    // ==========================================
+
 
     private fun completarWorkout() {
 
@@ -443,9 +440,6 @@ class EjerciciosFragment : Fragment(),
     }
 
 
-    // ==========================================
-    // DESMARCAR WORKOUT
-    // ==========================================
 
     private fun desmarcarWorkout() {
 
@@ -515,10 +509,6 @@ class EjerciciosFragment : Fragment(),
     }
 
 
-    // ==========================================
-    // ABRIR DETALLE DEL EJERCICIO
-    // ==========================================
-
     private fun abrirDetalleEjercicio(ejercicio: Ejercicio) {
 
         val bundle = Bundle()
@@ -543,7 +533,7 @@ class EjerciciosFragment : Fragment(),
                 val txtNivel = requireView()
                     .findViewById<TextView>(R.id.txtNivelCabecera)
 
-                txtNivel.text = "Nivel ${usuario.nivel}"
+                txtNivel.text = getString(R.string.nivel_usuario, usuario.nivel)
             }
         }
     }

@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Added fitsSystemWindows="true" so that the layout handles status bar insets properly in edge-to-edge preview configurations -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:fitsSystemWindows="true"
     tools:context=".fragments.EjerciciosFragment">
 
     <include
@@ -53,18 +55,21 @@
 
     <Button
         android:id="@+id/btnCompletarWorkout"
-        android:layout_width="match_parent"
+        android:layout_width="241dp"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
         android:backgroundTint="@color/button_background"
         android:text="@string/ejercicios_completar_workout"
+        android:soundEffectsEnabled="false"
         android:textColor="@color/button_text" />
 
     <!-- DESMARCAR WORKOUT -->
 
     <Button
         android:id="@+id/btnDesmarcarWorkout"
-        android:layout_width="match_parent"
+        android:layout_width="241dp"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
         android:backgroundTint="@color/button_secondary_background"
         android:text="@string/ejercicios_desmarcar_workout"
         android:textColor="@color/button_secondary_text" />
@@ -73,8 +78,9 @@
 
     <Button
         android:id="@+id/btnVolverEjercicios"
-        android:layout_width="match_parent"
+        android:layout_width="241dp"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
         android:backgroundTint="@color/button_secondary_background"
         android:text="@string/ejercicios_volver"
         android:textColor="@color/button_secondary_text" />

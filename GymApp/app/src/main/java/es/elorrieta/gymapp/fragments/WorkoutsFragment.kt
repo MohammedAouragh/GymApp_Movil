@@ -57,7 +57,9 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
 
         db = GymDatabase(requireContext())
 
-        CabeceraHelper.configurar(this, view, "Workouts")
+        CabeceraHelper.configurar(
+            this, view, getString(R.string.xml_titulo_workouts)
+        )
 
         val btnEntrenador = view.findViewById<Button>(R.id.btnEntrenador)
 
@@ -106,7 +108,12 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
                 db.getWorkoutDao().getAll()
             }
 
-            wAdapter = WorkoutAdapter(listaWorkouts) { workout ->
+            // Calcular los porcentajes de ejercicios completados
+            val porcentajes = withContext(Dispatchers.IO) {
+                calcularPorcentajes(listaWorkouts, usuarioId)
+            }
+
+            wAdapter = WorkoutAdapter(listaWorkouts, porcentajes) { workout ->
 
                 val bundle = Bundle()
                 bundle.putLong("workoutId", workout.id)
@@ -140,6 +147,34 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
         }
     }
 
+    // Calcular el porcentaje de ejercicios completados de cada workout
+    private fun calcularPorcentajes(
+        lista: List<Workout>,
+        usuarioId: Long
+    ): Map<Long, Int> {
+
+        val porcentajes = mutableMapOf<Long, Int>()
+
+        for (workout in lista) {
+
+            val total = db.getEjercicioDao()
+                .contarDeWorkout(workout.id)
+
+            val completados = db.getEjercicioCompletadoDao()
+                .contarDeWorkout(usuarioId, workout.id)
+
+            val porcentaje = if (total > 0) {
+                completados * 100 / total
+            } else {
+                0
+            }
+
+            porcentajes[workout.id] = porcentaje
+        }
+
+        return porcentajes
+    }
+
     fun transformarNiveles(lista: List<Workout>): List<Nivel> {
 
         val set = mutableSetOf<Int>()
@@ -151,10 +186,14 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
         val nivelesOrdenados = set.sorted()
         val niveles = mutableListOf<Nivel>()
 
-        niveles.add(Nivel(100, "Todos los niveles"))
+        niveles.add(
+            Nivel(100, getString(R.string.todos_los_niveles))
+        )
 
         for (n in nivelesOrdenados) {
-            niveles.add(Nivel(n, "Nivel $n"))
+            niveles.add(
+                Nivel(n, getString(R.string.msg_workouts_nivel_workout, n))
+            )
         }
 
         return niveles

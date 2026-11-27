@@ -120,7 +120,6 @@ class GestionWorkoutsFragment : Fragment() {
         }
     }
 
-    // ==================== SELECCIONAR WORKOUT ====================
 
     private fun seleccionarWorkout() {
 
@@ -155,7 +154,6 @@ class GestionWorkoutsFragment : Fragment() {
             }
     }
 
-    // ==================== CREATE ====================
 
     private fun anadirWorkout() {
 
@@ -186,7 +184,6 @@ class GestionWorkoutsFragment : Fragment() {
         }
     }
 
-    // ==================== UPDATE ====================
 
     private fun modificarWorkout() {
 
@@ -225,7 +222,6 @@ class GestionWorkoutsFragment : Fragment() {
         }
     }
 
-    // ==================== DELETE ====================
 
     private fun eliminarWorkout() {
 
@@ -257,7 +253,6 @@ class GestionWorkoutsFragment : Fragment() {
             .show()
     }
 
-    // ==================== LIMPIAR CAMPOS ====================
 
     private fun limpiarCampos() {
 
@@ -268,7 +263,7 @@ class GestionWorkoutsFragment : Fragment() {
         binding.txtVideo.setText("")
     }
 
-    // ==================== MENSAJES ====================
+
 
     private fun mostrarMensaje(mensaje: String) {
 

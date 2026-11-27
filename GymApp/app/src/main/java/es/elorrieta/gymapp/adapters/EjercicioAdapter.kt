@@ -9,6 +9,7 @@ import androidx.core.graphics.toColorInt
 import androidx.recyclerview.widget.RecyclerView
 import es.elorrieta.gymapp.R
 import es.elorrieta.gymapp.bd.entidades.Ejercicio
+import es.elorrieta.gymapp.utils.TraductorEjercicios
 
 class EjercicioAdapter(
     private var ejercicios: List<Ejercicio>,
@@ -64,14 +65,16 @@ class EjercicioAdapter(
         holder.nombre.text = context.getString(
             R.string.ejercicios_nombre_orden,
             ejercicio.orden,
-            ejercicio.nombre
+            TraductorEjercicios.traducirNombre(context, ejercicio.nombre)
         )
 
 
-        holder.tipo.text = ejercicio.tipo
+        holder.tipo.text =
+            TraductorEjercicios.traducirTipo(context, ejercicio.tipo)
 
 
-        holder.descripcion.text = ejercicio.descripcion
+        holder.descripcion.text =
+            TraductorEjercicios.traducirDescripcion(context, ejercicio.descripcion)
 
         holder.descripcion.visibility =
             if (ejercicio.descripcion.isNullOrBlank()) {

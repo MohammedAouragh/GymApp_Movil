@@ -1,9 +1,9 @@
 package es.elorrieta.gymapp.fragments
 
 import android.content.Context
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.SoundEffectConstants
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -19,6 +19,7 @@ import es.elorrieta.gymapp.bd.entidades.Ejercicio
 import es.elorrieta.gymapp.bd.entidades.EjercicioCompletado
 import es.elorrieta.gymapp.bd.entidades.Usuario
 import es.elorrieta.gymapp.bd.entidades.WorkoutCompletado
+import es.elorrieta.gymapp.utils.TraductorEjercicios
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -111,7 +112,14 @@ class DetalleEjercicioFragment : Fragment() {
 
             cbxCompletado.setOnClickListener {
                 if(cbxCompletado.isChecked){
-                    it.playSoundEffect(SoundEffectConstants.CLICK)
+                    val sonido = MediaPlayer.create(requireContext(), R.raw.correct)
+
+                    sonido.setOnCompletionListener {
+                        it.release()
+                    }
+
+                    sonido.start()
+
                     marcarCompletado(ejercicio, usuario)
                 } else{
                     desmarcarCompleto(ejercicio, usuario)
@@ -202,31 +210,54 @@ class DetalleEjercicioFragment : Fragment() {
 
     }
 
-    private suspend fun cargarDatos(){
-            ejercicio = withContext(Dispatchers.IO){
-                db.getEjercicioDao().getById(ejercicioId)!!
-            }
-            usuario = withContext(Dispatchers.IO){
-                db.getUsuarioDao().getById(usuarioId)!!
-            }
+    private suspend fun cargarDatos() {
 
+        ejercicio = withContext(Dispatchers.IO) {
+            db.getEjercicioDao().getById(ejercicioId)!!
+        }
 
-            val completado: Boolean = withContext(Dispatchers.IO){
-                db.getEjercicioCompletadoDao().contar(usuario.id, ejercicio.id) == 1
-            }
+        usuario = withContext(Dispatchers.IO) {
+            db.getUsuarioDao().getById(usuarioId)!!
+        }
 
-            txtNivelUsu.text = getString(R.string.msg_frg_ejercicio_nivel_usuario,
-                usuario.nivel)
+        val completado: Boolean = withContext(Dispatchers.IO) {
+            db.getEjercicioCompletadoDao()
+                .contar(usuario.id, ejercicio.id) == 1
+        }
 
-            // datos ejercicio
-            txtNombreEjer.text = ejercicio.nombre
-            txtDescripEjer.text = ejercicio.descripcion
-            txtTipoEjer.text = ejercicio.tipo
-            txtTiempoEjer.text = getString(R.string.val_frg_ejercicio_tiempo_estimado,
-                ejercicio.tiempoEstimado)
+        txtNivelUsu.text = getString(
+            R.string.msg_frg_ejercicio_nivel_usuario,
+            usuario.nivel
+        )
 
-            cbxCompletado.isChecked = completado
-            txtEstadoEjer.text = if (completado) "completado" else "pendiente"
+        // Datos del ejercicio traducidos
+        txtNombreEjer.text = TraductorEjercicios.traducirNombre(
+            requireContext(),
+            ejercicio.nombre
+        )
+
+        txtDescripEjer.text = TraductorEjercicios.traducirDescripcion(
+            requireContext(),
+            ejercicio.descripcion
+        )
+
+        txtTipoEjer.text = TraductorEjercicios.traducirTipo(
+            requireContext(),
+            ejercicio.tipo
+        )
+
+        txtTiempoEjer.text = getString(
+            R.string.val_frg_ejercicio_tiempo_estimado,
+            ejercicio.tiempoEstimado
+        )
+
+        cbxCompletado.isChecked = completado
+
+        txtEstadoEjer.text = if (completado) {
+            getString(R.string.ejercicios_completado)
+        } else {
+            getString(R.string.ejercicios_pendiente)
+        }
     }
 
     private fun marcarCompletado(ejercicio: Ejercicio, usuario: Usuario){
