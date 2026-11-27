@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.navigation.fragment.findNavController
 import android.view.LayoutInflater
+import android.view.SoundEffectConstants
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -69,7 +70,10 @@ class LoginFragment : Fragment() {
 
         // Botón "Iniciar sesión": comprobar el usuario contra ROOM
         btnLogin.setOnClickListener {
+            it.playSoundEffect(SoundEffectConstants.CLICK)
+
             // Leemos lo que ha escrito el usuario
+
             val login = txtLogin.text.toString().trim()
             val pass = txtPass.text.toString()
 
