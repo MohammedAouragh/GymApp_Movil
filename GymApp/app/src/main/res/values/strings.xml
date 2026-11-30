@@ -377,4 +377,34 @@
     <string name="modificar">Modificar</string>
     <string name="eliminar">Eliminar</string>
     <string name="limpiar_campos">Limpiar campos</string>
+
+
+    <!-- Mensajes de RegistroFragment -->
+
+    <string name="reg_permiso_camara">Permiso de cámara denegado</string>
+    <string name="reg_camara">Cámara</string>
+    <string name="reg_galeria">Galería</string>
+    <string name="reg_seleccionar_foto">Seleccionar foto</string>
+    <string name="reg_cancelar">Cancelar</string>
+
+    <string name="reg_foto_no_abierta">No se pudo abrir la foto</string>
+    <string name="reg_error_cargar_foto">Error al cargar la foto</string>
+    <string name="reg_error_guardar_foto">Error al guardar la foto</string>
+
+    <string name="reg_login_minimo">Mínimo 4 caracteres</string>
+    <string name="reg_nombre_obligatorio">Introduce el nombre</string>
+    <string name="reg_apellidos_obligatorios">Introduce los apellidos</string>
+    <string name="reg_email_invalido">Email no válido</string>
+    <string name="reg_password_minimo">Mínimo 8 caracteres</string>
+    <string name="reg_password_no_coincide">Las contraseñas no coinciden</string>
+    <string name="reg_seleccionar_fecha">Selecciona la fecha</string>
+    <string name="reg_fecha_obligatoria">Selecciona la fecha de nacimiento</string>
+    <string name="reg_tipo_obligatorio">Selecciona Cliente o Entrenador</string>
+
+    <string name="reg_usuario_existe">El usuario ya existe</string>
+    <string name="reg_login_existe">Este login ya está registrado</string>
+    <string name="reg_email_existe">Este email ya está registrado</string>
+    <string name="reg_otro_email">Utiliza otro email</string>
+    <string name="reg_registro_correcto">Usuario registrado correctamente</string>
+    <string name="reg_error_usuario">Error al guardar el usuario</string>
 </resources>

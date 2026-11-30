@@ -266,5 +266,32 @@
     <string name="modificar">تعديل</string>
     <string name="eliminar">حذف</string>
     <string name="limpiar_campos">مسح الحقول</string>
+    <!-- رسائل التسجيل -->
 
+    <string name="reg_permiso_camara">تم رفض إذن استخدام الكاميرا</string>
+    <string name="reg_camara">الكاميرا</string>
+    <string name="reg_galeria">معرض الصور</string>
+    <string name="reg_seleccionar_foto">اختيار صورة</string>
+    <string name="reg_cancelar">إلغاء</string>
+
+    <string name="reg_foto_no_abierta">تعذر فتح الصورة</string>
+    <string name="reg_error_cargar_foto">خطأ أثناء تحميل الصورة</string>
+    <string name="reg_error_guardar_foto">خطأ أثناء حفظ الصورة</string>
+
+    <string name="reg_login_minimo">يجب إدخال 4 أحرف على الأقل</string>
+    <string name="reg_nombre_obligatorio">أدخل الاسم الشخصي</string>
+    <string name="reg_apellidos_obligatorios">أدخل الاسم العائلي</string>
+    <string name="reg_email_invalido">البريد الإلكتروني غير صالح</string>
+    <string name="reg_password_minimo">يجب إدخال 8 أحرف على الأقل</string>
+    <string name="reg_password_no_coincide">كلمتا المرور غير متطابقتين</string>
+    <string name="reg_seleccionar_fecha">اختر التاريخ</string>
+    <string name="reg_fecha_obligatoria">اختر تاريخ الميلاد</string>
+    <string name="reg_tipo_obligatorio">اختر متدربًا أو مدربًا</string>
+
+    <string name="reg_usuario_existe">المستخدم موجود بالفعل</string>
+    <string name="reg_login_existe">اسم المستخدم مسجل بالفعل</string>
+    <string name="reg_email_existe">البريد الإلكتروني مسجل بالفعل</string>
+    <string name="reg_otro_email">استخدم بريدًا إلكترونيًا آخر</string>
+    <string name="reg_registro_correcto">تم تسجيل المستخدم بنجاح</string>
+    <string name="reg_error_usuario">خطأ أثناء حفظ المستخدم</string>
 </resources>

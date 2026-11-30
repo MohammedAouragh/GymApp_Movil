@@ -68,7 +68,7 @@ class RegistroFragment : Fragment() {
             if (permitido) {
                 camara.launch(null)
             } else {
-                mensaje("Permiso de cámara denegado")
+                mensaje(getString(R.string.reg_permiso_camara))
             }
         }
 
@@ -95,6 +95,7 @@ class RegistroFragment : Fragment() {
         rgTipo = view.findViewById(R.id.rgTipo)
         btnRegistrar = view.findViewById(R.id.btnRegistrar)
         btnVolverLogin = view.findViewById(R.id.btnVolverLogin)
+
         imgPerfil.setOnClickListener {
             elegirFoto()
         }
@@ -107,18 +108,20 @@ class RegistroFragment : Fragment() {
             registrar()
         }
 
-
-
         btnVolverLogin.setOnClickListener {
             findNavController().navigateUp()
         }
     }
 
     private fun elegirFoto() {
-        val opciones = arrayOf("Cámara", "Galería")
+
+        val opciones = arrayOf(
+            getString(R.string.reg_camara),
+            getString(R.string.reg_galeria)
+        )
 
         AlertDialog.Builder(requireContext())
-            .setTitle("Seleccionar foto")
+            .setTitle(R.string.reg_seleccionar_foto)
             .setItems(opciones) { _, opcion ->
                 if (opcion == 0) {
                     abrirCamara()
@@ -126,7 +129,7 @@ class RegistroFragment : Fragment() {
                     galeria.launch("image/*")
                 }
             }
-            .setNegativeButton("Cancelar", null)
+            .setNegativeButton(R.string.reg_cancelar, null)
             .show()
     }
 
@@ -152,13 +155,13 @@ class RegistroFragment : Fragment() {
             if (bitmap != null) {
                 guardarFoto(bitmap)
             } else {
-                mensaje("No se pudo abrir la foto")
+                mensaje(getString(R.string.reg_foto_no_abierta))
             }
+
         } catch (_: Exception) {
-            mensaje("Error al cargar la foto")
+            mensaje(getString(R.string.reg_error_cargar_foto))
         }
     }
-
 
     private fun guardarFoto(bitmap: Bitmap) {
 
@@ -193,7 +196,7 @@ class RegistroFragment : Fragment() {
                 if (fotoGuardada != null) {
                     foto = fotoGuardada
                 } else {
-                    mensaje("Error al guardar la foto")
+                    mensaje(getString(R.string.reg_error_guardar_foto))
                 }
 
                 btnRegistrar.isEnabled = true
@@ -238,51 +241,48 @@ class RegistroFragment : Fragment() {
         val confirmar = etConfirmarPassword.text.toString()
 
         if (login.length < 4) {
-            etLogin.error = "Mínimo 4 caracteres"
+            etLogin.error = getString(R.string.reg_login_minimo)
             return false
         }
 
         if (nombre.isEmpty()) {
-            etNombre.error = "Introduce el nombre"
+            etNombre.error = getString(R.string.reg_nombre_obligatorio)
             return false
         }
 
         if (apellidos.isEmpty()) {
-            etApellidos.error = "Introduce los apellidos"
+            etApellidos.error = getString(R.string.reg_apellidos_obligatorios)
             return false
         }
 
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            etEmail.error = "Email no válido"
+            etEmail.error = getString(R.string.reg_email_invalido)
             return false
         }
 
         if (password.length < 8) {
-            etPassword.error = "Mínimo 8 caracteres"
+            etPassword.error = getString(R.string.reg_password_minimo)
             return false
         }
 
         if (password != confirmar) {
-            etConfirmarPassword.error = "Las contraseñas no coinciden"
+            etConfirmarPassword.error = getString(R.string.reg_password_no_coincide)
             return false
         }
 
         if (etFechaNacimiento.text.toString().isEmpty()) {
-            etFechaNacimiento.error = "Selecciona la fecha"
-            mensaje("Selecciona la fecha de nacimiento")
+            etFechaNacimiento.error = getString(R.string.reg_seleccionar_fecha)
+            mensaje(getString(R.string.reg_fecha_obligatoria))
             return false
         }
 
-
-
         if (rgTipo.checkedRadioButtonId == -1) {
-            mensaje("Selecciona Cliente o Entrenador")
+            mensaje(getString(R.string.reg_tipo_obligatorio))
             return false
         }
 
         return true
     }
-
 
     private fun registrar() {
         if (!validar()) {
@@ -322,6 +322,7 @@ class RegistroFragment : Fragment() {
             var registrado = false
             var existe = false
             var emailExiste = false
+
             try {
                 val usuarioExistente = dao.getByLogin(login)
                 val usuarioConEmail = dao.getByEmail(email)
@@ -341,15 +342,18 @@ class RegistroFragment : Fragment() {
 
             withContext(Dispatchers.Main) {
                 if (existe) {
-                    etLogin.error = "El usuario ya existe"
-                    mensaje("Este login ya está registrado")
+                    etLogin.error = getString(R.string.reg_usuario_existe)
+                    mensaje(getString(R.string.reg_login_existe))
+
                 } else if (emailExiste) {
-                    etEmail.error = "Este email ya está registrado"
-                    mensaje("Utiliza otro email")
-                }else if (registrado) {
-                    mensaje("Usuario registrado correctamente")
+                    etEmail.error = getString(R.string.reg_email_existe)
+                    mensaje(getString(R.string.reg_otro_email))
+
+                } else if (registrado) {
+                    mensaje(getString(R.string.reg_registro_correcto))
+
                 } else {
-                    mensaje("Error al guardar el usuario")
+                    mensaje(getString(R.string.reg_error_usuario))
                 }
 
                 btnRegistrar.isEnabled = true
@@ -360,6 +364,4 @@ class RegistroFragment : Fragment() {
     private fun mensaje(texto: String) {
         Toast.makeText(requireContext(), texto, Toast.LENGTH_SHORT).show()
     }
-
-
 }

@@ -267,5 +267,32 @@
     <string name="modificar">Edit</string>
     <string name="eliminar">Delete</string>
     <string name="limpiar_campos">Clear fields</string>
+    <!-- RegistroFragment messages -->
 
+    <string name="reg_permiso_camara">Camera permission denied</string>
+    <string name="reg_camara">Camera</string>
+    <string name="reg_galeria">Gallery</string>
+    <string name="reg_seleccionar_foto">Select photo</string>
+    <string name="reg_cancelar">Cancel</string>
+
+    <string name="reg_foto_no_abierta">Could not open the photo</string>
+    <string name="reg_error_cargar_foto">Error loading the photo</string>
+    <string name="reg_error_guardar_foto">Error saving the photo</string>
+
+    <string name="reg_login_minimo">At least 4 characters</string>
+    <string name="reg_nombre_obligatorio">Enter your first name</string>
+    <string name="reg_apellidos_obligatorios">Enter your last name</string>
+    <string name="reg_email_invalido">Invalid email address</string>
+    <string name="reg_password_minimo">At least 8 characters</string>
+    <string name="reg_password_no_coincide">Passwords do not match</string>
+    <string name="reg_seleccionar_fecha">Select a date</string>
+    <string name="reg_fecha_obligatoria">Select your date of birth</string>
+    <string name="reg_tipo_obligatorio">Select Client or Trainer</string>
+
+    <string name="reg_usuario_existe">The user already exists</string>
+    <string name="reg_login_existe">This username is already registered</string>
+    <string name="reg_email_existe">This email is already registered</string>
+    <string name="reg_otro_email">Use another email address</string>
+    <string name="reg_registro_correcto">User registered successfully</string>
+    <string name="reg_error_usuario">Error saving the user</string>
 </resources>
