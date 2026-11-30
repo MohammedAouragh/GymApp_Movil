@@ -1,75 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_gravity="clip_horizontal"
-    >
+    android:orientation="horizontal"
+    android:padding="5dp"
+    android:layout_margin="8dp">
+
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:src="@drawable/persona"
+        android:layout_margin="3dp"
+        android:contentDescription="@null" />
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="5dp"
-        android:layout_margin="8dp"
-        >
+        android:orientation="vertical"
+        android:layout_weight="1">
 
-        <ImageView
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:src="@drawable/persona"
-            android:layout_margin="3dp"
-            >
-        </ImageView>
-
-        <LinearLayout
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/nombreWorkout"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_weight="1"
-            >
+            tools:text="Nombre Workout"
+            android:textSize="16sp"
+            android:layout_margin="3dp"
+            android:maxLines="2"
+            tools:ignore="VisualLintSystemUi" />
 
-            <TextView
-                android:id="@+id/nombreWorkout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="nombre "
-                android:textSize="16sp"
-                android:layout_margin="3dp"
-                android:maxLines="2"
-                ></TextView>
+        <TextView
+            android:id="@+id/nivelWorkout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="11sp"
+            android:layout_margin="5dp"
+            tools:text="Nivel 1" />
 
-            <TextView
-                android:id="@+id/nivelWorkout"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="11sp"
-                android:layout_margin="5dp"
-                android:text="@string/msg_workouts_nivel_workout"
-                >
-            </TextView>
-
-            <TextView
-                android:id="@+id/txtEjerciciosCompletados"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="11sp"
-                android:layout_margin="3dp"
-                android:text="@string/msg_workouts_ejercicios_completados"
-                ></TextView>
-
-        </LinearLayout>
-
-        <ImageButton
-            android:id="@+id/btnVideo"
-            android:layout_width="64dp"
-            android:layout_height="match_parent"
-            android:scaleType="centerInside"
-            android:background="@null"
-            android:src="@drawable/play"
-            >
-
-        </ImageButton>
+        <TextView
+            android:id="@+id/txtEjerciciosCompletados"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="11sp"
+            android:layout_margin="3dp"
+            tools:text="Ejercicios completados: 50%" />
 
     </LinearLayout>
 
-</FrameLayout>
+    <ImageButton
+        android:id="@+id/btnVideo"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:scaleType="centerInside"
+        android:background="@null"
+        android:src="@drawable/play"
+        android:contentDescription="@string/ver_video" />
+
+</LinearLayout>

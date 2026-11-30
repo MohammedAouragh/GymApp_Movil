@@ -30,14 +30,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
 class EjerciciosFragment : Fragment(),
     AdapterView.OnItemSelectedListener {
-
-    private var param1: String? = null
-    private var param2: String? = null
 
     // Base de datos y adapter
     private lateinit var db: GymDatabase
@@ -58,15 +52,6 @@ class EjerciciosFragment : Fragment(),
     private var listaEjercicios: List<Ejercicio> = emptyList()
     private var idsCompletados: List<Long> = emptyList()
 
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
 
 
     override fun onCreateView(
@@ -538,18 +523,5 @@ class EjerciciosFragment : Fragment(),
         }
     }
 
-    companion object {
 
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-
-            EjerciciosFragment().apply {
-
-                arguments = Bundle().apply {
-
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
-    }
 }

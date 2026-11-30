@@ -2,11 +2,11 @@
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -17,7 +17,7 @@
             android:id="@+id/cabecera"
             layout="@layout/layout_cabecera"
             android:layout_width="0dp"
-            android:layout_height="90dp"
+            android:layout_height="wrap_content"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
@@ -42,6 +42,7 @@
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:backgroundTint="#0F7975"
+            app:layout_constraintWidth_max="320dp"
             app:layout_constraintTop_toBottomOf="@id/imgPerfil"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
@@ -52,6 +53,7 @@
             android:layout_height="wrap_content"
             android:text="@string/borrar_foto"
             android:textAllCaps="false"
+            app:layout_constraintWidth_max="320dp"
             app:layout_constraintTop_toBottomOf="@id/btnFoto"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
@@ -62,112 +64,131 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/login_no_editable"
+            android:labelFor="@id/txtLogin"
             app:layout_constraintTop_toBottomOf="@id/btnBorrarFoto"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="@id/txtLogin" />
 
         <EditText
             android:id="@+id/txtLogin"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:enabled="false"
-            android:hint="@string/login"
             android:inputType="text"
+            android:importantForAutofill="no"
+            app:layout_constraintWidth_max="400dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/lblLogin"
-            tools:ignore="TouchTargetSizeCheck" />
+            app:layout_constraintTop_toBottomOf="@id/lblLogin" />
 
         <TextView
             android:id="@+id/lblNivel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/nivel_no_editable"
+            android:labelFor="@id/txtNivel"
             app:layout_constraintTop_toBottomOf="@id/txtLogin"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="@id/txtNivel" />
 
         <EditText
             android:id="@+id/txtNivel"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:enabled="false"
-            android:hint="@string/nivel"
             android:inputType="number"
+            android:importantForAutofill="no"
+            app:layout_constraintWidth_max="400dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/lblNivel"
-            tools:ignore="TouchTargetSizeCheck" />
+            app:layout_constraintTop_toBottomOf="@id/lblNivel" />
 
         <TextView
             android:id="@+id/lblNombre"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/nombre"
+            android:labelFor="@id/txtNombre"
             app:layout_constraintTop_toBottomOf="@id/txtNivel"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="@id/txtNombre" />
 
         <EditText
             android:id="@+id/txtNombre"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:hint="@string/nombre"
+            android:minHeight="48dp"
             android:inputType="textPersonName"
+            android:autofillHints="personGivenName"
+            android:textColor="?android:attr/textColorPrimary"
+            app:layout_constraintWidth_max="400dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/lblNombre"
-            tools:ignore="TouchTargetSizeCheck" />
+            app:layout_constraintTop_toBottomOf="@id/lblNombre" />
 
         <TextView
             android:id="@+id/lblApellidos"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/apellidos"
+            android:labelFor="@id/txtApellidos"
             app:layout_constraintTop_toBottomOf="@id/txtNombre"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="@id/txtApellidos" />
 
         <EditText
             android:id="@+id/txtApellidos"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:hint="@string/apellidos"
+            android:minHeight="48dp"
             android:inputType="textPersonName"
+            android:autofillHints="personFamilyName"
+            android:textColor="?android:attr/textColorPrimary"
+            app:layout_constraintWidth_max="400dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/lblApellidos"
-            tools:ignore="TouchTargetSizeCheck" />
+            app:layout_constraintTop_toBottomOf="@id/lblApellidos" />
 
         <TextView
             android:id="@+id/lblEmail"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/email"
+            android:labelFor="@id/txtEmail"
             app:layout_constraintTop_toBottomOf="@id/txtApellidos"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="@id/txtEmail" />
 
         <EditText
             android:id="@+id/txtEmail"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:hint="@string/email"
+            android:minHeight="48dp"
             android:inputType="textEmailAddress"
+            android:autofillHints="emailAddress"
+            android:textColor="?android:attr/textColorPrimary"
+            app:layout_constraintWidth_max="400dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/lblEmail"
-            tools:ignore="TouchTargetSizeCheck" />
+            app:layout_constraintTop_toBottomOf="@id/lblEmail" />
 
         <TextView
             android:id="@+id/lblFecha"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/fecha_de_nacimiento"
+            android:labelFor="@id/txtFecha"
             app:layout_constraintTop_toBottomOf="@id/txtEmail"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="@id/txtFecha" />
 
         <EditText
             android:id="@+id/txtFecha"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:hint="@string/fecha_de_nacimiento_dd_mm_yyyy"
             android:inputType="date"
+            android:autofillHints="birthDateFull"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textColorHint="?android:attr/textColorPrimary"
+            app:layout_constraintWidth_max="400dp"
             app:layout_constraintTop_toBottomOf="@id/lblFecha"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
@@ -177,15 +198,18 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/nueva_contrase_a"
+            android:labelFor="@id/txtPassword"
             app:layout_constraintTop_toBottomOf="@id/txtFecha"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="@id/txtPassword" />
 
         <EditText
             android:id="@+id/txtPassword"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:hint="@string/nueva_contrase_a"
+            android:minHeight="48dp"
             android:inputType="textPassword"
+            android:autofillHints="newPassword"
+            app:layout_constraintWidth_max="400dp"
             app:layout_constraintTop_toBottomOf="@id/lblPassword"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
@@ -195,15 +219,18 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/repetir_contrasena"
+            android:labelFor="@id/txtConfirmarPassword"
             app:layout_constraintTop_toBottomOf="@id/txtPassword"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="@id/txtConfirmarPassword" />
 
         <EditText
             android:id="@+id/txtConfirmarPassword"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:hint="@string/confirmar_contrase_a"
+            android:minHeight="48dp"
             android:inputType="textPassword"
+            android:autofillHints="newPassword"
+            app:layout_constraintWidth_max="400dp"
             app:layout_constraintTop_toBottomOf="@id/lblConfirmar"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
@@ -216,7 +243,7 @@
             android:text="@string/tema"
             android:textStyle="bold"
             app:layout_constraintTop_toBottomOf="@id/txtConfirmarPassword"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="@id/rgTema" />
 
         <RadioGroup
             android:id="@+id/rgTema"
@@ -224,6 +251,7 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="start"
+            app:layout_constraintWidth_max="400dp"
             app:layout_constraintTop_toBottomOf="@id/lblTema"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
@@ -232,12 +260,14 @@
                 android:id="@+id/rbClaro"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:text="@string/claro" />
 
             <RadioButton
                 android:id="@+id/rbOscuro"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:text="@string/oscuro" />
 
         </RadioGroup>
@@ -250,7 +280,7 @@
             android:text="@string/idioma"
             android:textStyle="bold"
             app:layout_constraintTop_toBottomOf="@id/rgTema"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="@id/rgIdioma" />
 
         <RadioGroup
             android:id="@+id/rgIdioma"
@@ -258,6 +288,7 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="start"
+            app:layout_constraintWidth_max="400dp"
             app:layout_constraintTop_toBottomOf="@id/lblIdioma"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
@@ -266,18 +297,21 @@
                 android:id="@+id/rbCastellano"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:text="@string/castellano" />
 
             <RadioButton
                 android:id="@+id/rbEnglish"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:text="@string/english" />
 
             <RadioButton
                 android:id="@+id/rbArabe"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:text="@string/arabe" />
 
         </RadioGroup>
@@ -292,6 +326,7 @@
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:backgroundTint="#0F7975"
+            app:layout_constraintWidth_max="320dp"
             app:layout_constraintTop_toBottomOf="@id/rgIdioma"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"

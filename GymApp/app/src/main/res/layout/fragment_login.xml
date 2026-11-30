@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--    Pantalla Login   -->
-<!-- ScrollView: si la pantalla es pequena o sale el teclado, se puede hacer scroll -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
+    android:fitsSystemWindows="true"
     tools:context=".fragments.LoginFragment">
 
-    <!-- Todo en columna, de arriba a abajo -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="24dp">
 
-        <!-- Logo  -->
+        <!-- Logo -->
         <ImageView
             android:id="@+id/ivLogo"
             android:layout_width="96dp"
@@ -36,7 +36,6 @@
             android:textSize="28sp"
             android:textStyle="bold" />
 
-        <!-- Subtitulo: Inicia sesion -->
         <TextView
             android:id="@+id/tvSubtitulo"
             android:layout_width="wrap_content"
@@ -46,28 +45,32 @@
             android:text="@string/login_subtitulo"
             android:textSize="16sp" />
 
-        <!-- Etiqueta + campo Login -->
         <TextView
+            android:id="@+id/tvEtiquetaLogin"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:labelFor="@+id/etLogin"
+            android:labelFor="@id/etLogin"
             android:text="@string/login_hint_login" />
 
+        <!-- Added android:maxWidth="488dp" and set layout_width="wrap_content" to restrict text field width per Material Design recommendations -->
         <EditText
             android:id="@+id/etLogin"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:autofillHints="username o correo electrónico"
+            android:autofillHints="username"
             android:hint="@string/login_hint_login"
             android:inputType="text"
-            android:minHeight="48dp" />
+            android:maxWidth="488dp"
+            android:minHeight="48dp"
+            android:textColorHint="#546E7A"
+            tools:ignore="LabelFor" />
 
-        <!-- Etiqueta + campo Contrasena (oculta los caracteres) -->
         <TextView
+            android:id="@+id/tvEtiquetaPass"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:labelFor="@+id/etPass"
+            android:labelFor="@id/etPass"
             android:text="@string/login_hint_pass" />
 
         <EditText
@@ -77,9 +80,9 @@
             android:autofillHints="password"
             android:hint="@string/login_hint_pass"
             android:inputType="textPassword"
-            android:minHeight="48dp" />
+            android:minHeight="48dp"
+            tools:ignore="LabelFor,VisualLintTextFieldSize" />
 
-        <!-- Tipo de usuario -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -107,9 +110,9 @@
                 android:layout_marginStart="24dp"
                 android:minHeight="48dp"
                 android:text="@string/tipo_entrenador" />
+
         </RadioGroup>
 
-        <!-- Remember me -->
         <CheckBox
             android:id="@+id/cbRecordar"
             android:layout_width="wrap_content"
@@ -118,22 +121,28 @@
             android:minHeight="48dp"
             android:text="@string/login_recordar" />
 
-        <!-- Boton principal: Iniciar sesión -->
         <Button
             android:id="@+id/btnLogin"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp"
+            android:minWidth="200dp"
+            android:minHeight="48dp"
             android:text="@string/login_entrar" />
 
-        <!-- Boton secundario (sin fondo): ir a Registro -->
         <Button
             android:id="@+id/btnIrRegistro"
             style="?android:attr/borderlessButtonStyle"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
             android:layout_marginTop="8dp"
+            android:minWidth="200dp"
+            android:minHeight="48dp"
+            android:textColor="?android:attr/textColorPrimary"
             android:text="@string/login_ir_registro" />
 
     </LinearLayout>
+
 </ScrollView>

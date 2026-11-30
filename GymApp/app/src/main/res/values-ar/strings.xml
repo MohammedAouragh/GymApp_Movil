@@ -252,5 +252,19 @@
     <string name="ej_escaladores">تمرين متسلق الجبل السريع</string>
     <string name="desc_escaladores">نفذ تمرين متسلق الجبل بأقصى سرعة مع الحفاظ على وضعية البلانك.</string>
     <string name="abrir_con">فتح باستخدام</string>
+    <string name="gestionar_workouts">إدارة برامج التدريب</string>
+    <string name="gestionar_ejercicios">إدارة التمارين</string>
+    <string name="entrenador">المدرب</string>
+    <string name="workouts">برامج التدريب</string>
+    <string name="ver_video">مشاهدة الفيديو</string>
+
+    <string name="seleccionar_workout">اختيار برنامج التدريب</string>
+    <string name="nombre_workout">الاسم</string>
+    <string name="nivel_workout">المستوى</string>
+    <string name="url_video_opcional">رابط الفيديو (اختياري)</string>
+    <string name="anadir">إضافة</string>
+    <string name="modificar">تعديل</string>
+    <string name="eliminar">حذف</string>
+    <string name="limpiar_campos">مسح الحقول</string>
 
 </resources>

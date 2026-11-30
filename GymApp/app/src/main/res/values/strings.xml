@@ -361,4 +361,20 @@
     <string name="ej_escaladores">Escaladores rápidos</string>
     <string name="desc_escaladores">Mountain climbers al máximo ritmo manteniendo la plancha.</string>
     <string name="abrir_con">Abrir con</string>
+
+    <string name="gestionar_workouts">Gestionar Workouts</string>
+    <string name="gestionar_ejercicios">Gestionar Ejercicios</string>
+
+    <string name="entrenador">Entrenador</string>
+    <string name="workouts">Workouts</string>
+    <string name="ver_video">Ver vídeo</string>
+
+    <string name="seleccionar_workout">Seleccionar Workout</string>
+    <string name="nombre_workout">Nombre</string>
+    <string name="nivel_workout">Nivel</string>
+    <string name="url_video_opcional">URL del vídeo (opcional)</string>
+    <string name="anadir">Añadir</string>
+    <string name="modificar">Modificar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="limpiar_campos">Limpiar campos</string>
 </resources>

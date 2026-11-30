@@ -253,4 +253,19 @@
     <string name="desc_escaladores">Perform mountain climbers at maximum speed while maintaining the plank.</string>
     <string name="abrir_con">Open with</string>
 
+    <string name="gestionar_workouts">Manage workouts</string>
+    <string name="gestionar_ejercicios">Manage exercises</string>
+    <string name="entrenador">Trainer</string>
+    <string name="workouts">Workouts</string>
+    <string name="ver_video">Watch video</string>
+
+    <string name="seleccionar_workout">Select workout</string>
+    <string name="nombre_workout">Name</string>
+    <string name="nivel_workout">Level</string>
+    <string name="url_video_opcional">Video URL (optional)</string>
+    <string name="anadir">Add</string>
+    <string name="modificar">Edit</string>
+    <string name="eliminar">Delete</string>
+    <string name="limpiar_campos">Clear fields</string>
+
 </resources>

@@ -25,25 +25,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
 
 class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
 
     private lateinit var wAdapter: WorkoutAdapter
     private lateinit var db: GymDatabase
     private lateinit var recyclerWorkouts: RecyclerView
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -155,13 +143,13 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
 
         val porcentajes = mutableMapOf<Long, Int>()
 
-        for (workout in lista) {
+        for ((id1) in lista) {
 
             val total = db.getEjercicioDao()
-                .contarDeWorkout(workout.id)
+                .contarDeWorkout(id1)
 
             val completados = db.getEjercicioCompletadoDao()
-                .contarDeWorkout(usuarioId, workout.id)
+                .contarDeWorkout(usuarioId, id1)
 
             val porcentaje = if (total > 0) {
                 completados * 100 / total
@@ -169,7 +157,7 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
                 0
             }
 
-            porcentajes[workout.id] = porcentaje
+            porcentajes[id1] = porcentaje
         }
 
         return porcentajes
@@ -179,8 +167,8 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
 
         val set = mutableSetOf<Int>()
 
-        for (w in lista) {
-            set.add(w.nivel)
+        for ((_, _, nivel) in lista) {
+            set.add(nivel)
         }
 
         val nivelesOrdenados = set.sorted()
@@ -226,15 +214,5 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
     override fun onNothingSelected(parent: AdapterView<*>?) {
     }
 
-    companion object {
 
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            WorkoutsFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
-    }
 }
