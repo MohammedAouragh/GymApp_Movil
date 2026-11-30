@@ -48,6 +48,22 @@
             android:text="@string/gestej_ver_ejercicios" />
     </LinearLayout>
 
+    <!-- Lista de ejercicios del workout  -->
+    <TextView
+        android:id="@+id/tvListaTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/text_primary"
+        android:textStyle="bold"
+        tools:text="Ejercicios de «Cardio suave»" />
+    <ListView
+        android:id="@+id/lvEjercicios"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+
     <!-- Datos del ejercicio (formulario) -->
     <EditText
         android:id="@+id/txtNombre"
@@ -171,23 +187,7 @@
             tools:ignore="ButtonStyle,VisualLintButtonSize" />
     </LinearLayout>
 
-    <!-- Lista de ejercicios del workout  -->
-    <TextView
-        android:id="@+id/tvListaTitulo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textColor="@color/text_primary"
-        android:textStyle="bold"
-        tools:text="Ejercicios de «Cardio suave»" />
 
-    <ListView
-        android:id="@+id/lvEjercicios"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-
-    <!-- Volver -->
     <ImageButton
         android:id="@+id/btnRegresar"
         android:layout_width="55dp"
