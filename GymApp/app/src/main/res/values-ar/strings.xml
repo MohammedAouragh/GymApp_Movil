@@ -294,4 +294,5 @@
     <string name="reg_otro_email">استخدم بريدًا إلكترونيًا آخر</string>
     <string name="reg_registro_correcto">تم تسجيل المستخدم بنجاح</string>
     <string name="reg_error_usuario">خطأ أثناء حفظ المستخدم</string>
+    <string name="nivel_no_disponible">المستوى غير متوفر</string>
 </resources>

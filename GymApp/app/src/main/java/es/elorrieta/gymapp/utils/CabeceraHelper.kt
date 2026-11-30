@@ -1,7 +1,10 @@
 package es.elorrieta.gymapp.utils
 
 import android.content.Context
+import android.graphics.BitmapFactory
 import android.view.View
+import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -13,17 +16,16 @@ import kotlinx.coroutines.withContext
 
 object CabeceraHelper {
 
-    fun configurar(fragment: Fragment, view: View, nombre: String) {
+    fun configurar(fragment: Fragment, view: View, nombre: String, mostrarFoto: Boolean = true) {
 
         val cabecera = view.findViewById<View>(R.id.cabecera)
 
         val titulo = cabecera.findViewById<TextView>(R.id.txtTituloCabecera)
         val nivel = cabecera.findViewById<TextView>(R.id.txtNivelCabecera)
+        val btnPerfil = cabecera.findViewById<ImageButton>(R.id.btnPerfil)
 
-        // Mostrar el nombre de la pantalla
         titulo.text = nombre
 
-        // Recuperar el ID del usuario conectado
         val contexto = fragment.requireContext()
 
         val prefs = contexto.getSharedPreferences(
@@ -32,21 +34,33 @@ object CabeceraHelper {
 
         val usuarioId = prefs.getLong("usuarioId", -1L)
 
-        // Obtener la base de datos
         val db = GymDatabase(contexto)
 
-        // Consultar el usuario en ROOM
         fragment.viewLifecycleOwner.lifecycleScope.launch {
 
             val usuario = withContext(Dispatchers.IO) {
-                db.getUsuarioDao().getById(usuarioId)
+                try {
+                    db.getUsuarioDao().getById(usuarioId)
+                } catch (_: Exception) {
+                    null
+                }
             }
 
-            // Mostrar el nivel real
             if (usuario != null) {
-                nivel.text = "Nivel ${usuario.nivel}"
+                nivel.text = contexto.getString(R.string.nivel_usuario, usuario.nivel)
             } else {
-                nivel.text = "Nivel no disponible"
+                nivel.text = contexto.getString(R.string.nivel_no_disponible)
+            }
+
+            val foto = usuario?.foto
+            if (mostrarFoto && foto != null) {
+                val imagen = BitmapFactory.decodeByteArray(foto, 0, foto.size)
+                if (imagen != null) {
+                    btnPerfil.setBackgroundResource(R.drawable.bg_foto_circular)
+                    btnPerfil.clipToOutline = true
+                    btnPerfil.scaleType = ImageView.ScaleType.CENTER_CROP
+                    btnPerfil.setImageBitmap(imagen)
+                }
             }
         }
     }

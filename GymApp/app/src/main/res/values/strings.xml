@@ -407,4 +407,5 @@
     <string name="reg_otro_email">Utiliza otro email</string>
     <string name="reg_registro_correcto">Usuario registrado correctamente</string>
     <string name="reg_error_usuario">Error al guardar el usuario</string>
+    <string name="nivel_no_disponible">nivel no disponible</string>
 </resources>

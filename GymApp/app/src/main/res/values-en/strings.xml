@@ -295,4 +295,5 @@
     <string name="reg_otro_email">Use another email address</string>
     <string name="reg_registro_correcto">User registered successfully</string>
     <string name="reg_error_usuario">Error saving the user</string>
+    <string name="nivel_no_disponible">Level not available</string>
 </resources>

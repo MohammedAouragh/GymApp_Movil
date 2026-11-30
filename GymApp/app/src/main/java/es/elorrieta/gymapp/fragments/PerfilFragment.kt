@@ -76,7 +76,7 @@ class PerfilFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         db = GymDatabase(requireContext())
-        CabeceraHelper.configurar(this, view, getString(R.string.mi_perfil))
+        CabeceraHelper.configurar(this, view, getString(R.string.mi_perfil),mostrarFoto = false)
         cargarUsuario()
         gestionarBotones()
         gestionarTema()
