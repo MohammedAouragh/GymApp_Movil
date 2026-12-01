@@ -31,4 +31,6 @@
     <!-- Botón eliminar -->
     <color name="button_delete_background">#B91C1C</color>
     <color name="button_delete_text">#FFFFFF</color>
+    <!-- Botón principal -->
+    <color name="boton_principal">#0F7975</color>
 </resources>
