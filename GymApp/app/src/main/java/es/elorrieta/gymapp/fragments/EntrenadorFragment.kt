@@ -32,7 +32,7 @@ class EntrenadorFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        CabeceraHelper.configurar(this, view, "Entrenador")
+        CabeceraHelper.configurar(this, view, getString(R.string.entrenador))
 
         gestionarBotones()
     }
