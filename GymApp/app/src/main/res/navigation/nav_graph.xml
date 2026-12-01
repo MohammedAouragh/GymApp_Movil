@@ -107,6 +107,11 @@
             android:id="@+id/action_gestionEjerciciosFragment_to_perfilFragment"
             app:destination="@id/PerfilFragment" />
 
+        <!-- Abrir el formulario (nuevo o editar ejercicio) -->
+        <action
+            android:id="@+id/action_gestionEjerciciosFragment_to_ejercicioFormFragment"
+            app:destination="@id/ejercicioFormFragment" />
+
     </fragment>
 
     <!-- Pantalla Registro -->
@@ -158,6 +163,30 @@
         <argument
             android:name="ejercicioId"
             app:argType="long" />
+
+    </fragment>
+
+    <!-- Pantalla Formulario de ejercicio (crear y editar) -->
+    <fragment
+        android:id="@+id/ejercicioFormFragment"
+        android:name="es.elorrieta.gymapp.fragments.EjercicioFormFragment"
+        android:label="EjercicioFormFragment"
+        tools:layout="@layout/fragment_ejercicio_form">
+
+        <!-- 0 = ejercicio nuevo; otro numero = id del ejercicio que se edita -->
+        <argument
+            android:name="ejercicioId"
+            app:argType="long" />
+
+        <!-- Workout al que pertenece el ejercicio -->
+        <argument
+            android:name="workoutId"
+            app:argType="long" />
+
+        <!-- Boton Perfil de la cabecera -->
+        <action
+            android:id="@+id/action_ejercicioFormFragment_to_perfilFragment"
+            app:destination="@id/PerfilFragment" />
 
     </fragment>
 </navigation>
