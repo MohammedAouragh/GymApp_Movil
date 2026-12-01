@@ -39,6 +39,16 @@
             android:layout_margin="5dp"
             tools:text="Nivel 1" />
 
+        <!-- Si el usuario ha completado el workout (lo rellena WorkoutAdapter) -->
+        <TextView
+            android:id="@+id/txtEstadoWorkout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:layout_margin="3dp"
+            tools:text="✓ Completado" />
+
         <TextView
             android:id="@+id/txtEjerciciosCompletados"
             android:layout_width="match_parent"
