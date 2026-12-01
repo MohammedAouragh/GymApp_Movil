@@ -142,13 +142,14 @@ class EjerciciosFragment : Fragment(),
 
         // Botón completar workout
         btnCompletar.setOnClickListener {
+            // create() devuelve null si no puede cargar el sonido: con ?. la app no se cierra
             val sonido = MediaPlayer.create(requireContext(), R.raw.missionsuccess)
 
-            sonido.setOnCompletionListener {
+            sonido?.setOnCompletionListener {
                 it.release()
             }
 
-            sonido.start()
+            sonido?.start()
 
             completarWorkout()
         }
@@ -178,17 +179,39 @@ class EjerciciosFragment : Fragment(),
         viewLifecycleOwner.lifecycleScope.launch {
 
             // Obtener los ejercicios del workout
-            listaEjercicios = withContext(Dispatchers.IO) {
-
-                db.getEjercicioDao().getByWorkout(workoutId)
+            // (si la consulta falla, el catch devuelve null y la app no se cierra)
+            val ejercicios = withContext(Dispatchers.IO) {
+                try {
+                    db.getEjercicioDao().getByWorkout(workoutId)
+                } catch (_: Exception) {
+                    null
+                }
             }
 
             // Obtener los ejercicios completados por el usuario
-            idsCompletados = withContext(Dispatchers.IO) {
-
-                db.getEjercicioCompletadoDao()
-                    .getIdsCompletados(usuarioId)
+            val completados = withContext(Dispatchers.IO) {
+                try {
+                    db.getEjercicioCompletadoDao()
+                        .getIdsCompletados(usuarioId)
+                } catch (_: Exception) {
+                    null
+                }
             }
+
+            // Error en alguna consulta: avisamos y los botones siguen desactivados
+            if (ejercicios == null || completados == null) {
+
+                Toast.makeText(
+                    requireContext(),
+                    R.string.error_bd,
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                return@launch
+            }
+
+            listaEjercicios = ejercicios
+            idsCompletados = completados
 
             // Configurar el spinner
             configurarFiltro()
@@ -349,65 +372,89 @@ class EjerciciosFragment : Fragment(),
 
         viewLifecycleOwner.lifecycleScope.launch {
 
-            withContext(Dispatchers.IO) {
+            // correcto = true si se guarda todo bien; si ROOM falla, el catch devuelve false
+            val correcto = withContext(Dispatchers.IO) {
+                try {
 
-                val dao = db.getEjercicioCompletadoDao()
+                    val dao = db.getEjercicioCompletadoDao()
 
-                // Completar todos los ejercicios del workout
-                for ((id1) in listaEjercicios) {
+                    // Completar todos los ejercicios del workout
+                    for ((id1) in listaEjercicios) {
 
-                    val completado = dao.contar(
-                        usuarioId,
-                        id1
-                    )
+                        val completado = dao.contar(
+                            usuarioId,
+                            id1
+                        )
 
-                    // Evitar ejercicios duplicados
-                    if (completado == 0) {
+                        // Evitar ejercicios duplicados
+                        if (completado == 0) {
 
-                        val ejercicioCompletado =
-                            EjercicioCompletado(
-                                usuarioId = usuarioId,
-                                ejercicioId = id1
-                            )
+                            val ejercicioCompletado =
+                                EjercicioCompletado(
+                                    usuarioId = usuarioId,
+                                    ejercicioId = id1
+                                )
 
-                        dao.insert(ejercicioCompletado)
+                            dao.insert(ejercicioCompletado)
+                        }
                     }
-                }
 
-                // Registrar el workout como completado
-                val workoutCompletadoDao = db.getWorkoutCompletadoDao()
+                    // Registrar el workout como completado
+                    val workoutCompletadoDao = db.getWorkoutCompletadoDao()
 
-                if (workoutCompletadoDao.contar(usuarioId, workoutId) == 0) {
+                    if (workoutCompletadoDao.contar(usuarioId, workoutId) == 0) {
 
-                    val workoutCompletado = WorkoutCompletado(
-                        usuarioId = usuarioId,
-                        workoutId = workoutId
-                    )
+                        val workoutCompletado = WorkoutCompletado(
+                            usuarioId = usuarioId,
+                            workoutId = workoutId
+                        )
 
-                    workoutCompletadoDao.insert(workoutCompletado)
-                }
-
-            // Actualizar el nivel del usuario
-                val usuarioDao = db.getUsuarioDao()
-                val usuario = usuarioDao.getById(usuarioId)
-
-                val nivelMaximo = workoutCompletadoDao.getNivelMaximo(usuarioId)
-
-                if (usuario != null && nivelMaximo != null) {
-
-                    if (nivelMaximo > usuario.nivel) {
-
-                        usuario.nivel = nivelMaximo
-                        usuarioDao.update(usuario)
+                        workoutCompletadoDao.insert(workoutCompletado)
                     }
+
+                    // Actualizar el nivel del usuario
+                    val usuarioDao = db.getUsuarioDao()
+                    val usuario = usuarioDao.getById(usuarioId)
+
+                    val nivelMaximo = workoutCompletadoDao.getNivelMaximo(usuarioId)
+
+                    if (usuario != null && nivelMaximo != null) {
+
+                        if (nivelMaximo > usuario.nivel) {
+
+                            usuario.nivel = nivelMaximo
+                            usuarioDao.update(usuario)
+                        }
+                    }
+
+                    true
+                } catch (_: Exception) {
+                    false
                 }
+            }
+
+            // Error al guardar: avisamos y volvemos a activar los botones
+            if (!correcto) {
+
+                Toast.makeText(
+                    requireContext(),
+                    R.string.error_bd,
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                btnCompletar.isEnabled = true
+                btnDesmarcar.isEnabled = true
+                return@launch
             }
 
             // Obtener el progreso actualizado
             idsCompletados = withContext(Dispatchers.IO) {
-
-                db.getEjercicioCompletadoDao()
-                    .getIdsCompletados(usuarioId)
+                try {
+                    db.getEjercicioCompletadoDao()
+                        .getIdsCompletados(usuarioId)
+                } catch (_: Exception) {
+                    idsCompletados
+                }
             }
 
             // Actualizar RecyclerView sin perder el filtro
@@ -424,8 +471,6 @@ class EjerciciosFragment : Fragment(),
         }
     }
 
-
-
     private fun desmarcarWorkout() {
 
         if (listaEjercicios.isEmpty()) {
@@ -437,45 +482,70 @@ class EjerciciosFragment : Fragment(),
 
         viewLifecycleOwner.lifecycleScope.launch {
 
-            withContext(Dispatchers.IO) {
+            // correcto = true si se guarda todo bien; si ROOM falla, el catch devuelve false
+            val correcto = withContext(Dispatchers.IO) {
+                try {
 
-                val dao = db.getEjercicioCompletadoDao()
+                    val dao = db.getEjercicioCompletadoDao()
 
-                // Desmarcar todos los ejercicios del workout
-                for ((id1) in listaEjercicios) {
+                    // Desmarcar todos los ejercicios del workout
+                    for ((id1) in listaEjercicios) {
 
-                    dao.borrar(
-                        usuarioId,
-                        id1
-                    )
-                }
-
-            // Desmarcar el workout
-                val workoutCompletadoDao = db.getWorkoutCompletadoDao()
-
-                workoutCompletadoDao.borrar(usuarioId, workoutId)
-
-                // Recalcular el nivel del usuario
-                val usuarioDao = db.getUsuarioDao()
-                val usuario = usuarioDao.getById(usuarioId)
-
-                val nivelMaximo = workoutCompletadoDao.getNivelMaximo(usuarioId) ?: 0
-
-                if (usuario != null) {
-
-                    if (usuario.nivel != nivelMaximo) {
-
-                        usuario.nivel = nivelMaximo
-                        usuarioDao.update(usuario)
+                        dao.borrar(
+                            usuarioId,
+                            id1
+                        )
                     }
+
+                    // Desmarcar el workout
+                    val workoutCompletadoDao = db.getWorkoutCompletadoDao()
+
+                    workoutCompletadoDao.borrar(usuarioId, workoutId)
+
+                    // Recalcular el nivel del usuario
+                    val usuarioDao = db.getUsuarioDao()
+                    val usuario = usuarioDao.getById(usuarioId)
+
+                    val nivelMaximo = workoutCompletadoDao.getNivelMaximo(usuarioId) ?: 0
+
+                    if (usuario != null) {
+
+                        if (usuario.nivel != nivelMaximo) {
+
+                            usuario.nivel = nivelMaximo
+                            usuarioDao.update(usuario)
+                        }
+                    }
+
+                    true
+                } catch (_: Exception) {
+                    false
                 }
             }
 
-            // Obtener el progreso actualizado
-            idsCompletados = withContext(Dispatchers.IO) {
+            // Error al guardar: avisamos y volvemos a activar los botones
+            if (!correcto) {
 
-                db.getEjercicioCompletadoDao()
-                    .getIdsCompletados(usuarioId)
+                Toast.makeText(
+                    requireContext(),
+                    R.string.error_bd,
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                btnCompletar.isEnabled = true
+                btnDesmarcar.isEnabled = true
+                return@launch
+            }
+
+            // Obtener el progreso actualizado
+            // (si falla, nos quedamos con la lista que ya teníamos)
+            idsCompletados = withContext(Dispatchers.IO) {
+                try {
+                    db.getEjercicioCompletadoDao()
+                        .getIdsCompletados(usuarioId)
+                } catch (_: Exception) {
+                    idsCompletados
+                }
             }
 
             // Actualizar RecyclerView sin perder el filtro
@@ -509,8 +579,13 @@ class EjerciciosFragment : Fragment(),
 
         viewLifecycleOwner.lifecycleScope.launch {
 
+            // Si la consulta falla, el catch devuelve null y el nivel se queda como estaba
             val usuario = withContext(Dispatchers.IO) {
-                db.getUsuarioDao().getById(usuarioId)
+                try {
+                    db.getUsuarioDao().getById(usuarioId)
+                } catch (_: Exception) {
+                    null
+                }
             }
 
             if (usuario != null) {
