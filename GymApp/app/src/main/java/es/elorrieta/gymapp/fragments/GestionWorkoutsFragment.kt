@@ -1,4 +1,3 @@
-
 package es.elorrieta.gymapp.fragments
 
 import android.os.Bundle
@@ -50,7 +49,7 @@ class GestionWorkoutsFragment : Fragment() {
 
         db = GymDatabase(requireContext())
 
-        CabeceraHelper.configurar(this, view, "Gestionar Workouts")
+        CabeceraHelper.configurar(this, view, getString(R.string.gestionar_workouts))
 
         seleccionarWorkout()
         cargarWorkouts()
@@ -92,13 +91,25 @@ class GestionWorkoutsFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
 
-            listaWorkouts = withContext(Dispatchers.IO) {
-                db.getWorkoutDao().getAll()
+            // Si la consulta falla, el catch devuelve null y la app no se cierra
+            val workouts = withContext(Dispatchers.IO) {
+                try {
+                    db.getWorkoutDao().getAll()
+                } catch (_: Exception) {
+                    null
+                }
             }
+
+            if (workouts == null) {
+                mostrarMensaje(getString(R.string.error_bd))
+                return@launch
+            }
+
+            listaWorkouts = workouts
 
             val nombres = mutableListOf<String>()
 
-            nombres.add("Seleccionar Workout")
+            nombres.add(getString(R.string.seleccionar_workout))
 
             for ((_, nombre) in listaWorkouts) {
                 nombres.add(nombre)
@@ -163,7 +174,7 @@ class GestionWorkoutsFragment : Fragment() {
 
         if (nombre.isEmpty() || nivel == null || nivel < 0) {
 
-            mostrarMensaje("Introduce un nombre y un nivel válido")
+            mostrarMensaje(getString(R.string.gestwo_error_campos))
             return
         }
 
@@ -175,12 +186,22 @@ class GestionWorkoutsFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
 
-            withContext(Dispatchers.IO) {
-                db.getWorkoutDao().insert(workout)
+            // correcto = true si se ha guardado; si ROOM falla, el catch devuelve false
+            val correcto = withContext(Dispatchers.IO) {
+                try {
+                    db.getWorkoutDao().insert(workout)
+                    true
+                } catch (_: Exception) {
+                    false
+                }
             }
 
-            mostrarMensaje("Workout añadido")
-            cargarWorkouts()
+            if (correcto) {
+                mostrarMensaje(getString(R.string.gestwo_anadido))
+                cargarWorkouts()
+            } else {
+                mostrarMensaje(getString(R.string.error_bd))
+            }
         }
     }
 
@@ -190,7 +211,7 @@ class GestionWorkoutsFragment : Fragment() {
         val posicion = binding.spinnerWorkouts.selectedItemPosition
 
         if (posicion <= 0 || posicion > listaWorkouts.size) {
-            mostrarMensaje("Selecciona un Workout")
+            mostrarMensaje(getString(R.string.gestwo_selecciona))
             return
         }
 
@@ -200,7 +221,7 @@ class GestionWorkoutsFragment : Fragment() {
 
         if (nombre.isEmpty() || nivel == null || nivel < 0) {
 
-            mostrarMensaje("Introduce un nombre y un nivel válido")
+            mostrarMensaje(getString(R.string.gestwo_error_campos))
             return
         }
 
@@ -213,12 +234,22 @@ class GestionWorkoutsFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
 
-            withContext(Dispatchers.IO) {
-                db.getWorkoutDao().update(workout)
+            // correcto = true si se ha guardado; si ROOM falla, el catch devuelve false
+            val correcto = withContext(Dispatchers.IO) {
+                try {
+                    db.getWorkoutDao().update(workout)
+                    true
+                } catch (_: Exception) {
+                    false
+                }
             }
 
-            mostrarMensaje("Workout modificado")
-            cargarWorkouts()
+            if (correcto) {
+                mostrarMensaje(getString(R.string.gestwo_modificado))
+                cargarWorkouts()
+            } else {
+                mostrarMensaje(getString(R.string.error_bd))
+            }
         }
     }
 
@@ -228,28 +259,38 @@ class GestionWorkoutsFragment : Fragment() {
         val posicion = binding.spinnerWorkouts.selectedItemPosition
 
         if (posicion <= 0 || posicion > listaWorkouts.size) {
-            mostrarMensaje("Selecciona un Workout")
+            mostrarMensaje(getString(R.string.gestwo_selecciona))
             return
         }
 
         val workout = listaWorkouts[posicion - 1]
 
         AlertDialog.Builder(requireContext())
-            .setTitle("Eliminar Workout")
-            .setMessage("¿Está seguro de que desea borrar?")
-            .setPositiveButton("Sí") { _, _ ->
+            .setTitle(R.string.gestwo_borrar_titulo)
+            .setMessage(R.string.gestej_borrar_mensaje)
+            .setPositiveButton(R.string.gestej_si) { _, _ ->
 
                 viewLifecycleOwner.lifecycleScope.launch {
 
-                    withContext(Dispatchers.IO) {
-                        db.getWorkoutDao().delete(workout)
+                    // correcto = true si se ha borrado; si ROOM falla, el catch devuelve false
+                    val correcto = withContext(Dispatchers.IO) {
+                        try {
+                            db.getWorkoutDao().delete(workout)
+                            true
+                        } catch (_: Exception) {
+                            false
+                        }
                     }
 
-                    mostrarMensaje("Workout eliminado")
-                    cargarWorkouts()
+                    if (correcto) {
+                        mostrarMensaje(getString(R.string.gestwo_eliminado))
+                        cargarWorkouts()
+                    } else {
+                        mostrarMensaje(getString(R.string.error_bd))
+                    }
                 }
             }
-            .setNegativeButton("Cancelar", null)
+            .setNegativeButton(R.string.gestej_cancelar, null)
             .show()
     }
 
