@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_ejercicio"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/txtOrden"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_foto_circular"
+        android:gravity="center"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        tools:text="1" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtNombre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ejercicio_text"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="Flexiones" />
+
+        <TextView
+            android:id="@+id/txtInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ejercicio_descripcion"
+            android:textSize="13sp"
+            tools:text="Pecho · 5 min" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnEditar"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_boton_editar"
+        android:contentDescription="@string/gestej_editar"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_editar" />
+
+    <ImageButton
+        android:id="@+id/btnBorrar"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/bg_boton_borrar"
+        android:contentDescription="@string/gestej_borrar"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_borrar" />
+
+</LinearLayout>
