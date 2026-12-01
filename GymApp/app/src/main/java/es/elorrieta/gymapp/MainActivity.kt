@@ -1,7 +1,6 @@
 package es.elorrieta.gymapp
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
@@ -52,29 +51,10 @@ class MainActivity : AppCompatActivity() {
         // Base de datos ROOM (Singleton): la misma instancia para toda la App
         val db = GymDatabase(this)
 
-        // UNA SOLA corrutina: primero la precarga y DESPUÉS el test (en orden)
+        // Corrutina en el hilo IO: carga los datos iniciales si la base de datos está vacía
         lifecycleScope.launch(Dispatchers.IO) {
             // Precarga de datos de prueba (UD4.2)
             DatosIniciales.cargarSiVacia(db)
-
-            // ---------- TEST (BORRAR antes de entregar) ----------
-            val usuarios = db.getUsuarioDao().getAll()
-            Log.d("TestBD", "===== USUARIOS (${usuarios.size}) =====")
-            for ((id, login, _, nombre, apellidos, _, _, tipo, nivel) in usuarios) {
-                Log.d("TestBD", "$id · $login · $nombre $apellidos · $tipo · nivel $nivel")
-            }
-
-            val workouts = db.getWorkoutDao().getAll()
-            Log.d("TestBD", "===== WORKOUTS (${workouts.size}) =====")
-            for ((id, nombre, nivel, video1) in workouts) {
-                val numEjercicios = db.getEjercicioDao().contarDeWorkout(id)
-                val video = if (video1 != null) "con vídeo" else "sin vídeo"
-                Log.d("TestBD", "$id · $nombre · nivel $nivel · $video · $numEjercicios ejercicios")
-            }
-            // ---------- FIN TEST ----------
         }
-
-
-
     }
 }
