@@ -28,10 +28,6 @@
     <string name="login_error_credenciales">Login, contraseña o tipo de usuario incorrectos</string>
     <string name="login_error_bd">Error al acceder a la base de datos</string>
 
-    <!-- ================= TEMPORALES ================= -->
-
-    <string name="temp_workouts">Pantalla Workouts (en construcción)</string>
-    <string name="temp_registro">Pantalla Registro (en construcción)</string>
     <!-- ============================ REGISTRO ================================ -->
     <string name="registro_titulo">Crear cuenta</string>
     <string name="registro_hint_login">Nombre de usuario</string>
@@ -43,38 +39,14 @@
 
     <string name="registro_hint_fecha">Fecha de nacimiento</string>
     <string name="registro_desc_foto">Foto de perfil del usuario</string>
-    <string name="registro_tomar_foto">Tomar foto (opcional)</string>
 
-
-    <!-- Mensajes de validación -->
-    <string name="registro_error_campos">Rellena todos los campos obligatorios</string>
-    <string name="registro_error_email">Introduce un correo electrónico válido</string>
-    <string name="registro_error_password">La contraseña no es válida</string>
-    <string name="registro_error_usuario_existe">El nombre de usuario ya existe</string>
-    <string name="registro_error_bd">Error al guardar el usuario</string>
-    <string name="registro_exito">Usuario registrado correctamente</string>
     <string name="confirmar_contraseña">Confirmar contraseña</string>
-    <string name="volver_al_login">Volver al Login</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <!-- ================= PERFIL ================= -->
 
     <string name="mi_perfil">Mi perfil</string>
     <string name="foto_de_perfil">Foto de perfil</string>
     <string name="nivel_usuario">Nivel %1$d</string>
-    <!-- ================= PERFIL (RAMA REGISTRO) ================= -->
-    <string name="perfil_foto">Foto de perfil</string>
-    <string name="perfil_titulo">Mi perfil</string>
-    <string name="perfil_nombre">Nombre</string>
-    <string name="perfil_apellidos">Apellidos</string>
-    <string name="perfil_email">Email</string>
-    <string name="perfil_fecha">Fecha de nacimiento (dd/MM/yyyy)</string>
-    <string name="perfil_password">Nueva contraseña</string>
-    <string name="perfil_confirmar_password">Confirmar contraseña</string>
-    <string name="perfil_guardar">Guardar cambios</string>
-    <string name="perfil_volver">Volver</string>
-    <string name="ir_perfil">Mi perfil</string>
 
     <!-- ================= FOTO ================= -->
 
@@ -96,7 +68,6 @@
     <!-- ================= CONTRASEÑA ================= -->
 
     <string name="nueva_contrase_a">Nueva contraseña</string>
-    <string name="confirmar_contrase_a">Confirmar contraseña</string>
     <string name="repetir_contrasena">Repetir contraseña</string>
 
     <!-- ================= TEMA ================= -->
@@ -117,7 +88,6 @@
     <string name="email_incorrecto">Email incorrecto</string>
     <string name="contrasenas_no_coinciden">Las contraseñas no coinciden</string>
     <string name="cambios_guardados">Cambios guardados correctamente</string>
-    <string name="usuario_ya_existe">El usuario ya existe</string>
     <string name="error_guardar">Error al guardar los cambios</string>
     <string name="no_hay_usuarios">No se ha encontrado el usuario</string>
 
@@ -129,14 +99,14 @@
     <string name="error_camara">No se pudo abrir la cámara</string>
     <string name="error_foto">Error al guardar la foto</string>
 
-
     <!-- WORKOUTS STRINGS  -->
-    <string name="msg_workouts_nivel_usuario">Nivel %d</string>
     <string name="msg_xml_workouts_nivel">Nivel</string>
     <string name="xml_titulo_workouts"><b>Workouts</b></string>
     <string name="msg_workouts_ejercicios_completados">%d%% de ejercicios completados</string>
     <string name="msg_workouts_nivel_workout">Nivel %d</string>
     <string name="todos_los_niveles">Todos los niveles</string>
+    <string name="workouts_sin_resultados">No hay workouts disponibles</string>
+
     <!-- PANTALLA EJERCICIOS -->
 
     <string name="ejercicios_titulo">Ejercicios</string>
@@ -165,12 +135,10 @@
 
     <string name="ejercicios_workout_desmarcado">Workout desmarcado correctamente</string>
 
-    <string name="ejercicios_error">Error al realizar la operación</string>
-
     <string name="ejercicios_error_datos">No se ha encontrado el usuario o el workout</string>
 
     <!-- EJERCICIO DETALLE STRINGS -->
-    <string name="frg_ejercicio_titulo">¡¡¡DETALE EJERCICIO!!</string>
+    <string name="frg_ejercicio_titulo">DETALLE DEL EJERCICIO</string>
     <string name="label_frg_ejer_nombre_ejercicio">Nombre ejercicio:</string>
     <string name="msg_frg_ejercicio_nivel_usuario">Nivel %d</string>
     <string name="label_frg_ejer_descripcion">Descripcion ejercicio:</string>
@@ -188,26 +156,11 @@
     <string name="ejercicio_detalles_error">Error: usuario no encontrado</string>
 
     <!-- ================= GESTIONAR EJERCICIOS (Entrenador) ================= -->
-    <string name="gestej_titulo">Gestionar Ejercicios</string>
     <string name="gestej_workout">Workout</string>
-    <string name="gestej_ver_ejercicios">Ver ejercicios</string>
-    <string name="gestej_item_workout">Nivel %1$d · %2$s</string>
-    <string name="gestej_lista">Ejercicios de «%1$s»</string>
-    <string name="gestej_item_ejercicio">%1$d. %2$s · %3$s · %4$d min</string>
-    <string name="gestej_hint_nombre">Nombre</string>
-    <string name="gestej_hint_tipo">Tipo (Pecho, Piernas, Cardio…)</string>
     <string name="gestej_hint_descripcion">Descripción (opcional)</string>
-    <string name="gestej_hint_tiempo">Tiempo (min)</string>
-    <string name="gestej_hint_orden">Orden (1, 2, 3…)</string>
-    <string name="gestej_anadir">Añadir</string>
-    <string name="gestej_modificar">Modificar</string>
-    <string name="gestej_eliminar">Eliminar</string>
-    <string name="gestej_limpiar">Limpiar</string>
     <string name="gestej_error_campos">Rellena nombre, tipo, tiempo y orden (números mayores que 0)</string>
     <string name="gestej_sin_workouts">No hay workouts. Crea primero un workout</string>
     <string name="gestej_sin_ejercicios">Este workout todavía no tiene ejercicios</string>
-    <string name="gestej_selecciona_workout">Selecciona un workout y pulsa «Ver ejercicios»</string>
-    <string name="gestej_selecciona_ejercicio">Pulsa primero un ejercicio de la lista</string>
     <string name="gestej_anadido">Ejercicio añadido</string>
     <string name="gestej_modificado">Ejercicio modificado</string>
     <string name="gestej_eliminado">Ejercicio eliminado</string>
@@ -217,11 +170,6 @@
     <string name="gestej_cancelar">Cancelar</string>
     <string name="gestej_error_bd">Error al acceder a la base de datos</string>
 
-    <!-- ================= ENTRENADOR (menu) ================= -->
-    <string name="entrenador_titulo">Entrenador</string>
-    <string name="entrenador_gestionar_workouts">Gestionar Workouts</string>
-    <string name="entrenador_gestionar_ejercicios">Gestionar Ejercicios</string>
-    <string name="todo">TODO</string>
     <string name="logo_gimnasio">Logo del gimnasio</string>
 
     <string name="ej_sentadillas">Sentadillas</string>
@@ -238,7 +186,6 @@
     <string name="workout_8">Fuerza total avanzada</string>
     <string name="workout_9">Resistencia y cardio intenso</string>
 
-
     <!-- ================= TIPOS ================= -->
 
     <string name="tipo_piernas">Piernas</string>
@@ -252,7 +199,6 @@
     <string name="tipo_abdomen">Abdomen</string>
     <string name="tipo_gluteos">Glúteos</string>
     <string name="tipo_pliometria">Pliometría</string>
-
 
     <!-- ================= EJERCICIOS ================= -->
 
@@ -378,7 +324,6 @@
     <string name="eliminar">Eliminar</string>
     <string name="limpiar_campos">Limpiar campos</string>
 
-
     <!-- Mensajes de RegistroFragment -->
 
     <string name="reg_permiso_camara">Permiso de cámara denegado</string>
@@ -410,7 +355,6 @@
     <string name="nivel_no_disponible">nivel no disponible</string>
 
     <!-- Gestión de ejercicios-->
-    <string name="gestej_titulo_lista">Ejercicios (entrenador)</string>
     <string name="gestej_num_ejercicios">Ejercicios: %1$d · en orden de serie</string>
     <string name="gestej_nuevo">+ Nuevo ejercicio</string>
     <string name="gestej_editar">Editar</string>
@@ -426,5 +370,17 @@
     <string name="gestej_label_orden">Orden en la serie *</string>
     <string name="gestej_obligatorio">* Campo obligatorio</string>
     <string name="gestej_guardar">Guardar</string>
+
+    <!-- Gestionar Workouts: mensajes y dialogo -->
+    <string name="gestwo_error_campos">Introduce un nombre y un nivel válido</string>
+    <string name="gestwo_anadido">Workout añadido</string>
+    <string name="gestwo_selecciona">Selecciona un Workout</string>
+    <string name="gestwo_modificado">Workout modificado</string>
+    <string name="gestwo_borrar_titulo">Eliminar Workout</string>
+    <string name="gestwo_eliminado">Workout eliminado</string>
+
+    <!-- Control de errores de ROOM (try/catch) -->
+    <string name="error_bd">Error al acceder a la base de datos</string>
+    <string name="ejercicio_detalles_error_cargar">No se ha podido cargar el ejercicio</string>
 
 </resources>

@@ -19,8 +19,6 @@
     <string name="login_error_vacio">أدخل اسم المستخدم وكلمة المرور</string>
     <string name="login_error_credenciales">اسم المستخدم أو كلمة المرور أو نوع المستخدم غير صحيح</string>
     <string name="login_error_bd">خطأ في الوصول إلى قاعدة البيانات</string>
-    <string name="temp_workouts">واجهة التدريبات (قيد الإنشاء)</string>
-    <string name="temp_registro">واجهة التسجيل (قيد الإنشاء)</string>
     <string name="registro_titulo">إنشاء حساب</string>
     <string name="registro_hint_login">اسم المستخدم</string>
     <string name="registro_hint_password">كلمة المرور</string>
@@ -30,30 +28,10 @@
     <string name="registro_boton_registrar">التسجيل</string>
     <string name="registro_hint_fecha">تاريخ الميلاد</string>
     <string name="registro_desc_foto">الصورة الشخصية للمستخدم</string>
-    <string name="registro_tomar_foto">التقاط صورة (اختياري)</string>
-    <string name="registro_error_campos">يرجى ملء جميع الحقول الإلزامية</string>
-    <string name="registro_error_email">أدخل بريدًا إلكترونيًا صالحا</string>
-    <string name="registro_error_password">كلمة المرور غير صالحة</string>
-    <string name="registro_error_usuario_existe">اسم المستخدم موجود بالفعل</string>
-    <string name="registro_error_bd">خطأ في حفظ المستخدم</string>
-    <string name="registro_exito">تم تسجيل المستخدم بنجاح</string>
     <string name="confirmar_contraseña">تأكيد كلمة المرور</string>
-    <string name="volver_al_login">العودة إلى تسجيل الدخول</string>
-    <string name="hello_blank_fragment">واجهة فارغة</string>
     <string name="mi_perfil">ملفي الشخصي</string>
     <string name="foto_de_perfil">الصورة الشخصية</string>
     <string name="nivel_usuario">المستوى %1$d</string>
-    <string name="perfil_foto">الصورة الشخصية</string>
-    <string name="perfil_titulo">ملفي الشخصي</string>
-    <string name="perfil_nombre">الاسم الشخصي</string>
-    <string name="perfil_apellidos">الاسم العائلي</string>
-    <string name="perfil_email">البريد الإلكتروني</string>
-    <string name="perfil_fecha">تاريخ الميلاد (dd/MM/yyyy)</string>
-    <string name="perfil_password">كلمة المرور الجديدة</string>
-    <string name="perfil_confirmar_password">تأكيد كلمة المرور</string>
-    <string name="perfil_guardar">حفظ التغييرات</string>
-    <string name="perfil_volver">رجوع</string>
-    <string name="ir_perfil">ملفي الشخصي</string>
     <string name="hacer_cambiar_foto">التقاط أو تغيير الصورة</string>
     <string name="borrar_foto">حذف الصورة</string>
     <string name="login_no_editable">اسم المستخدم (غير قابل للتعديل)</string>
@@ -66,7 +44,6 @@
     <string name="fecha_de_nacimiento">تاريخ الميلاد</string>
     <string name="fecha_de_nacimiento_dd_mm_yyyy">تاريخ الميلاد (dd/MM/yyyy)</string>
     <string name="nueva_contrase_a">كلمة المرور الجديدة</string>
-    <string name="confirmar_contrase_a">تأكيد كلمة المرور</string>
     <string name="repetir_contrasena">إعادة إدخال كلمة المرور</string>
     <string name="tema">المظهر</string>
     <string name="claro">فاتح</string>
@@ -79,7 +56,6 @@
     <string name="email_incorrecto">البريد الإلكتروني غير صحيح</string>
     <string name="contrasenas_no_coinciden">كلمتا المرور غير متطابقتين</string>
     <string name="cambios_guardados">تم حفظ التغييرات بنجاح</string>
-    <string name="usuario_ya_existe">المستخدم موجود بالفعل</string>
     <string name="error_guardar">خطأ في حفظ التغييرات</string>
     <string name="no_hay_usuarios">لم يتم العثور على المستخدم</string>
     <string name="foto_guardada">تم حفظ الصورة بنجاح</string>
@@ -87,7 +63,6 @@
     <string name="permiso_denegado">تم رفض إذن استخدام الكاميرا</string>
     <string name="error_camara">تعذر فتح الكاميرا</string>
     <string name="error_foto">خطأ في حفظ الصورة</string>
-    <string name="msg_workouts_nivel_usuario">المستوى %d</string>
     <string name="msg_xml_workouts_nivel">المستوى</string>
     <string name="xml_titulo_workouts">
         <b>التدريبات</b>
@@ -95,6 +70,7 @@
     <string name="msg_workouts_ejercicios_completados">تم إكمال %d%% من التمارين</string>
     <string name="msg_workouts_nivel_workout">المستوى %d</string>
     <string name="todos_los_niveles">جميع المستويات</string>
+    <string name="workouts_sin_resultados">لا توجد برامج تدريب متاحة</string>
     <string name="ejercicios_titulo">التمارين</string>
     <string name="ejercicios_filtrar">التصفية حسب النوع</string>
     <string name="ejercicios_todos">جميع الأنواع</string>
@@ -108,7 +84,6 @@
     <string name="ejercicios_nombre_orden">%1$d. %2$s</string>
     <string name="ejercicios_workout_completado">تم إكمال التدريب بنجاح</string>
     <string name="ejercicios_workout_desmarcado">تم إلغاء إكمال التدريب بنجاح</string>
-    <string name="ejercicios_error">حدث خطأ أثناء تنفيذ العملية</string>
     <string name="ejercicios_error_datos">لم يتم العثور على المستخدم أو التدريب</string>
     <string name="frg_ejercicio_titulo">تفاصيل التمرين</string>
     <string name="label_frg_ejer_nombre_ejercicio">اسم التمرين:</string>
@@ -126,26 +101,11 @@
     <string name="val_frg_ejercicio_nombre_ejercicio">اسم التمرين</string>
     <string name="label_frg_ejer_checkbox_completado">هل اكتمل التمرين؟</string>
     <string name="ejercicio_detalles_error">خطأ: لم يتم العثور على المستخدم</string>
-    <string name="gestej_titulo">إدارة التمارين</string>
     <string name="gestej_workout">التدريب</string>
-    <string name="gestej_ver_ejercicios">عرض التمارين</string>
-    <string name="gestej_item_workout">المستوى %1$d · %2$s</string>
-    <string name="gestej_lista">تمارين «%1$s»</string>
-    <string name="gestej_item_ejercicio">%1$d. %2$s · %3$s · %4$d دقيقة</string>
-    <string name="gestej_hint_nombre">الاسم</string>
-    <string name="gestej_hint_tipo">النوع (الصدر، الساقان، تمارين القلب…)</string>
     <string name="gestej_hint_descripcion">الوصف (اختياري)</string>
-    <string name="gestej_hint_tiempo">الوقت (بالدقائق)</string>
-    <string name="gestej_hint_orden">الترتيب (1، 2، 3…)</string>
-    <string name="gestej_anadir">إضافة</string>
-    <string name="gestej_modificar">تعديل</string>
-    <string name="gestej_eliminar">حذف</string>
-    <string name="gestej_limpiar">مسح الحقول</string>
     <string name="gestej_error_campos">أدخل الاسم والنوع والوقت والترتيب (أعداد أكبر من صفر)</string>
     <string name="gestej_sin_workouts">لا توجد تدريبات. أنشئ تدريبًا أولا</string>
     <string name="gestej_sin_ejercicios">لا يحتوي هذا التدريب على تمارين بعد</string>
-    <string name="gestej_selecciona_workout">اختر تدريبًا واضغط على «عرض التمارين»</string>
-    <string name="gestej_selecciona_ejercicio">اختر تمرينا من القائمة أولا</string>
     <string name="gestej_anadido">تمت إضافة التمرين</string>
     <string name="gestej_modificado">تم تعديل التمرين</string>
     <string name="gestej_eliminado">تم حذف التمرين</string>
@@ -154,10 +114,6 @@
     <string name="gestej_si">نعم</string>
     <string name="gestej_cancelar">إلغاء</string>
     <string name="gestej_error_bd">خطأ في الوصول إلى قاعدة البيانات</string>
-    <string name="entrenador_titulo">المدرب</string>
-    <string name="entrenador_gestionar_workouts">إدارة التدريبات</string>
-    <string name="entrenador_gestionar_ejercicios">إدارة التمارين</string>
-    <string name="todo">TODO</string>
     <string name="logo_gimnasio">شعار النادي الرياضي</string>
     <string name="ej_sentadillas">القرفصاء</string>
     <string name="desc_sentadillas">اخفض الوركين كما لو كنت تجلس ثم انهض ببطء.</string>
@@ -297,7 +253,6 @@
     <string name="nivel_no_disponible">المستوى غير متوفر</string>
 
     <!-- Gestión de ejercicios-->
-    <string name="gestej_titulo_lista">التمارين (المدرب)</string>
     <string name="gestej_num_ejercicios">عدد التمارين: %1$d · حسب ترتيب السلسلة</string>
     <string name="gestej_nuevo">+ تمرين جديد</string>
     <string name="gestej_editar">تعديل</string>
@@ -313,4 +268,17 @@
     <string name="gestej_label_orden">الترتيب في السلسلة *</string>
     <string name="gestej_obligatorio">* حقل إلزامي</string>
     <string name="gestej_guardar">حفظ</string>
+
+    <!-- Gestionar Workouts: mensajes y dialogo -->
+    <string name="gestwo_error_campos">أدخل اسمًا ومستوى صحيحًا</string>
+    <string name="gestwo_anadido">تمت إضافة برنامج التدريب</string>
+    <string name="gestwo_selecciona">اختر برنامج تدريب</string>
+    <string name="gestwo_modificado">تم تعديل برنامج التدريب</string>
+    <string name="gestwo_borrar_titulo">حذف برنامج التدريب</string>
+    <string name="gestwo_eliminado">تم حذف برنامج التدريب</string>
+
+    <!-- Control de errores de ROOM (try/catch) -->
+    <string name="error_bd">خطأ في الوصول إلى قاعدة البيانات</string>
+    <string name="ejercicio_detalles_error_cargar">تعذر تحميل التمرين</string>
+
 </resources>
