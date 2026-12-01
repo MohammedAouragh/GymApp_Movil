@@ -295,4 +295,22 @@
     <string name="reg_registro_correcto">تم تسجيل المستخدم بنجاح</string>
     <string name="reg_error_usuario">خطأ أثناء حفظ المستخدم</string>
     <string name="nivel_no_disponible">المستوى غير متوفر</string>
+
+    <!-- Gestión de ejercicios-->
+    <string name="gestej_titulo_lista">التمارين (المدرب)</string>
+    <string name="gestej_num_ejercicios">عدد التمارين: %1$d · حسب ترتيب السلسلة</string>
+    <string name="gestej_nuevo">+ تمرين جديد</string>
+    <string name="gestej_editar">تعديل</string>
+    <string name="gestej_borrar">حذف</string>
+    <string name="gestej_tipo_tiempo">%1$s · %2$d دقيقة</string>
+    <string name="gestej_titulo_form">تمرين</string>
+    <string name="gestej_titulo_nuevo">تمرين جديد</string>
+    <string name="gestej_titulo_editar">تعديل التمرين</string>
+    <string name="gestej_workout_de">التدريب: %1$s</string>
+    <string name="gestej_label_nombre">الاسم *</string>
+    <string name="gestej_label_tipo">النوع *</string>
+    <string name="gestej_label_tiempo">الوقت (دقيقة) *</string>
+    <string name="gestej_label_orden">الترتيب في السلسلة *</string>
+    <string name="gestej_obligatorio">* حقل إلزامي</string>
+    <string name="gestej_guardar">حفظ</string>
 </resources>

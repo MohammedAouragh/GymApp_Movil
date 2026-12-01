@@ -296,4 +296,23 @@
     <string name="reg_registro_correcto">User registered successfully</string>
     <string name="reg_error_usuario">Error saving the user</string>
     <string name="nivel_no_disponible">Level not available</string>
+
+    <!-- Gestión de ejercicios-->
+    <string name="gestej_titulo_lista">Exercises (trainer)</string>
+    <string name="gestej_num_ejercicios">Exercises: %1$d · in series order</string>
+    <string name="gestej_nuevo">+ New exercise</string>
+    <string name="gestej_editar">Edit</string>
+    <string name="gestej_borrar">Delete</string>
+    <string name="gestej_tipo_tiempo">%1$s · %2$d min</string>
+    <string name="gestej_titulo_form">Exercise</string>
+    <string name="gestej_titulo_nuevo">New exercise</string>
+    <string name="gestej_titulo_editar">Edit exercise</string>
+    <string name="gestej_workout_de">Workout: %1$s</string>
+    <string name="gestej_label_nombre">Name *</string>
+    <string name="gestej_label_tipo">Type *</string>
+    <string name="gestej_label_tiempo">Time (min) *</string>
+    <string name="gestej_label_orden">Order in the series *</string>
+    <string name="gestej_obligatorio">* Required field</string>
+    <string name="gestej_guardar">Save</string>
+
 </resources>
