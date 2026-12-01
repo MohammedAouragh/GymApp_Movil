@@ -45,7 +45,7 @@ object DatosIniciales {
             val w1 = workoutDao.insert(
                 Workout(
                     nombre = "Iniciación cuerpo completo", nivel = 1,
-                    video = "https://www.youtube.com/results?search_query=rutina+cuerpo+completo+principiantes"
+                    video = "https://www.youtube.com/watch?v=eWfAt_Kh6zk"
                 )
             )
             ejercicioDao.insertAll(
@@ -71,7 +71,7 @@ object DatosIniciales {
             val w3 = workoutDao.insert(
                 Workout(
                     nombre = "Movilidad y estiramientos", nivel = 1,
-                    video = "https://www.youtube.com/results?search_query=rutina+movilidad+y+estiramientos"
+                    video = "https://www.youtube.com/watch?v=4OGSN98Sg44"
                 )
             )
             ejercicioDao.insertAll(
@@ -90,7 +90,7 @@ object DatosIniciales {
             val w4 = workoutDao.insert(
                 Workout(
                     nombre = "Fuerza tren superior", nivel = 2,
-                    video = "https://www.youtube.com/results?search_query=rutina+tren+superior+mancuernas"
+                    video = "https://www.youtube.com/watch?v=P7NEwsNWs14"
                 )
             )
             ejercicioDao.insertAll(
@@ -119,7 +119,7 @@ object DatosIniciales {
             val w6 = workoutDao.insert(
                 Workout(
                     nombre = "HIIT quemagrasa", nivel = 2,
-                    video = "https://www.youtube.com/results?search_query=hiit+quemagrasa+en+casa"
+                    video = "https://www.youtube.com/watch?v=YtojZpEWmvo"
                 )
             )
             ejercicioDao.insertAll(
@@ -139,7 +139,7 @@ object DatosIniciales {
             val w7 = workoutDao.insert(
                 Workout(
                     nombre = "Piernas y glúteos", nivel = 3,
-                    video = "https://www.youtube.com/results?search_query=rutina+piernas+gluteos+avanzada"
+                    video = "https://www.youtube.com/watch?v=8SkwUPvAjek"
                 )
             )
             ejercicioDao.insertAll(
@@ -156,7 +156,7 @@ object DatosIniciales {
             val w8 = workoutDao.insert(
                 Workout(
                     nombre = "Fuerza total avanzada", nivel = 3,
-                    video = "https://www.youtube.com/results?search_query=rutina+fuerza+cuerpo+completo+avanzada"
+                    video = "https://www.youtube.com/watch?v=smgrDCoq2AU"
                 )
             )
             ejercicioDao.insertAll(
