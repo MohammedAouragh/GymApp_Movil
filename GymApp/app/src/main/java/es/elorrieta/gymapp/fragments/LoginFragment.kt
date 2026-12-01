@@ -92,8 +92,7 @@ class LoginFragment : Fragment() {
                 // ROOM no se puede usar en el hilo principal: abrimos una corrutina en el hilo IO
                 lifecycleScope.launch(Dispatchers.IO) {
                     try {
-                        // SELECT * FROM t_usuarios WHERE login = ? AND pass = ? AND tipo = ?
-                        //val usuario = db.getUsuarioDao().login(login, pass, tipo)
+                        // SELECT * FROM t_usuarios WHERE (login = ? OR email = ?) AND pass = ? AND tipo = ?
                         val usuario = db.getUsuarioDao().loginConEmail(login, pass, tipo)
                         //Para tocar la pantalla (Toast, botones) volvemos al hilo principal
                         launch(Dispatchers.Main) {
