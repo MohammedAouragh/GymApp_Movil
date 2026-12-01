@@ -33,6 +33,9 @@ class WorkoutAdapter(
         val porcentajeEjercicios: TextView =
             view.findViewById(R.id.txtEjerciciosCompletados)
 
+        val estadoWorkout: TextView =
+            view.findViewById(R.id.txtEstadoWorkout)
+
         val btnVideo: ImageButton =
             view.findViewById(R.id.btnVideo)
     }
@@ -71,6 +74,16 @@ class WorkoutAdapter(
             R.string.msg_workouts_ejercicios_completados,
             porcentajes[workout.id] ?: 0
         )
+
+        // Mostrar si el usuario ha completado el workout: lo está cuando ha hecho
+        // todos sus ejercicios (100 %). Los colores salen de colors.xml y cambian con el tema
+        if (porcentajes[workout.id] == 100) {
+            holder.estadoWorkout.text = context.getString(R.string.ejercicios_completado)
+            holder.estadoWorkout.setTextColor(context.getColor(R.color.ejercicio_tipo))
+        } else {
+            holder.estadoWorkout.text = context.getString(R.string.ejercicios_pendiente)
+            holder.estadoWorkout.setTextColor(context.getColor(R.color.ejercicio_descripcion))
+        }
 
         holder.itemView.setOnClickListener {
 
