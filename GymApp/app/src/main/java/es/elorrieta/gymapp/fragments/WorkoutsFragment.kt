@@ -11,6 +11,8 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.Spinner
+import android.widget.TextView
+import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -31,6 +33,7 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
     private lateinit var wAdapter: WorkoutAdapter
     private lateinit var db: GymDatabase
     private lateinit var recyclerWorkouts: RecyclerView
+    private lateinit var txtSinWorkouts: TextView
 
 
     override fun onCreateView(
@@ -59,8 +62,13 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
 
         viewLifecycleOwner.lifecycleScope.launch {
 
+            // Si la consulta falla, el catch devuelve null: el botón queda oculto y la app no se cierra
             val usuario = withContext(Dispatchers.IO) {
-                db.getUsuarioDao().getById(usuarioId)
+                try {
+                    db.getUsuarioDao().getById(usuarioId)
+                } catch (_: Exception) {
+                    null
+                }
             }
 
             if (usuario != null && usuario.tipo == "entrenador") {
@@ -90,15 +98,38 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
             )
         }
 
+        // Mensaje que se ve cuando no hay workouts
+        txtSinWorkouts = view.findViewById(R.id.txtSinWorkouts)
+
         viewLifecycleOwner.lifecycleScope.launch {
 
+            // Si la consulta falla, el catch devuelve null y la app no se cierra
             val listaWorkouts = withContext(Dispatchers.IO) {
-                db.getWorkoutDao().getAll()
+                try {
+                    db.getWorkoutDao().getAll()
+                } catch (_: Exception) {
+                    null
+                }
+            }
+
+            // Error en la consulta: avisamos con un Toast y salimos de la corrutina
+            if (listaWorkouts == null) {
+                Toast.makeText(
+                    requireContext(),
+                    R.string.error_bd,
+                    Toast.LENGTH_SHORT
+                ).show()
+                return@launch
             }
 
             // Calcular los porcentajes de ejercicios completados
+            // (si falla, el Map queda vacío y el adapter muestra 0 %)
             val porcentajes = withContext(Dispatchers.IO) {
-                calcularPorcentajes(listaWorkouts, usuarioId)
+                try {
+                    calcularPorcentajes(listaWorkouts, usuarioId)
+                } catch (_: Exception) {
+                    emptyMap()
+                }
             }
 
             wAdapter = WorkoutAdapter(listaWorkouts, porcentajes) { workout ->
@@ -115,6 +146,9 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
             recyclerWorkouts = view.findViewById(R.id.listaDeReciclamiento)
             recyclerWorkouts.layoutManager = LinearLayoutManager(requireContext())
             recyclerWorkouts.adapter = wAdapter
+
+            // Si no hay workouts, se ve el mensaje en lugar de la lista
+            comprobarListaVacia(listaWorkouts)
 
             val spinner: Spinner = view.findViewById(R.id.spinnerFiltro)
             val niveles = transformarNiveles(listaWorkouts)
@@ -187,6 +221,18 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
         return niveles
     }
 
+    // Si la lista está vacía, mostramos "No hay workouts disponibles" y ocultamos el RecyclerView
+    private fun comprobarListaVacia(lista: List<Workout>) {
+
+        if (lista.isEmpty()) {
+            txtSinWorkouts.visibility = View.VISIBLE
+            recyclerWorkouts.visibility = View.GONE
+        } else {
+            txtSinWorkouts.visibility = View.GONE
+            recyclerWorkouts.visibility = View.VISIBLE
+        }
+    }
+
     override fun onItemSelected(
         parent: AdapterView<*>?,
         view: View?,
@@ -198,16 +244,29 @@ class WorkoutsFragment : Fragment(), AdapterView.OnItemSelectedListener {
 
         viewLifecycleOwner.lifecycleScope.launch {
 
+            // Si la consulta falla, el catch devuelve null y la app no se cierra
             val listaWorkouts = withContext(Dispatchers.IO) {
-
-                if (nivelSeleccionado.valor == 100) {
-                    db.getWorkoutDao().getAll()
-                } else {
-                    db.getWorkoutDao().getByNivel(nivelSeleccionado.valor)
+                try {
+                    if (nivelSeleccionado.valor == 100) {
+                        db.getWorkoutDao().getAll()
+                    } else {
+                        db.getWorkoutDao().getByNivel(nivelSeleccionado.valor)
+                    }
+                } catch (_: Exception) {
+                    null
                 }
             }
 
-            wAdapter.actualizarLista(listaWorkouts)
+            if (listaWorkouts == null) {
+                Toast.makeText(
+                    requireContext(),
+                    R.string.error_bd,
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                wAdapter.actualizarLista(listaWorkouts)
+                comprobarListaVacia(listaWorkouts)
+            }
         }
     }
 
