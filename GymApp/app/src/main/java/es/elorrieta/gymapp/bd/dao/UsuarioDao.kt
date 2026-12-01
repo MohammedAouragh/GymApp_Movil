@@ -13,10 +13,6 @@ import es.elorrieta.gymapp.bd.entidades.Usuario
 @Dao
 interface UsuarioDao {
 
-    // Login: devuelve el usuario si login, pass y tipo coinciden; si no, null
-    @Query("SELECT * FROM t_usuarios WHERE login = :login AND pass = :pass AND tipo = :tipo")
-    fun login(login: String, pass: String, tipo: String): Usuario?
-
     // Registro: para comprobar si el login ya existe
     @Query("SELECT * FROM t_usuarios WHERE login = :login")
     fun getByLogin(login: String): Usuario?
