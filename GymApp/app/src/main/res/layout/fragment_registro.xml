@@ -16,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/registro_titulo"
-            android:textColor="#051F36"
+            android:textColor="@color/text_primary"
             android:textSize="28sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -46,8 +46,8 @@
             android:hint="@string/registro_hint_login"
             android:inputType="text"
             android:minHeight="48dp"
-            android:textColor="#051F36"
-            android:textColorHint="#595959" />
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/ejercicio_descripcion" />
 
         <EditText
             android:id="@+id/etNombre"
@@ -59,8 +59,8 @@
             android:hint="@string/registro_hint_nombre"
             android:inputType="textPersonName"
             android:minHeight="48dp"
-            android:textColor="#051F36"
-            android:textColorHint="#595959" />
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/ejercicio_descripcion" />
 
         <EditText
             android:id="@+id/etApellidos"
@@ -72,8 +72,8 @@
             android:hint="@string/registro_hint_apellidos"
             android:inputType="textPersonName"
             android:minHeight="48dp"
-            android:textColor="#051F36"
-            android:textColorHint="#595959" />
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/ejercicio_descripcion" />
 
         <EditText
             android:id="@+id/etEmail"
@@ -85,8 +85,8 @@
             android:hint="@string/registro_hint_email"
             android:inputType="textEmailAddress"
             android:minHeight="48dp"
-            android:textColor="#051F36"
-            android:textColorHint="#595959" />
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/ejercicio_descripcion" />
 
         <EditText
             android:id="@+id/etPassword"
@@ -98,8 +98,8 @@
             android:hint="@string/registro_hint_password"
             android:inputType="textPassword"
             android:minHeight="48dp"
-            android:textColor="#051F36"
-            android:textColorHint="#595959" />
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/ejercicio_descripcion" />
         <EditText
             android:id="@+id/etConfirmarPassword"
             android:layout_width="350dp"
@@ -110,8 +110,8 @@
             android:inputType="textPassword"
             android:autofillHints="newPassword"
             android:minHeight="48dp"
-            android:textColor="#051F36"
-            android:textColorHint="#595959" />
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/ejercicio_descripcion" />
 
         <EditText
             android:id="@+id/etFechaNacimiento"
@@ -125,8 +125,8 @@
             android:focusable="true"
             android:clickable="true"
             android:minHeight="48dp"
-            android:textColor="#051F36"
-            android:textColorHint="#595959" />
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/ejercicio_descripcion" />
 
         <TextView
             android:layout_width="350dp"
@@ -135,7 +135,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             android:text="@string/login_tipo"
-            android:textColor="#051F36"
+            android:textColor="@color/text_primary"
             android:textSize="16sp" />
 
         <RadioGroup
@@ -152,7 +152,7 @@
                 android:checked="true"
                 android:minHeight="48dp"
                 android:text="@string/tipo_cliente"
-                android:textColor="#051F36" />
+                android:textColor="@color/text_primary" />
 
             <RadioButton
                 android:id="@+id/rbEntrenador"
@@ -161,7 +161,7 @@
                 android:layout_marginStart="16dp"
                 android:minHeight="48dp"
                 android:text="@string/tipo_entrenador"
-                android:textColor="#051F36" />
+                android:textColor="@color/text_primary" />
 
         </RadioGroup>
 
