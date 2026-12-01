@@ -94,8 +94,13 @@ class PerfilFragment : Fragment() {
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
+            // Si la consulta falla, el catch devuelve null y la app no se cierra
             val usuario = withContext(Dispatchers.IO) {
-                db.getUsuarioDao().getById(usuarioId)
+                try {
+                    db.getUsuarioDao().getById(usuarioId)
+                } catch (_: Exception) {
+                    null
+                }
             }
 
             if (usuario == null) {
@@ -147,6 +152,11 @@ class PerfilFragment : Fragment() {
             mostrarMensaje(R.string.email_incorrecto)
             return
         }
+        // Si cambia la contraseña: mínimo 8 caracteres, la misma regla que en el Registro
+        if (pass.isNotEmpty() && pass.length < 8) {
+            binding.txtPassword.error = getString(R.string.reg_password_minimo)
+            return
+        }
         if (pass != confirmar) {
             mostrarMensaje(R.string.contrasenas_no_coinciden)
             return
@@ -163,6 +173,18 @@ class PerfilFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             try {
+                // El email no se puede repetir (es único en ROOM): miramos si ya lo tiene OTRO usuario
+                val usuarioConEmail = withContext(Dispatchers.IO) {
+                    db.getUsuarioDao().getByEmail(email)
+                }
+
+                if (usuarioConEmail != null && usuarioConEmail.id != usuarioActual.id) {
+                    // Igual que en el Registro: error en el campo y Toast
+                    binding.txtEmail.error = getString(R.string.reg_email_existe)
+                    mostrarMensaje(R.string.reg_otro_email)
+                    return@launch
+                }
+
                 withContext(Dispatchers.IO) {
                     db.getUsuarioDao().update(usuarioEditado)
                 }
