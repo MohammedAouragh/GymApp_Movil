@@ -24,20 +24,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [DetalleEjercicioFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class DetalleEjercicioFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
     private lateinit var db: GymDatabase
     private var usuarioId: Long = -1L
     private var ejercicioId: Long = -1L
@@ -106,19 +93,26 @@ class DetalleEjercicioFragment : Fragment() {
 
             findNavController().navigateUp()
         } else{
+            // La casilla no se puede pulsar hasta que lleguen los datos (cargarDatos la activa)
+            cbxCompletado.isEnabled = false
+
             viewLifecycleOwner.lifecycleScope.launch {
                 cargarDatos()
             }
 
             cbxCompletado.setOnClickListener {
+                // Desactivamos la casilla mientras se guarda, para no pulsar dos veces
+                cbxCompletado.isEnabled = false
+
                 if(cbxCompletado.isChecked){
+                    // create() devuelve null si no puede cargar el sonido: con ?. la app no se cierra
                     val sonido = MediaPlayer.create(requireContext(), R.raw.correct)
 
-                    sonido.setOnCompletionListener {
+                    sonido?.setOnCompletionListener {
                         it.release()
                     }
 
-                    sonido.start()
+                    sonido?.start()
 
                     marcarCompletado(ejercicio, usuario)
                 } else{
@@ -143,66 +137,82 @@ class DetalleEjercicioFragment : Fragment() {
         val ejerSelOrden = ejerSel.orden
 
         viewLifecycleOwner.lifecycleScope.launch {
-            withContext(Dispatchers.IO){
-                // obtener todos los ejercicios en orden de serie
-                val listaEjercicios: List<Ejercicio> = db.getEjercicioDao().getByWorkout(ejerSel.workoutId)
+            // correcto = true si se guarda todo bien; si ROOM falla, el catch devuelve false
+            val correcto = withContext(Dispatchers.IO){
+                try {
+                    // obtener todos los ejercicios en orden de serie
+                    val listaEjercicios: List<Ejercicio> = db.getEjercicioDao().getByWorkout(ejerSel.workoutId)
 
-                if (listaEjercicios.isNotEmpty()){
-                    val primero = listaEjercicios[0]
-                    if(ejerSelOrden == primero.orden){
+                    if (listaEjercicios.isNotEmpty()){
+                        val primero = listaEjercicios[0]
+                        if(ejerSelOrden == primero.orden){
 
-                        // marcamos los ejercicios, todos, como incompletos
-                        for((id1) in listaEjercicios){
-                            val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id,
-                                id1
-                            ) == 1
-                            if(completado){
-                                db.getEjercicioCompletadoDao().borrar(usuario.id, id1)
+                            // marcamos los ejercicios, todos, como incompletos
+                            for((id1) in listaEjercicios){
+                                val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id,
+                                    id1
+                                ) == 1
+                                if(completado){
+                                    db.getEjercicioCompletadoDao().borrar(usuario.id, id1)
+                                }
+                            }
+
+                            // marcamos workout como incompleto
+                            val workCompleto: Boolean = db.getWorkoutCompletadoDao().contar(usuario.id, ejerSel.workoutId) == 1
+                            if(workCompleto){
+                                db.getWorkoutCompletadoDao().borrar(usuario.id, ejerSel.workoutId)
+                            }
+
+
+                            // Recalcular el nivel del usuario
+                            val nivelMaximo = db.getWorkoutCompletadoDao().getNivelMaximo(usuario.id) ?: 0
+
+                            if (usuario.nivel != nivelMaximo) {
+                                usuario.nivel = nivelMaximo
+                                db.getUsuarioDao().update(usuario)
+                            }
+
+                        } else{
+                            for((id1, _, _, _, _, _, orden) in listaEjercicios){
+                                val ejerCompleto: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id,
+                                    id1
+                                ) == 1
+                                if(orden >= ejerSelOrden && ejerCompleto){
+                                    db.getEjercicioCompletadoDao().borrar(usuario.id, id1)
+                                }
+                            }
+
+                            // marcamos el workout como incompleto, si es que lo está
+                            val workCompleto: Boolean = db.getWorkoutCompletadoDao().contar(usuario.id, ejerSel.workoutId) == 1
+                            if(workCompleto){
+                                db.getWorkoutCompletadoDao().borrar(usuario.id, ejerSel.workoutId)
+                            }
+
+                            // Recalcular el nivel del usuario
+                            val nivelMaximo = db.getWorkoutCompletadoDao().getNivelMaximo(usuario.id) ?: 0
+
+                            if (usuario.nivel != nivelMaximo) {
+                                usuario.nivel = nivelMaximo
+                                db.getUsuarioDao().update(usuario)
                             }
                         }
 
-                        // marcamos workout como incompleto
-                        val workCompleto: Boolean = db.getWorkoutCompletadoDao().contar(usuario.id, ejerSel.workoutId) == 1
-                        if(workCompleto){
-                            db.getWorkoutCompletadoDao().borrar(usuario.id, ejerSel.workoutId)
-                        }
-
-
-                        // Recalcular el nivel del usuario
-                        val nivelMaximo = db.getWorkoutCompletadoDao().getNivelMaximo(usuario.id) ?: 0
-
-                        if (usuario.nivel != nivelMaximo) {
-                            usuario.nivel = nivelMaximo
-                            db.getUsuarioDao().update(usuario)
-                        }
-
-                    } else{
-                        for((id1, _, _, _, _, _, orden) in listaEjercicios){
-                            val ejerCompleto: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id,
-                                id1
-                            ) == 1
-                            if(orden >= ejerSelOrden && ejerCompleto){
-                                db.getEjercicioCompletadoDao().borrar(usuario.id, id1)
-                            }
-                        }
-
-                        // marcamos el workout como incompleto, si es que lo está
-                        val workCompleto: Boolean = db.getWorkoutCompletadoDao().contar(usuario.id, ejerSel.workoutId) == 1
-                        if(workCompleto){
-                            db.getWorkoutCompletadoDao().borrar(usuario.id, ejerSel.workoutId)
-                        }
-
-                        // Recalcular el nivel del usuario
-                        val nivelMaximo = db.getWorkoutCompletadoDao().getNivelMaximo(usuario.id) ?: 0
-
-                        if (usuario.nivel != nivelMaximo) {
-                            usuario.nivel = nivelMaximo
-                            db.getUsuarioDao().update(usuario)
-                        }
                     }
 
+                    true
+                } catch (_: Exception) {
+                    false
                 }
+            }
 
+            // Si no se ha podido guardar, avisamos. cargarDatos() vuelve a leer ROOM
+            // y la casilla muestra otra vez el estado real
+            if (!correcto) {
+                Toast.makeText(
+                    requireContext(),
+                    R.string.error_bd,
+                    Toast.LENGTH_SHORT
+                ).show()
             }
 
             cargarDatos()
@@ -212,17 +222,48 @@ class DetalleEjercicioFragment : Fragment() {
 
     private suspend fun cargarDatos() {
 
-        ejercicio = withContext(Dispatchers.IO) {
-            db.getEjercicioDao().getById(ejercicioId)!!
+        // Buscamos el ejercicio y el usuario en ROOM (sin !!, que cerraba la app si no existían).
+        // Si no existen o falla la consulta, recibimos null
+        val ejercicioBd = withContext(Dispatchers.IO) {
+            try {
+                db.getEjercicioDao().getById(ejercicioId)
+            } catch (_: Exception) {
+                null
+            }
         }
 
-        usuario = withContext(Dispatchers.IO) {
-            db.getUsuarioDao().getById(usuarioId)!!
+        val usuarioBd = withContext(Dispatchers.IO) {
+            try {
+                db.getUsuarioDao().getById(usuarioId)
+            } catch (_: Exception) {
+                null
+            }
         }
 
+        // Si falta alguno, mostramos el mensaje de error y volvemos a la lista
+        if (ejercicioBd == null || usuarioBd == null) {
+
+            Toast.makeText(
+                requireContext(),
+                R.string.ejercicio_detalles_error_cargar,
+                Toast.LENGTH_SHORT
+            ).show()
+
+            findNavController().navigateUp()
+            return
+        }
+
+        ejercicio = ejercicioBd
+        usuario = usuarioBd
+
+        // (si falla esta consulta, el ejercicio se muestra como pendiente)
         val completado: Boolean = withContext(Dispatchers.IO) {
-            db.getEjercicioCompletadoDao()
-                .contar(usuario.id, ejercicio.id) == 1
+            try {
+                db.getEjercicioCompletadoDao()
+                    .contar(usuario.id, ejercicio.id) == 1
+            } catch (_: Exception) {
+                false
+            }
         }
 
         txtNivelUsu.text = getString(
@@ -258,6 +299,9 @@ class DetalleEjercicioFragment : Fragment() {
         } else {
             getString(R.string.ejercicios_pendiente)
         }
+
+        // Datos cargados: ya se puede pulsar la casilla
+        cbxCompletado.isEnabled = true
     }
 
     private fun marcarCompletado(ejercicio: Ejercicio, usuario: Usuario){
@@ -265,57 +309,73 @@ class DetalleEjercicioFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
 
-            withContext(Dispatchers.IO){
-                val listaEjercicios: List<Ejercicio> =  db.getEjercicioDao().getByWorkout(ejercicio.workoutId)
+            // correcto = true si se guarda todo bien; si ROOM falla, el catch devuelve false
+            val correcto = withContext(Dispatchers.IO){
+                try {
+                    val listaEjercicios: List<Ejercicio> =  db.getEjercicioDao().getByWorkout(ejercicio.workoutId)
 
-                if (listaEjercicios.isNotEmpty()){
-                    val ultimo = listaEjercicios[listaEjercicios.size - 1]
-                    // si el ejercicio es el ultimo...
-                    if (ordenEjerSel == ultimo.orden){
-                        // marcar todos los ejercicios como completados
-                        for ((id1) in listaEjercicios){
-                            // primero comprobar si ya está completado
-                            val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id,
-                                id1
-                            ) == 1
+                    if (listaEjercicios.isNotEmpty()){
+                        val ultimo = listaEjercicios[listaEjercicios.size - 1]
+                        // si el ejercicio es el ultimo...
+                        if (ordenEjerSel == ultimo.orden){
+                            // marcar todos los ejercicios como completados
+                            for ((id1) in listaEjercicios){
+                                // primero comprobar si ya está completado
+                                val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id,
+                                    id1
+                                ) == 1
 
-                            if(!completado){
-                                val ejerComp = EjercicioCompletado(usuarioId = usuario.id, ejercicioId = id1)
-                                db.getEjercicioCompletadoDao().insert(ejerComp)
+                                if(!completado){
+                                    val ejerComp = EjercicioCompletado(usuarioId = usuario.id, ejercicioId = id1)
+                                    db.getEjercicioCompletadoDao().insert(ejerComp)
+                                }
+                            }
+
+                            // marcar workout como completado
+                            val workoEstaCompletado = db.getWorkoutCompletadoDao().contar(usuario.id, ejercicio.workoutId) == 1
+                            if (!workoEstaCompletado){
+                                val workComp = WorkoutCompletado(usuarioId = usuario.id, workoutId = ejercicio.workoutId)
+                                db.getWorkoutCompletadoDao().insert(workComp)
+                            }
+
+                            // Actualizar el nivel del usuario
+                            val usuarioActual = db.getUsuarioDao().getById(usuario.id)
+                            val nivelMaximo = db.getWorkoutCompletadoDao().getNivelMaximo(usuario.id)
+                            if (usuarioActual != null && nivelMaximo != null && nivelMaximo > usuarioActual.nivel) {
+                                usuarioActual.nivel = nivelMaximo
+                                db.getUsuarioDao().update(usuarioActual)
+                            }
+
+                        } else{
+                            for ((id1, _, _, _, _, _, orden) in listaEjercicios){
+                                // primero comprobar si ya está completado
+                                val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id,
+                                    id1
+                                ) == 1
+
+                                if(orden <= ordenEjerSel && !completado){
+                                    val ejerComp = EjercicioCompletado(usuarioId = usuario.id, ejercicioId = id1)
+                                    db.getEjercicioCompletadoDao().insert(ejerComp)
+                                }
                             }
                         }
 
-                        // marcar workout como completado
-                        val workoEstaCompletado = db.getWorkoutCompletadoDao().contar(usuario.id, ejercicio.workoutId) == 1
-                        if (!workoEstaCompletado){
-                            val workComp = WorkoutCompletado(usuarioId = usuario.id, workoutId = ejercicio.workoutId)
-                            db.getWorkoutCompletadoDao().insert(workComp)
-                        }
-
-                        // Actualizar el nivel del usuario
-                        val usuarioActual = db.getUsuarioDao().getById(usuario.id)
-                        val nivelMaximo = db.getWorkoutCompletadoDao().getNivelMaximo(usuario.id)
-                        if (usuarioActual != null && nivelMaximo != null && nivelMaximo > usuarioActual.nivel) {
-                            usuarioActual.nivel = nivelMaximo
-                            db.getUsuarioDao().update(usuarioActual)
-                        }
-
-                    } else{
-                        for ((id1, _, _, _, _, _, orden) in listaEjercicios){
-                            // primero comprobar si ya está completado
-                            val completado: Boolean = db.getEjercicioCompletadoDao().contar(usuario.id,
-                                id1
-                            ) == 1
-
-                            if(orden <= ordenEjerSel && !completado){
-                                val ejerComp = EjercicioCompletado(usuarioId = usuario.id, ejercicioId = id1)
-                                db.getEjercicioCompletadoDao().insert(ejerComp)
-                            }
-                        }
                     }
 
+                    true
+                } catch (_: Exception) {
+                    false
                 }
+            }
 
+            // Si no se ha podido guardar, avisamos. cargarDatos() vuelve a leer ROOM
+            // y la casilla muestra otra vez el estado real
+            if (!correcto) {
+                Toast.makeText(
+                    requireContext(),
+                    R.string.error_bd,
+                    Toast.LENGTH_SHORT
+                ).show()
             }
 
             cargarDatos()
