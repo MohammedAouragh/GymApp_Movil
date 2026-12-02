@@ -98,17 +98,7 @@ flowchart TD
     J --> K[Formulario de ejercicio]
 ```
 
-## Lógica del progreso
 
-Los ejercicios se realizan siguiendo su orden dentro del workout. Al completar un ejercicio, se deben marcar también los anteriores. Al desmarcarlo, se deben desmarcar los posteriores y el workout correspondiente.
-
-El porcentaje de progreso se calcula mediante la siguiente fórmula:
-
-```text
-Porcentaje = (Ejercicios completados × 100) / Total de ejercicios
-```
-
-Si el workout no contiene ejercicios, el porcentaje es 0 %. El nivel del usuario se revisa según los workouts completados.
 
 ## Instalación y ejecución
 
