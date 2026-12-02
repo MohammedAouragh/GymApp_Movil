@@ -9,9 +9,10 @@ Aplicación Android para gestionar rutinas de gimnasio y registrar el progreso i
 ### Cliente
 
 - Pantalla inicial con logotipo y animaciones.
-- Inicio de sesión, registro y acceso al perfil.
+- Inicio de sesión con «Recordarme» y registro con foto de la cámara (opcional).
+- Perfil: modificar los datos y la foto, tema claro u oscuro e idioma (castellano, inglés y árabe).
 - Consulta de workouts y filtrado por nivel.
-- Acceso a vídeos de entrenamiento.
+- Vídeos de entrenamiento en YouTube, que se abren fuera de la App con un Intent.
 - Listado de ejercicios ordenados, con tipo, descripción, duración estimada y estado de realización.
 - Filtrado de ejercicios por tipo.
 - Marcado y desmarcado de workouts completos.
@@ -21,7 +22,7 @@ Aplicación Android para gestionar rutinas de gimnasio y registrar el progreso i
 ### Entrenador
 
 - Acceso a una pantalla de gestión reservada al rol de entrenador.
-- Gestión de workouts y ejercicios (alta, consulta, modificación y eliminación), prevista en el alcance del reto.
+- Gestión de workouts y ejercicios: alta, consulta, modificación y eliminación (con confirmación antes de borrar).
 
 ## Tecnologías
 
@@ -34,7 +35,9 @@ Aplicación Android para gestionar rutinas de gimnasio y registrar el progreso i
 | RecyclerView y Adapter | Listados de workouts y ejercicios |
 | Fragments y Navigation Component | Navegación entre pantallas |
 | Corrutinas | Operaciones de base de datos fuera del hilo principal |
-| SharedPreferences | Datos de sesión |
+| SharedPreferences | Sesión, «Recordarme», tema e idioma |
+| Intents | Cámara y vídeos de YouTube |
+| strings.xml (es, en, ar) | Textos en tres idiomas |
 | ObjectAnimator y AnimatorSet | Animaciones de la pantalla inicial |
 | Gradle | Compilación y dependencias |
 | Git y GitHub | Control de versiones y colaboración |
@@ -51,13 +54,17 @@ GymApp/
     │   │   ├── dao/        # Consultas y operaciones de Room
     │   │   ├── entidades/  # Entidades de la base de datos
     │   │   └── GymDatabase.kt
+    │   ├── domain/model/   # Clases de apoyo (Nivel del filtro)
     │   ├── fragments/      # Pantallas de la aplicación
     │   └── utils/          # Utilidades compartidas
     └── res/
         ├── drawable/      # Imágenes y recursos gráficos
         ├── layout/        # Interfaces XML
         ├── navigation/    # Grafo de navegación
-        └── values/        # Textos, colores y estilos
+        ├── values/        # Textos, colores y estilos
+        ├── values-en/     # Textos en inglés
+        ├── values-ar/     # Textos en árabe
+        └── values-night/  # Colores del tema oscuro
 ```
 
 ## Base de datos
@@ -87,6 +94,8 @@ flowchart TD
     F --> E
     D --> H[Entrenador]
     H --> I[Gestión de workouts]
+    H --> J[Gestión de ejercicios]
+    J --> K[Formulario de ejercicio]
 ```
 
 ## Lógica del progreso
@@ -113,10 +122,12 @@ Si el workout no contiene ejercicios, el porcentaje es 0 %. El nivel del usuario
 3. Sincronizar las dependencias de Gradle.
 4. Configurar un emulador Android o conectar un dispositivo físico.
 5. Ejecutar el módulo `app` mediante **Run**.
+6. Entrar con los usuarios de prueba: `cliente` / `1234` o `entrenador` / `1234`.
+   Los datos iniciales solo se cargan con la base de datos vacía: si se cambian, hay que desinstalar la app.
 
 ## Estado del proyecto
 
-Proyecto académico en desarrollo. Queda pendiente verificar la integración completa de las funcionalidades, el cálculo dinámico del porcentaje de progreso y las pruebas finales de acuerdo con la rúbrica del reto.
+Versión completa para la entrega del Sprint 2 (4/12/2026). Están implementadas todas las pantallas del reto: logo, login, registro, workouts, ejercicios, detalle del ejercicio, perfil y gestión del entrenador, en castellano, inglés y árabe y con tema claro y oscuro.
 
 ## Equipo de desarrollo
 
