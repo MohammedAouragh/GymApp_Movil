@@ -5,7 +5,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import androidx.core.graphics.toColorInt
 import androidx.recyclerview.widget.RecyclerView
 import es.elorrieta.gymapp.R
 import es.elorrieta.gymapp.bd.entidades.Ejercicio
@@ -98,7 +97,7 @@ class EjercicioAdapter(
             )
 
             holder.estado.setTextColor(
-                "#B6FF00".toColorInt()
+                context.getColor(R.color.ejercicio_tipo)
             )
 
         } else {
@@ -108,7 +107,7 @@ class EjercicioAdapter(
             )
 
             holder.estado.setTextColor(
-                "#AAAAAA".toColorInt()
+                context.getColor(R.color.ejercicio_descripcion)
             )
         }
 
